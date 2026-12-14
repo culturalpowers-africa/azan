@@ -23,7 +23,7 @@ const routeDocument = (route) => {
   const title = escapeHtml(route.title);
   const description = escapeHtml(route.description || 'Reflective spiritual guidance, cultural learning, and practical care from Ancestral Path.');
   const canonical = `${origin}${route.path === '/' ? '/' : route.path}`;
-  const image = `${origin}/images/heritage-hero.jpg`;
+  const image = `${origin}/og-image.jpg`;
   return shell
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${description}" />`)
@@ -34,6 +34,9 @@ const routeDocument = (route) => {
     <meta property="og:description" content="${description}" />
     <meta property="og:url" content="${canonical}" />
     <meta property="og:image" content="${image}" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_ZA" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${title}" />
     <meta name="twitter:description" content="${description}" />

@@ -1,0 +1,70 @@
+name: PR tests & production deploy
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Validate content contracts
+        run: npm run check:content
+      - name: Validate every service/page picture resolves
+        run: npm run check:images
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Build + smoke test all 40 routes, meta, assets, features
+        run: npm test
+      - name: Enforce bundle budgets
+        run: |
+          css=$(find dist/assets -name '*.css' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+          js=$(find dist/assets -name '*.js' -printf '%s\n' | awk '{s+=$1} END {print s+0}')
+          echo "CSS bytes: $css"
+          echo "JS bytes: $js"
+          test "$css" -lt 150000
+          test "$js" -lt 250000
+
+  deploy-production:
+    # Runs ONLY after tests pass on a push to main (i.e. after a green PR merges).
+    needs: test-all
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERCEL_ORG_ID: team_yBNPAJRkof2ocMGKY9J6I3GO
+      VERCEL_PROJECT_ID: prj_p4bngRE5rBjCUjMqXnC6YDr0viEB
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node.js 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+      - name: Deploy to Vercel (skips cleanly until VERCEL_TOKEN secret is added)
+        run: |
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::notice::VERCEL_TOKEN secret not set — skipping CLI deploy. Add the secret in GitHub Settings > Secrets, or connect the Vercel GitHub integration, for automatic production deploys."
+            exit 0
+          fi
+          npm install -g vercel@latest
+          vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+          vercel build --prod --token="$VERCEL_TOKEN"
+          vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"

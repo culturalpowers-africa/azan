@@ -17,6 +17,13 @@ assert.match(home, /https:\/\/wa\.me\/27732552543/, 'home page should expose the
 assert.match(home, /id="primary-navigation"/, 'page should expose the mobile navigation target');
 assert.match(home, /theme-toggle/, 'page should expose the theme control');
 assert.match(home, /route-announcer/, 'page should expose a route announcement region');
+assert.match(home, /rel="icon"[^>]*favicon/, 'page should ship a favicon');
+assert.match(home, /application\/ld\+json/, 'page should ship structured data');
+assert.match(home, /concierge-pill/, 'page should expose the floating WhatsApp concierge pill');
+assert.match(home, /og-image\.jpg/, 'page should reference a real social sharing image');
+assert.ok(existsSync('public/og-image.jpg'), 'og-image.jpg should be bundled for social sharing');
+assert.ok(existsSync('public/favicon.svg'), 'favicon.svg should be bundled');
+assert.ok(existsSync('public/site.webmanifest'), 'web manifest should be bundled');
 const js = readFileSync('main.js', 'utf8');
 assert.match(js, /serviceCatalog/, 'the services catalogue should be data-driven');
 assert.match(js, /carePromises/, 'the services hub should publish explicit care promises');
@@ -28,6 +35,39 @@ assert.match(js, /IntersectionObserver/, 'scroll-reveal motion should use an obs
 assert.match(js, /canonicalizeBrowserPath/, 'repeated project prefixes should be canonicalized on load');
 assert.match(js, /while \(hasBasePrefix/, 'base stripping should collapse repeated prefixes');
 assert.match(js, /localStorage.*azan-theme|azan-theme.*localStorage/, 'theme preference should persist locally');
+assert.match(js, /prefers-color-scheme/, 'theme should follow the phone/system setting automatically');
+assert.match(js, /bindDreamJournal/, 'private dream journal should be wired');
+assert.match(js, /bindPathFinder/, 'path finder should be wired');
+assert.match(js, /data-catalog-filter/, 'catalogue filter chips should be rendered');
+assert.match(js, /--tilt-x/, 'desktop 3D tilt should be wired');
+assert.match(js, /--glare-x/, 'tilt glare highlight should follow the pointer');
+assert.match(js, /bindHeroParallax/, 'hero mouse-depth parallax should be wired');
+assert.ok(existsSync('docs/REQUEST-AUDIT.md'), 'request audit should be committed');
+assert.ok(existsSync('docs/PHOTO-SHOOT-LIST.md'), 'real photo shoot list should be committed');
+const homeCss = readFileSync('styles.css', 'utf8');
+assert.match(home, /viewport-fit=cover/, 'viewport should cover notched phones');
+assert.match(homeCss, /overflow-x: clip/, 'page should guard against horizontal overflow');
+assert.match(homeCss, /MOBILE FIT SYSTEM/, 'mobile fit layer should be present');
+assert.ok(existsSync('docs/MOBILE-FIT.md'), 'mobile fit notes should be committed');
+assert.match(home, /feature-media/, 'home service cards should carry meaningful imagery');
+assert.match(home, /marquee/, 'home should expose the gold marquee');
+assert.match(home, /data-hero-particles/, 'hero should expose the particle canvas');
+assert.match(js, /bindHeroParticles/, 'hero particles should be animated in JS');
+assert.match(js, /bindMagnetic/, 'magnetic CTAs should be wired for desktop');
+assert.match(js, /route-enter/, 'route transitions should be wired');
+assert.ok(existsSync('.github/workflows/pr-and-production.yml'), 'PR test-all + production deploy workflow should exist');
+assert.ok(existsSync('scripts/validate-images.mjs'), 'image validation script should exist');
+assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
+for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
+  assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);
+  assert.match(js, new RegExp(serviceImage.replace('.', '\\.'), 'i'), `${serviceImage} should be wired into the app`);
+}
+assert.match(home, /data-path-finder/, 'home should expose the path finder');
+assert.match(home, /scroll-progress/, 'home should expose the scroll progress hairline');
+assert.ok(existsSync('vercel.json'), 'Vercel deployment config should be committed');
+for (const extra of ['service-opportunity.jpg', 'service-hands.jpg']) {
+  assert.ok(existsSync(`images/${extra}`), `${extra} should be bundled`);
+}
 assert.match(js, /library-count/, 'resource filtering should announce result counts');
 for (const imageName of ['heritage-hero.jpg', 'heritage-community.jpg', 'heritage-family.jpg', 'heritage-portrait.jpg', 'heritage-ritual.jpg']) {
   assert.ok(existsSync(`images/${imageName}`), `${imageName} should be bundled in the repository`);
@@ -41,6 +81,7 @@ for (const route of routes) {
   const title = html.match(/<title>(.*?)<\/title>/)?.[1]?.replaceAll('&amp;', '&');
   assert.equal(title, route.title, `${route.path} should have a unique title`);
   assert.match(html, /rel="canonical"/, `${route.path} should have a canonical URL`);
+  assert.match(html, /og:image[^>]*og-image\.jpg/, `${route.path} should reference the bundled OG image`);
 }
 
 const server = spawn('python3', ['-m', 'http.server', '4174', '--bind', '127.0.0.1'], { cwd: 'dist', stdio: 'ignore' });
