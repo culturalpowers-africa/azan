@@ -679,3 +679,77 @@ h1, h2, h3, p, a, li, .brand-copy strong { overflow-wrap: break-word; }
   .concierge-pill span { display: none; }
   .concierge-pill { width: 48px; height: 48px; justify-content: center; padding: 0; border-radius: 50%; }
 }
+
+/* ============================================================
+   v1.5.0 — ADVANCED MOTION & PICTURE-LED LAYOUT
+   Service photography on every home card, hero gold-dust
+   particles (canvas), gold marquee, route transitions,
+   magnetic CTAs (desktop), auto-compacting concierge pill.
+   Everything still switches off under prefers-reduced-motion.
+   ============================================================ */
+
+/* --- meaningful pictures on feature cards --- */
+.feature-media {
+  display: block; height: 132px; margin: -19px -17px 0; position: relative; overflow: hidden;
+  background-size: 118% 118%;
+  background-position: calc(50% + var(--img-x, 0px)) calc(50% + var(--img-y, 0px));
+  transition: background-size 700ms var(--ease-standard);
+}
+.feature-media::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 46px;
+  background: linear-gradient(180deg, transparent, rgba(16, 15, 14, .92));
+}
+.feat-ancestors { background-image: url('./images/heritage-hero.jpg'); }
+.feat-dreams { background-image: url('./images/heritage-ritual.jpg'); }
+.feat-love { background-image: url('./images/heritage-portrait.jpg'); }
+.feat-protection { background-image: url('./images/heritage-family.jpg'); }
+.feat-prosperity { background-image: url('./images/heritage-community.jpg'); }
+.feature-card .feature-icon {
+  position: relative; z-index: 2; margin-top: -30px; background-color: #171410;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .45);
+}
+.feature-card:hover .feature-media, .feature-card:focus-visible .feature-media { background-size: 128% 128%; }
+@media (max-width: 700px) { .feature-media { height: 104px; margin: -19px -17px 0; } .feature-card .feature-icon { margin-top: -27px; } }
+@media (max-width: 480px) { .feature-media { height: 90px; } }
+@media (max-width: 380px) { .feature-media { height: 76px; margin: -16px -12px 0; } }
+
+/* --- hero gold-dust particles --- */
+.hero-particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .75; }
+.hero-copy, .hero-quote, .hero-meta { z-index: 2; }
+
+/* --- gold marquee --- */
+.marquee { overflow: hidden; padding: 15px 0 4px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee-scroll 30s linear infinite; }
+.marquee-group { font: italic 500 16px var(--serif); letter-spacing: .06em; color: var(--gold-soft); white-space: nowrap; padding-right: 8px; }
+.marquee-group i { font-style: normal; color: var(--gold); font-size: 11px; margin: 0 10px; vertical-align: 2px; }
+@keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* --- route transition + heading rule draw-in --- */
+@keyframes route-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.route-enter { animation: route-in 280ms var(--ease-standard) both; }
+.eyebrow-line { transform-origin: left center; }
+.is-visible .eyebrow-line { animation: line-grow 650ms var(--ease-standard) both; }
+@keyframes line-grow { from { transform: scaleX(.15); } to { transform: scaleX(1); } }
+
+/* --- finder & dream journal: meaningful photo backdrops (dark theme) --- */
+html:not([data-theme="light"]) .finder-section {
+  background-image: linear-gradient(100deg, rgba(13, 12, 11, .96) 42%, rgba(13, 12, 11, .72)), url('./images/service-hands.jpg');
+  background-size: cover; background-position: center;
+}
+html:not([data-theme="light"]) .dream-journal {
+  background-image: linear-gradient(100deg, rgba(15, 13, 11, .95) 40%, rgba(15, 13, 11, .66)), url('./images/heritage-ritual.jpg');
+  background-size: cover; background-position: center;
+}
+
+/* --- concierge pill compacts to icon while scrolling (never covers text long) --- */
+.concierge-pill { transition: transform var(--motion-standard) var(--ease-standard), box-shadow var(--motion-standard) var(--ease-standard), padding var(--motion-standard) var(--ease-standard); }
+.concierge-pill.is-compact { padding: 13px; }
+.concierge-pill.is-compact span { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .route-enter, .is-visible .eyebrow-line { animation: none; }
+  .hero-particles { display: none; }
+  .feature-card:hover .feature-media { background-size: 118% 118%; }
+}
+.login-link { transition: transform 180ms var(--ease-standard), background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard); }

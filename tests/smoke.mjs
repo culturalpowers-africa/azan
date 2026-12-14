@@ -49,6 +49,12 @@ assert.match(home, /viewport-fit=cover/, 'viewport should cover notched phones')
 assert.match(homeCss, /overflow-x: clip/, 'page should guard against horizontal overflow');
 assert.match(homeCss, /MOBILE FIT SYSTEM/, 'mobile fit layer should be present');
 assert.ok(existsSync('docs/MOBILE-FIT.md'), 'mobile fit notes should be committed');
+assert.match(home, /feature-media/, 'home service cards should carry meaningful imagery');
+assert.match(home, /marquee/, 'home should expose the gold marquee');
+assert.match(home, /data-hero-particles/, 'hero should expose the particle canvas');
+assert.match(js, /bindHeroParticles/, 'hero particles should be animated in JS');
+assert.match(js, /bindMagnetic/, 'magnetic CTAs should be wired for desktop');
+assert.match(js, /route-enter/, 'route transitions should be wired');
 assert.match(home, /data-path-finder/, 'home should expose the path finder');
 assert.match(home, /scroll-progress/, 'home should expose the scroll progress hairline');
 assert.ok(existsSync('vercel.json'), 'Vercel deployment config should be committed');

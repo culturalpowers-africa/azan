@@ -222,6 +222,9 @@ const bindLibrarySearch = () => {
 };
 
 const prepareMotionTargets = () => {
+  bindHeroParticles();
+  bindCounters();
+  bindMagnetic();
   const targets = document.querySelectorAll('main > section, .feature-card, .story-panel, .topic-card, .content-section-card, .detail-note, .principle-route, .library-card');
   targets.forEach((target, index) => {
     target.classList.add('reveal-target');
@@ -270,6 +273,8 @@ const syncHeaderState = () => {
   if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     hero.style.setProperty('--hero-shift', `${Math.min(36, window.scrollY * 0.06)}px`);
   }
+  const pill = document.querySelector('.concierge-pill');
+  pill?.classList.toggle('is-compact', window.scrollY > 600);
   scrollTicking = false;
 };
 const requestScrollSync = () => { if (!scrollTicking) { scrollTicking = true; window.requestAnimationFrame(syncHeaderState); } };
@@ -374,6 +379,8 @@ const bindTilt = () => {
       card.style.setProperty('--tilt-y', `${(px * 8).toFixed(2)}deg`);
       card.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
       card.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
+      card.style.setProperty('--img-x', `${(px * -10).toFixed(1)}px`);
+      card.style.setProperty('--img-y', `${(py * -8).toFixed(1)}px`);
     });
     card.addEventListener('pointerleave', () => { card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); card.style.setProperty('--glare-x', '50%'); card.style.setProperty('--glare-y', '50%'); });
   });
@@ -392,6 +399,105 @@ const bindHeroParallax = () => {
     hero.style.setProperty('--hero-my', `${(py * -10).toFixed(1)}px`);
   });
   hero.addEventListener('pointerleave', () => { hero.style.setProperty('--hero-mx', '0px'); hero.style.setProperty('--hero-my', '0px'); });
+};
+
+
+let particleObserver = null;
+let particleRAF = null;
+
+const bindHeroParticles = () => {
+  const canvas = document.querySelector('[data-hero-particles]');
+  if (!canvas || canvas.dataset.bound) return;
+  canvas.dataset.bound = 'true';
+  if (particleObserver) particleObserver.disconnect();
+  if (particleRAF) cancelAnimationFrame(particleRAF);
+  particleRAF = null;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const hero = canvas.closest('.hero-card');
+  const DPR = Math.min(1.5, window.devicePixelRatio || 1);
+  let motes = [];
+  const resize = () => {
+    if (!hero.isConnected) return;
+    const rect = hero.getBoundingClientRect();
+    canvas.width = Math.round(rect.width * DPR);
+    canvas.height = Math.round(rect.height * DPR);
+    const count = rect.width < 560 ? 22 : 44;
+    motes = Array.from({ length: count }, () => ({
+      x: Math.random() * rect.width, y: Math.random() * rect.height,
+      r: 0.6 + Math.random() * 1.7, s: 0.12 + Math.random() * 0.35,
+      phase: Math.random() * Math.PI * 2, alpha: 0.25 + Math.random() * 0.55
+    }));
+  };
+  const tick = () => {
+    particleRAF = null;
+    if (document.hidden || !canvas.isConnected) return;
+    const rect = hero.getBoundingClientRect();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.save();
+    ctx.scale(DPR, DPR);
+    for (const mote of motes) {
+      mote.y -= mote.s;
+      mote.phase += 0.008;
+      if (mote.y < -4) { mote.y = rect.height + 4; mote.x = Math.random() * rect.width; }
+      const x = mote.x + Math.sin(mote.phase) * 12;
+      ctx.beginPath();
+      ctx.arc(x, mote.y, mote.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(239, 201, 121, ${mote.alpha})`;
+      ctx.shadowColor = 'rgba(217, 168, 75, .8)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+    }
+    ctx.restore();
+    particleRAF = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!particleRAF && canvas.isConnected) particleRAF = requestAnimationFrame(tick); };
+  const stop = () => { if (particleRAF) cancelAnimationFrame(particleRAF); particleRAF = null; };
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  particleObserver = new IntersectionObserver((entries) => { entries[0].isIntersecting ? start() : stop(); }, { threshold: 0.05 });
+  particleObserver.observe(hero);
+  start();
+};
+
+const bindCounters = () => {
+  const counters = document.querySelectorAll('[data-count]');
+  if (!counters.length) return;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  counters.forEach((el) => {
+    if (el.dataset.counted) return;
+    el.dataset.counted = 'true';
+    const target = Number(el.dataset.count || 0);
+    if (reduce || !('IntersectionObserver' in window)) { el.textContent = String(target); return; }
+    const observer = new IntersectionObserver((entries, obs) => {
+      if (!entries[0].isIntersecting) return;
+      obs.disconnect();
+      const t0 = performance.now();
+      const step = (now) => {
+        const p = Math.min(1, (now - t0) / 900);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }, { threshold: 0.4 });
+    observer.observe(el);
+  });
+};
+
+const bindMagnetic = () => {
+  if (!finePointer.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.login-link, .gold-button').forEach((el) => {
+    if (el.dataset.magneticBound) return;
+    el.dataset.magneticBound = 'true';
+    el.addEventListener('pointermove', (event) => {
+      const rect = el.getBoundingClientRect();
+      const dx = (event.clientX - (rect.left + rect.width / 2)) / rect.width;
+      const dy = (event.clientY - (rect.top + rect.height / 2)) / rect.height;
+      el.style.transform = `translate(${(dx * 6).toFixed(1)}px, ${(dy * 4).toFixed(1)}px)`;
+    });
+    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  });
 };
 
 const bindInquiryForms = () => {
@@ -438,7 +544,7 @@ const closeModal = () => {
 const renderRoute = (path, push = false) => {
   const cleanPath = path.split('?')[0].replace(/\/$/, '') || '/';
   if (push) window.history.pushState({}, '', routeHref(path));
-  if (main) main.innerHTML = routeContent(cleanPath);
+  if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); }
   const metadata = routeMeta[cleanPath] || { title: 'Ancestral Path — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);

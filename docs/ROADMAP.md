@@ -27,6 +27,7 @@
 
 ### P2 — Polish & delight
 - [x] ✅ Subtle 3D tilt on cards (desktop fine-pointer only)
+- [x] ✅ Advanced motion (v1.5.0): hero gold-dust particles, gold marquee, picture-led service cards with photo parallax/glare, magnetic CTAs, route transitions, counting hero stats, auto-compacting concierge pill
 - [x] ✅ Hero parallax + drifting gold light, scroll-reveal, gold scroll-progress hairline
 - [x] ✅ Gold-foil buttons, film grain, glass sticky header, SVG icon system
 - [ ] Service-worker offline shell / install prompt (PWA completion)
