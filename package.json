@@ -1,6 +1,6 @@
 {
   "name": "ancestralpath",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -14,7 +14,8 @@
     "test": "npm run build && node tests/smoke.mjs",
     "test:routes": "node tests/smoke.mjs",
     "check:content": "node scripts/validate-content.mjs",
-    "generate:load-fixture": "node scripts/generate-load-fixture.mjs"
+    "generate:load-fixture": "node scripts/generate-load-fixture.mjs",
+    "check:images": "node scripts/validate-images.mjs"
   },
   "devDependencies": {
     "vite": "^6.4.6"
