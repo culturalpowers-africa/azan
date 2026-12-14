@@ -753,3 +753,25 @@ html:not([data-theme="light"]) .dream-journal {
   .feature-card:hover .feature-media { background-size: 118% 118%; }
 }
 .login-link { transition: transform 180ms var(--ease-standard), background var(--motion-fast) var(--ease-standard), color var(--motion-fast) var(--ease-standard); }
+
+/* v1.6.0 — ALL SERVICES IN: picture on every catalogue pathway,
+   photographic guidance sidebar. Heights shrink on phones. */
+.catalog-media {
+  display: block; grid-column: 1 / -1; height: 116px; margin: -17px -17px 0; position: relative;
+  background-size: 118% 118%; background-position: 50% 50%;
+  transition: background-size 700ms var(--ease-standard);
+}
+.catalog-media::after {
+  content: ''; position: absolute; inset: auto 0 0; height: 42px;
+  background: linear-gradient(180deg, transparent, rgba(16, 15, 14, .92));
+}
+.catalog-card:hover .catalog-media, .catalog-card:focus-within .catalog-media { background-size: 128% 128%; }
+.catalog-card .catalog-icon { position: relative; z-index: 2; margin-top: -26px; background-color: #171410; box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+html[data-theme="light"] .catalog-card .catalog-icon { background-color: var(--panel); }
+.campaign-visual {
+  background-image: linear-gradient(180deg, rgba(10, 9, 8, .30), rgba(10, 9, 8, .82)), url('./images/heritage-community.jpg');
+  background-size: cover; background-position: center 30%; min-height: 210px;
+}
+@media (max-width: 700px) { .catalog-media { height: 98px; } }
+@media (max-width: 480px) { .catalog-media { height: 84px; } .catalog-card .catalog-icon { margin-top: -24px; } }
+@media (max-width: 380px) { .catalog-media { height: 72px; } }

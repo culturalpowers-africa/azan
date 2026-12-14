@@ -55,6 +55,11 @@ assert.match(home, /data-hero-particles/, 'hero should expose the particle canva
 assert.match(js, /bindHeroParticles/, 'hero particles should be animated in JS');
 assert.match(js, /bindMagnetic/, 'magnetic CTAs should be wired for desktop');
 assert.match(js, /route-enter/, 'route transitions should be wired');
+assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
+for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
+  assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);
+  assert.match(js, new RegExp(serviceImage.replace('.', '\\.'), 'i'), `${serviceImage} should be wired into the app`);
+}
 assert.match(home, /data-path-finder/, 'home should expose the path finder');
 assert.match(home, /scroll-progress/, 'home should expose the scroll progress hairline');
 assert.ok(existsSync('vercel.json'), 'Vercel deployment config should be committed');

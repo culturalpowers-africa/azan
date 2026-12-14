@@ -4,6 +4,18 @@ import communityImage from './images/heritage-community.jpg';
 import familyImage from './images/heritage-family.jpg';
 import portraitImage from './images/heritage-portrait.jpg';
 import ritualImage from './images/heritage-ritual.jpg';
+import opportunityImage from './images/service-opportunity.jpg';
+import handsImage from './images/service-hands.jpg';
+import marriageImage from './images/service-marriage.jpg';
+import gatheringImage from './images/service-gathering.jpg';
+import communicationImage from './images/service-communication.jpg';
+import newloveImage from './images/service-newlove.jpg';
+import reflectionImage from './images/service-reflection.jpg';
+import futureImage from './images/service-future.jpg';
+import releaseImage from './images/service-release.jpg';
+import lineageImage from './images/service-lineage.jpg';
+import businessImage from './images/service-business.jpg';
+import dreamsNightImage from './images/service-dreams-night.jpg';
 
 const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const hasBasePrefix = (path) => BASE_PREFIX && BASE_PREFIX !== '/' && (path === BASE_PREFIX || path.startsWith(`${BASE_PREFIX}/`));
@@ -35,7 +47,19 @@ const assets = {
   love: portraitImage,
   protection: familyImage,
   prosperity: communityImage,
-  ancestors: heroImage
+  ancestors: heroImage,
+  opportunity: opportunityImage,
+  hands: handsImage,
+  marriage: marriageImage,
+  gathering: gatheringImage,
+  communication: communicationImage,
+  newlove: newloveImage,
+  reflection: reflectionImage,
+  future: futureImage,
+  release: releaseImage,
+  lineage: lineageImage,
+  business: businessImage,
+  dreamsnight: dreamsNightImage
 };
 
 const services = {
@@ -97,23 +121,23 @@ const ICONS = {
 };
 
 const serviceCatalog = [
-  { id: 'dreams', category: 'Reflection', icon: svgIcon(ICONS['moon']), title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.' },
-  { id: 'love-clarity', category: 'Relationships', icon: svgIcon(ICONS['heart']), title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.' },
-  { id: 'marriage-support', category: 'Relationships', icon: svgIcon(ICONS['circles']), title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.' },
-  { id: 'family-peace', category: 'Relationships', icon: svgIcon(ICONS['home']), title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.' },
-  { id: 'ancestral-connection', category: 'Ancestral work', icon: svgIcon(ICONS['spark']), title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.' },
-  { id: 'business-growth', category: 'Purpose', icon: svgIcon(ICONS['compass']), title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.' },
-  { id: 'protection-grounding', category: 'Grounding', icon: svgIcon(ICONS['shield']), title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.' },
-  { id: 'luck-opportunity', category: 'Purpose', icon: svgIcon(ICONS['sun']), title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.' },
-  { id: 'release-patterns', category: 'Grounding', icon: svgIcon(ICONS['waves']), title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.' },
-  { id: 'confidence', category: 'Reflection', icon: svgIcon(ICONS['diamond']), title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.' },
-  { id: 'new-love', category: 'Relationships', icon: svgIcon(ICONS['heart']), title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.' },
-  { id: 'home-peace', category: 'Grounding', icon: svgIcon(ICONS['home']), title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.' },
-  { id: 'jealousy-conflict', category: 'Relationships', icon: svgIcon(ICONS['waves']), title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.' },
-  { id: 'future-direction', category: 'Purpose', icon: svgIcon(ICONS['arrow']), title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.' }
+  { id: 'dreams', category: 'Reflection', icon: svgIcon(ICONS['moon']), image: 'dreams', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.' },
+  { id: 'love-clarity', category: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'communication', title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.' },
+  { id: 'marriage-support', category: 'Relationships', icon: svgIcon(ICONS['circles']), image: 'marriage', title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.' },
+  { id: 'family-peace', category: 'Relationships', icon: svgIcon(ICONS['home']), image: 'gathering', title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.' },
+  { id: 'ancestral-connection', category: 'Ancestral work', icon: svgIcon(ICONS['spark']), image: 'ancestors', title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.' },
+  { id: 'business-growth', category: 'Purpose', icon: svgIcon(ICONS['compass']), image: 'business', title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.' },
+  { id: 'protection-grounding', category: 'Grounding', icon: svgIcon(ICONS['shield']), image: 'protection', pos: '50% 65%', title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.' },
+  { id: 'luck-opportunity', category: 'Purpose', icon: svgIcon(ICONS['sun']), image: 'opportunity', title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.' },
+  { id: 'release-patterns', category: 'Grounding', icon: svgIcon(ICONS['waves']), image: 'release', title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.' },
+  { id: 'confidence', category: 'Reflection', icon: svgIcon(ICONS['diamond']), image: 'reflection', title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.' },
+  { id: 'new-love', category: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'newlove', title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.' },
+  { id: 'home-peace', category: 'Grounding', icon: svgIcon(ICONS['home']), image: 'protection', pos: '68% 30%', title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.' },
+  { id: 'jealousy-conflict', category: 'Relationships', icon: svgIcon(ICONS['waves']), image: 'communication', pos: '74% 30%', title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.' },
+  { id: 'future-direction', category: 'Purpose', icon: svgIcon(ICONS['arrow']), image: 'future', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.' }
 ];
 
-const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${service.category.toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/contact?topic=${encodeURIComponent(service.title.toLowerCase())}">Explore this path <span aria-hidden="true">→</span></a></div></article>`;
+const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${service.category.toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/contact?topic=${encodeURIComponent(service.title.toLowerCase())}">Explore this path <span aria-hidden="true">→</span></a></div></article>`;
 
 const carePromises = [
   { title: 'Respect before interpretation', body: 'We listen to your language, family context, beliefs, and boundaries before offering reflection.' },
