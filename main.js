@@ -493,12 +493,14 @@ const bindHeroForm = () => document.querySelector('[data-hero-form]')?.addEventL
 const closeMenu = () => {
   if (!menuToggle || !siteNav) return;
   menuToggle.setAttribute('aria-expanded', 'false');
+  menuToggle.setAttribute('aria-label', 'Open navigation menu');
   siteNav.classList.remove('is-open');
   menuToggle.querySelector('.menu-toggle-label').textContent = 'Menu';
 };
 menuToggle?.addEventListener('click', () => {
   const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
   menuToggle.setAttribute('aria-expanded', String(!expanded));
+  menuToggle.setAttribute('aria-label', expanded ? 'Open navigation menu' : 'Close navigation menu');
   siteNav?.classList.toggle('is-open', !expanded);
   if (!expanded) siteNav?.querySelector('a')?.focus();
   menuToggle.querySelector('.menu-toggle-label').textContent = expanded ? 'Menu' : 'Close';

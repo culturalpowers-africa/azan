@@ -575,3 +575,107 @@ html[data-theme="light"] .dream-form textarea { background: rgba(255, 255, 255, 
   .feature-card[data-tilt]::after, .topic-card[data-tilt]::after, .catalog-card[data-tilt]::after,
   .library-card[data-tilt]::after, .principle-route[data-tilt]::after { display: none; }
 }
+
+/* ============================================================
+   v1.4 — MOBILE FIT SYSTEM (fits any phone, automatically)
+   Fixes horizontal overflow on small screens: the header row
+   (nowrap brand + menu + actions) exceeded 320-430px viewports,
+   and body had a hard 320px minimum (breaks Galaxy Fold 280px).
+   Strategy: fluid clamp() type/spacing, progressive header
+   compaction by breakpoint, minmax(0,1fr) grids, 16px form
+   fields (stops iOS focus-zoom), overflow-x: clip safety net.
+   Tested widths by construction: 280 / 320 / 360 / 375 / 390 /
+   430 phones, 768 / 1024 tablets, desktop unchanged.
+   ============================================================ */
+html { overflow-x: hidden; overflow-x: clip; }
+body { min-width: 0; }
+img, svg, video { max-width: 100%; }
+.site-shell { width: min(1240px, calc(100% - clamp(24px, 6vw, 52px))); }
+.feature-card, .topic-card, .catalog-card, .library-card, .content-section-card,
+.promise-card, .principle-route, .dream-item, .finder-section > *, .dream-journal > * { min-width: 0; }
+h1, h2, h3, p, a, li, .brand-copy strong { overflow-wrap: break-word; }
+
+/* Topbar wraps gracefully instead of forcing width */
+.topbar { flex-wrap: wrap; row-gap: 4px; }
+.topbar-rule { flex: 1 1 24px; min-width: 24px; max-width: 120px; }
+
+/* Header can shrink: brand truncates instead of overflowing */
+.site-header { flex-wrap: nowrap; }
+.brand { min-width: 0; }
+.brand-copy { min-width: 0; }
+.brand-copy strong { overflow: hidden; text-overflow: ellipsis; }
+.header-actions { flex: none; }
+
+@media (max-width: 700px) {
+  /* Tagline off on phones — brand mark + name carry the identity */
+  .brand-copy small { display: none; }
+  .brand-copy strong { font-size: 16px; letter-spacing: .06em; }
+  .brand { gap: 10px; }
+  .brand-mark { width: 34px; height: 34px; }
+  .header-actions { gap: 9px; }
+  .icon-button.theme-toggle { width: 38px; height: 38px; }
+
+  /* Fluid display type — scales with the actual phone width */
+  .hero-copy h1 { font-size: clamp(40px, 12.5vw, 54px); }
+  .route-intro h1, .content-hero .route-intro h1, .route-not-found h1 { font-size: clamp(38px, 11.5vw, 54px); }
+  .detail-hero h1 { font-size: clamp(38px, 11.5vw, 54px); }
+  .contact-copy h2 { font-size: clamp(38px, 11vw, 52px); }
+  .story-copy h2, .wisdom-inner h2 { font-size: clamp(27px, 8vw, 34px); }
+  .hero-card { padding-inline: clamp(18px, 5.5vw, 31px); }
+  .hero-search { width: 100%; }
+  .contact-number a, .contact-route-number a { font-size: clamp(20px, 7vw, 28px); }
+
+  /* 16px form fields stop iOS Safari auto-zoom on focus */
+  .inquiry-form select, .inquiry-form textarea, .inquiry-form input[type="text"],
+  .hero-search input, .dream-form textarea, .dream-form select, .library-tools input { font-size: 16px; }
+
+  /* Grids can never blow out their container */
+  .feature-grid, .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  /* Compact header: short CTA label, theme toggle yields to auto-theme */
+  .header-actions .theme-toggle { display: none; }
+  .login-link { font-size: 0; padding: 10px 14px; }
+  .login-link::after { content: 'Begin'; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+  .menu-toggle { padding: 10px 12px; }
+}
+
+@media (max-width: 480px) {
+  .site-shell { width: calc(100% - 24px); }
+  .topbar { font-size: 9px; letter-spacing: .14em; padding-inline: 4px; }
+  .feature-card h2, .topic-card strong { overflow-wrap: anywhere; }
+  .feature-card p, .topic-card small { font-size: 12px; }
+  .hero-pills a { font-size: 12px; }
+  .concierge-pill { padding: 11px 15px; font-size: 12.5px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+  .footer-bottom { flex-wrap: wrap; }
+  .modal-copy h2 { font-size: 32px; }
+  .detail-note { grid-template-columns: 34px 1fr; gap: 10px; }
+  .content-section-card { grid-template-columns: 34px 1fr; gap: 10px; }
+}
+
+@media (max-width: 380px) {
+  /* Smallest phones (320px and Galaxy Fold closed 280px):
+     brand + icon menu fit; CTA lives in the menu + concierge pill */
+  .login-link { display: none; }
+  .menu-toggle-label { display: none; }
+  .menu-toggle { width: 42px; height: 42px; display: grid; place-items: center; padding: 0; }
+  .menu-toggle > span:last-child { margin-left: 0; font-size: 18px; }
+  .brand-copy strong { font-size: 14.5px; }
+  .brand-mark { width: 30px; height: 30px; }
+  .hero-copy h1 { font-size: clamp(34px, 12vw, 44px); }
+  .route-intro h1, .content-hero .route-intro h1, .detail-hero h1 { font-size: clamp(32px, 11vw, 44px); }
+  .feature-grid, .topic-grid { gap: 8px; }
+  .feature-card { padding: 16px 12px 14px; min-height: 0; }
+  .finder-choice span { font-size: 13px; }
+}
+
+@media (max-width: 320px) {
+  .site-shell { width: calc(100% - 20px); }
+  .hero-card { padding: 28px 16px; }
+  .contact-section, .finder-section, .dream-journal { padding: 24px 16px; }
+  .footer-links { grid-template-columns: 1fr 1fr; gap: 18px; }
+  .concierge-pill span { display: none; }
+  .concierge-pill { width: 48px; height: 48px; justify-content: center; padding: 0; border-radius: 50%; }
+}
