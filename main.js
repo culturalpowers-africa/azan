@@ -81,21 +81,36 @@ const services = {
   }
 };
 
+const svgIcon = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${inner}</svg>`;
+const ICONS = {
+  moon: '<path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z"/>',
+  heart: '<path d="M12 20.5C7 16.5 3.5 13.2 3.5 9.3A4.6 4.6 0 0 1 12 6.4a4.6 4.6 0 0 1 8.5 2.9c0 3.9-3.5 7.2-8.5 11.2z"/>',
+  circles: '<circle cx="9" cy="12" r="5.5"/><circle cx="15" cy="12" r="5.5"/>',
+  home: '<path d="M4 11.5 12 4l8 7.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-4.5h4V20"/>',
+  spark: '<path d="M12 3l1.7 5.3L19 10l-5.3 1.7L12 17l-1.7-5.3L5 10l5.3-1.7z"/><circle cx="19" cy="18.5" r="1.2"/><circle cx="5" cy="18.5" r="1.2"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-1.8 4.7-4.7 1.8 1.8-4.7z"/>',
+  shield: '<path d="M12 3l7 2.6V11c0 4.8-3 8-7 10-4-2-7-5.2-7-10V5.6z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
+  waves: '<path d="M2.5 9c2.2 0 2.2 1.8 4.5 1.8S9.2 9 11.5 9s2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/><path d="M2.5 14.5c2.2 0 2.2 1.8 4.5 1.8s2.2-1.8 4.5-1.8 2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/>',
+  diamond: '<path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8.5l3.2 3.5L12 15.5l-3.2-3.5z"/>',
+  arrow: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h7M13 8.5 16.5 12 13 15.5"/>'
+};
+
 const serviceCatalog = [
-  { id: 'dreams', category: 'Reflection', icon: '◔', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.' },
-  { id: 'love-clarity', category: 'Relationships', icon: '♧', title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.' },
-  { id: 'marriage-support', category: 'Relationships', icon: '∞', title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.' },
-  { id: 'family-peace', category: 'Relationships', icon: '⌂', title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.' },
-  { id: 'ancestral-connection', category: 'Ancestral work', icon: '✣', title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.' },
-  { id: 'business-growth', category: 'Purpose', icon: '◫', title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.' },
-  { id: 'protection-grounding', category: 'Grounding', icon: '⌁', title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.' },
-  { id: 'luck-opportunity', category: 'Purpose', icon: '✧', title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.' },
-  { id: 'release-patterns', category: 'Grounding', icon: '↝', title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.' },
-  { id: 'confidence', category: 'Reflection', icon: '◇', title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.' },
-  { id: 'new-love', category: 'Relationships', icon: '♡', title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.' },
-  { id: 'home-peace', category: 'Grounding', icon: '⌂', title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.' },
-  { id: 'jealousy-conflict', category: 'Relationships', icon: '≋', title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.' },
-  { id: 'future-direction', category: 'Purpose', icon: '→', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.' }
+  { id: 'dreams', category: 'Reflection', icon: svgIcon(ICONS['moon']), title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.' },
+  { id: 'love-clarity', category: 'Relationships', icon: svgIcon(ICONS['heart']), title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.' },
+  { id: 'marriage-support', category: 'Relationships', icon: svgIcon(ICONS['circles']), title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.' },
+  { id: 'family-peace', category: 'Relationships', icon: svgIcon(ICONS['home']), title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.' },
+  { id: 'ancestral-connection', category: 'Ancestral work', icon: svgIcon(ICONS['spark']), title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.' },
+  { id: 'business-growth', category: 'Purpose', icon: svgIcon(ICONS['compass']), title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.' },
+  { id: 'protection-grounding', category: 'Grounding', icon: svgIcon(ICONS['shield']), title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.' },
+  { id: 'luck-opportunity', category: 'Purpose', icon: svgIcon(ICONS['sun']), title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.' },
+  { id: 'release-patterns', category: 'Grounding', icon: svgIcon(ICONS['waves']), title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.' },
+  { id: 'confidence', category: 'Reflection', icon: svgIcon(ICONS['diamond']), title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.' },
+  { id: 'new-love', category: 'Relationships', icon: svgIcon(ICONS['heart']), title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.' },
+  { id: 'home-peace', category: 'Grounding', icon: svgIcon(ICONS['home']), title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.' },
+  { id: 'jealousy-conflict', category: 'Relationships', icon: svgIcon(ICONS['waves']), title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.' },
+  { id: 'future-direction', category: 'Purpose', icon: svgIcon(ICONS['arrow']), title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.' }
 ];
 
 const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${service.category.toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/contact?topic=${encodeURIComponent(service.title.toLowerCase())}">Explore this path <span aria-hidden="true">→</span></a></div></article>`;
@@ -136,17 +151,17 @@ const detailPage = (key) => {
     <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${service.image}')">
       <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${service.eyebrow}</p><h1>${service.title}</h1><p>${service.short}</p><a class="gold-button inline-button" href="/contact?topic=${key}">Ask about this service <span>↗</span></a></div>
     </div>
-    <div class="detail-layout"><div class="detail-main"><p class="eyebrow">WHAT TO EXPECT</p><h2>A considered conversation, shaped around your question.</h2><div class="detail-notes">${service.details.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div></div><aside class="detail-aside"><span class="aside-label">Typical session</span><strong>${service.duration}</strong><span class="aside-rule"></span><span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/contact?topic=${key}">Start a conversation <span>→</span></a></aside></div>
+    <div class="detail-layout"><div class="detail-main"><p class="eyebrow">WHAT TO EXPECT</p><h2>A considered conversation, shaped around your question.</h2><div class="detail-notes">${service.details.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div></div><aside class="detail-aside"><span class="aside-label">Typical session</span><strong>${service.duration}</strong><span class="aside-rule"></span><span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/contact?topic=${key}">Start a conversation <span>→</span></a><button class="text-button" type="button" data-service-popout="${key}">Quick view <span aria-hidden="true">＋</span></button></aside></div>
   </section>`;
 };
 
-const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre.</p></div><div class="services-hub-layout"><div class="catalog-panel"><p class="catalog-status">14 cultural service pathways · choose the one that speaks to your question</p><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/contact">Start a private conversation <span aria-hidden="true">↗</span></a></div></aside></div>${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
+const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre.</p></div><div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 cultural service pathways · choose the one that speaks to your question</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/contact">Start a private conversation <span aria-hidden="true">↗</span></a></div></aside></div>${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
 
-const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div></section>`;
+const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved only on this device — nothing is sent anywhere unless you choose to share it in a conversation.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
 
 const approachPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">OUR APPROACH</p><h1>Warm guidance.<br /><em>Clear boundaries.</em></h1><p>Spiritual work can be beautiful without being vague. Our approach is reflective, culturally respectful, and connected to practical life.</p></div><div class="principles-route"><div class="principle-route"><span>01</span><h2>Listen first.</h2><p>Your lived experience sets the direction. We ask questions before we offer interpretation.</p></div><div class="principle-route"><span>02</span><h2>Stay grounded.</h2><p>Insight should help you make a clearer decision, not make you more afraid or dependent.</p></div><div class="principle-route"><span>03</span><h2>Respect your agency.</h2><p>You can pause, question, or say no. No service is more important than your wellbeing.</p></div></div><div class="route-callout warm-callout"><p class="eyebrow">A SIMPLE PROMISE</p><h2>No fear. No fixed fate. No pressure.</h2><p>Just a private space to reflect on what you are carrying and choose what to do with it next.</p><a class="gold-button inline-button" href="/contact">Talk with us <span>↗</span></a></div></section>`;
 
-const contactPage = () => `<section class="route-page contact-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">BEGIN YOUR CONVERSATION</p><h1>A simple hello<br /><em>is enough.</em></h1><p>Choose a topic, share only what feels comfortable, and prepare a private WhatsApp message in one step.</p></div><div class="contact-route-grid"><div class="contact-route-image" style="background-image:url('${assets.ancestors}')"></div><div class="contact-route-card"><form class="inquiry-form" data-inquiry-form><label for="topic">What would you like guidance on?</label><div class="select-wrap"><select id="topic" name="topic"><option value="dream interpretation">Dream interpretation</option><option value="love or relationships">Love or relationships</option><option value="protection and clearing">Protection and clearing</option><option value="prosperity and purpose">Prosperity and purpose</option><option value="ancestral connection">Ancestral connection</option></select><span>⌄</span></div><label for="message">A little about your question <small>(optional)</small></label><textarea id="message" name="message" rows="6" placeholder="Share only what feels comfortable..."></textarea><button class="gold-button" type="submit"><span data-submit-label>Prepare my WhatsApp message</span><span aria-hidden="true">↗</span></button><p class="form-notice">This opens WhatsApp in a new tab. Please do not send medical records, passwords, or information you would not want processed by Meta.</p><p class="form-status" data-form-status role="status" aria-live="polite"></p></form><div class="contact-route-number"><small>WhatsApp directly</small><a href="https://wa.me/27732552543" target="_blank" rel="noreferrer">+27 73 255 2543</a></div></div></div></section>`;
+const contactPage = () => `<section class="route-page contact-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">BEGIN YOUR CONVERSATION</p><h1>A simple hello<br /><em>is enough.</em></h1><p>Choose a topic, share only what feels comfortable, and prepare a private WhatsApp message in one step.</p></div><div class="contact-route-grid"><div class="contact-route-image" style="background-image:url('${assets.ancestors}')"></div><div class="contact-route-card"><form class="inquiry-form" data-inquiry-form><label for="client-name">Your name <small>(optional)</small></label><input id="client-name" name="name" type="text" autocomplete="name" placeholder="So we can greet you properly..." /><label for="topic">What would you like guidance on?</label><div class="select-wrap"><select id="topic" name="topic"><option value="dream interpretation">Dream interpretation</option><option value="love or relationships">Love or relationships</option><option value="protection and clearing">Protection and clearing</option><option value="prosperity and purpose">Prosperity and purpose</option><option value="ancestral connection">Ancestral connection</option></select><span>⌄</span></div><label for="message">A little about your question <small>(optional)</small></label><textarea id="message" name="message" rows="6" placeholder="Share only what feels comfortable..."></textarea><label for="client-time">Preferred contact time <small>(optional)</small></label><div class="select-wrap"><select id="client-time" name="time"><option value="">No preference</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="weekend">Weekend</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span data-submit-label>Prepare my WhatsApp message</span><span aria-hidden="true">↗</span></button><p class="form-notice">This opens WhatsApp in a new tab. Please do not send medical records, passwords, or information you would not want processed by Meta.</p><p class="form-status" data-form-status role="status" aria-live="polite"></p></form><div class="contact-route-number"><small>WhatsApp directly</small><a href="https://wa.me/27732552543" target="_blank" rel="noreferrer">+27 73 255 2543</a></div></div></div></section>`;
 
 const imageForPage = (page) => assets[page.imageKey] || assets.ancestors;
 
@@ -227,18 +242,140 @@ const prepareMotionTargets = () => {
 
 const applyTheme = (theme) => {
   document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f3ecdf' : '#080909');
   if (!themeToggle) return;
   const light = theme === 'light';
   themeToggle.setAttribute('aria-pressed', String(light));
   themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
 };
+const systemTheme = () => (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
 const storedTheme = (() => { try { return localStorage.getItem('azan-theme'); } catch { return null; } })();
-applyTheme(storedTheme || 'dark');
+applyTheme(storedTheme || systemTheme());
+try {
+  window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+    let saved = null;
+    try { saved = localStorage.getItem('azan-theme'); } catch {}
+    if (!saved) applyTheme(systemTheme());
+  });
+} catch {}
+const siteHeader = document.querySelector('.site-header');
+let scrollTicking = false;
+const syncHeaderState = () => {
+  siteHeader?.classList.toggle('is-scrolled', window.scrollY > 8);
+  const doc = document.documentElement;
+  const max = doc.scrollHeight - window.innerHeight;
+  const progress = document.querySelector('.scroll-progress');
+  if (progress) progress.style.width = `${max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0}%`;
+  const hero = document.querySelector('.hero-card');
+  if (hero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    hero.style.setProperty('--hero-shift', `${Math.min(36, window.scrollY * 0.06)}px`);
+  }
+  scrollTicking = false;
+};
+const requestScrollSync = () => { if (!scrollTicking) { scrollTicking = true; window.requestAnimationFrame(syncHeaderState); } };
+window.addEventListener('scroll', requestScrollSync, { passive: true });
+syncHeaderState();
 themeToggle?.addEventListener('click', () => {
   const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
   applyTheme(next);
   try { localStorage.setItem('azan-theme', next); } catch {}
 });
+
+
+const escapeHtml = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+
+const bindCatalogFilter = () => {
+  const chips = [...document.querySelectorAll('[data-catalog-filter]')];
+  if (!chips.length) return;
+  const cards = [...document.querySelectorAll('[data-catalog-card]')];
+  const status = document.querySelector('[data-catalog-status]');
+  const empty = document.querySelector('[data-catalog-empty]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const category = chip.dataset.catalogFilter;
+    chips.forEach((item) => { const active = item === chip; item.classList.toggle('is-active', active); item.setAttribute('aria-pressed', String(active)); });
+    const visible = cards.filter((card) => { const show = category === 'All' || card.dataset.category === category; card.hidden = !show; return show; });
+    if (status) status.textContent = `${visible.length} ${visible.length === 1 ? 'pathway' : 'pathways'} shown${category === 'All' ? '' : ` in ${category}`} · choose the one that speaks to your question`;
+    if (empty) empty.hidden = visible.length !== 0;
+  }));
+};
+
+const PATHFINDER = {
+  dreams: { service: '/services/dreams', title: 'Dream interpretation', text: 'Bring the dream that stayed with you. We explore its symbols and feelings together — no dream dictionary, no fixed prediction.', topic: 'dream interpretation' },
+  love: { service: '/services/love', title: 'Love & relationship guidance', text: 'A calmer space for honesty, boundaries and your next grounded step in love — whatever is happening right now.', topic: 'love or relationships' },
+  protection: { service: '/services/protection', title: 'Protection & clearing', text: 'For a heavy home, a heavy mind, or a season that needs grounding. Practical, calm, no fear-based pressure.', topic: 'protection and clearing' },
+  prosperity: { service: '/services/prosperity', title: 'Prosperity & purpose', text: 'For business, work and new doors: reflective insight connected to practical next steps you can actually take.', topic: 'prosperity and purpose' },
+  ancestors: { service: '/services/ancestors', title: 'Ancestral connection', text: 'Family memory, lineage and belonging — listened for with respect, and grounded in your life today.', topic: 'ancestral connection' }
+};
+
+const bindPathFinder = () => {
+  const form = document.querySelector('[data-path-finder]');
+  if (!form) return;
+  const result = form.querySelector('[data-finder-result]');
+  const title = form.querySelector('[data-finder-title]');
+  const text = form.querySelector('[data-finder-text]');
+  const serviceLink = form.querySelector('[data-finder-service]');
+  const whatsappLink = form.querySelector('[data-finder-whatsapp]');
+  form.querySelectorAll('input[name="finder-area"]').forEach((radio) => radio.addEventListener('change', () => {
+    const path = PATHFINDER[radio.value];
+    if (!path || !result) return;
+    title.textContent = path.title;
+    text.textContent = path.text;
+    serviceLink.setAttribute('href', routeHref(path.service));
+    whatsappLink.setAttribute('href', `https://wa.me/27732552543?text=${encodeURIComponent(`Hello Ancestral Path, I would like guidance with ${path.topic}. Please let me know how to begin.`)}`);
+    result.hidden = false;
+  }));
+};
+
+const DREAM_KEY = 'azan-dreams';
+const loadDreams = () => { try { return JSON.parse(localStorage.getItem(DREAM_KEY) || '[]'); } catch { return []; } };
+
+const bindDreamJournal = () => {
+  const form = document.querySelector('[data-dream-form]');
+  if (!form) return;
+  const list = form.querySelector('[data-dream-list]');
+  const status = form.querySelector('[data-dream-status]');
+  const render = () => {
+    const dreams = loadDreams();
+    list.innerHTML = dreams.map((dream, index) => `<li class="dream-item"><div><span class="dream-meta">${escapeHtml(dream.mood)} · ${escapeHtml(new Date(dream.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><p>${escapeHtml(dream.text)}</p></div><button type="button" class="dream-delete" data-dream-delete="${index}" aria-label="Delete this dream entry">Delete</button></li>`).join('');
+    if (status) status.textContent = dreams.length ? `${dreams.length} ${dreams.length === 1 ? 'dream' : 'dreams'} kept on this device.` : '';
+    list.querySelectorAll('[data-dream-delete]').forEach((button) => button.addEventListener('click', () => {
+      const dreamsNow = loadDreams();
+      dreamsNow.splice(Number(button.dataset.dreamDelete), 1);
+      try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreamsNow)); } catch {}
+      render();
+    }));
+  };
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const textValue = String(data.get('dream') || '').trim();
+    if (!textValue) return;
+    const dreams = [{ text: textValue, mood: String(data.get('mood') || 'Curious'), date: new Date().toISOString() }, ...loadDreams()].slice(0, 50);
+    try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreams)); } catch { if (status) status.textContent = 'Storage is unavailable on this device, so the dream could not be kept.'; return; }
+    form.reset();
+    render();
+  });
+  render();
+};
+
+/* Subtle 3D tilt — desktop fine-pointer only, never under reduced motion. */
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+const bindTilt = () => {
+  if (!finePointer.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.feature-card, .topic-card, .catalog-card, .library-card, .principle-route').forEach((card) => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = 'true';
+    card.setAttribute('data-tilt', '');
+    card.addEventListener('pointermove', (event) => {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / rect.width - 0.5;
+      const py = (event.clientY - rect.top) / rect.height - 0.5;
+      card.style.setProperty('--tilt-x', `${(-py * 6).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(px * 6).toFixed(2)}deg`);
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); });
+  });
+};
 
 const bindInquiryForms = () => {
   document.querySelectorAll('[data-inquiry-form]').forEach((inquiryForm) => {
@@ -252,7 +389,9 @@ const bindInquiryForms = () => {
       const status = inquiryForm.querySelector('[data-form-status]');
       const topic = data.get('topic');
       const message = String(data.get('message') || '').trim();
-      const text = [`Hello Ancestral Path, I would like guidance on ${topic}.`, message ? `Here is a little about my question: ${message}` : '', 'Please let me know how to begin.'].filter(Boolean).join('\n\n');
+      const clientName = String(data.get('name') || '').trim();
+      const preferredTime = String(data.get('time') || '').trim();
+      const text = [`Hello Ancestral Path, I would like guidance on ${topic}.`, clientName ? `My name is ${clientName}.` : '', message ? `Here is a little about my question: ${message}` : '', preferredTime ? `Preferred contact time: ${preferredTime}.` : '', 'Please let me know how to begin.'].filter(Boolean).join('\n\n');
       if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-busy', 'true'); const label = submitButton.querySelector('[data-submit-label]'); if (label) label.textContent = 'Opening WhatsApp…'; }
       const popup = window.open('https://wa.me/27732552543?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
       if (status) status.textContent = popup ? 'Your message is ready in WhatsApp — we look forward to hearing from you.' : 'Your browser blocked the new tab. Use the WhatsApp link below to continue.';
@@ -292,6 +431,10 @@ const renderRoute = (path, push = false) => {
   bindInquiryForms();
   bindHeroForm();
   bindLibrarySearch();
+  bindCatalogFilter();
+  bindPathFinder();
+  bindDreamJournal();
+  bindTilt();
   prepareMotionTargets();
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const heading = main?.querySelector('h1');
@@ -346,6 +489,10 @@ document.addEventListener('keydown', (event) => { if (event.key === 'Escape') cl
 
 bindInquiryForms();
 bindHeroForm();
+bindCatalogFilter();
+bindPathFinder();
+bindDreamJournal();
+bindTilt();
 normalizeInternalLinks();
 bindLibrarySearch();
 prepareMotionTargets();

@@ -1,0 +1,70 @@
+# Ancestral Path — Plan: add, change, polish, automate
+
+**Version:** 1.3.0 · **Date:** 14 Dec 2026 · **Status:** this pass shipped items marked ✅
+
+## Separate MUST-HAVE list (nothing here is optional fluff)
+
+### P0 — Must have before public launch
+- [x] ✅ No watermarked stock — owned, service-true imagery (see `docs/asset-register.md`)
+- [x] ✅ 40 real routes with per-page title/description/canonical/social tags + distinct 404
+- [x] ✅ WhatsApp conversion path on every page (header CTA, forms, floating concierge pill)
+- [x] ✅ Mobile menu, skip link, focus management, visible focus, reduced-motion support
+- [x] ✅ Auto dark/light from the phone/system setting, manual choice remembered
+- [ ] Real practitioner photography + written consent/releases (register process) — *needs a shoot/licence decision*
+- [ ] Legal operator, privacy contact, full privacy/terms review (SA POPIA) — *needs the real business details*
+- [ ] Custom domain + `SITE_ORIGIN` set to it (Vercel or GitHub Pages) — *needs domain choice*
+- [ ] Non-WhatsApp contact path (real enquiry endpoint + consent record) — *Stage 2 per PRODUCTION_ADVANCEMENT.md*
+
+### P1 — Should have (trust + conversion)
+- [x] ✅ Path finder (“where do I begin?”) → right service + prefilled WhatsApp
+- [x] ✅ Private on-device dream journal (nothing leaves the phone unless shared)
+- [x] ✅ Guidance catalogue category filters with counts + live announcements
+- [x] ✅ Enquiry form: optional name + preferred contact time flow into the WhatsApp message
+- [x] ✅ Service quick-view dialog wired on detail pages
+- [ ] Real prices/durations/availability — only when the business confirms them (no invented figures)
+- [ ] Booking/confirmation flow — *needs calendar + policies (Stage 2)*
+- [ ] Testimonials — only real, consented ones
+
+### P2 — Polish & delight
+- [x] ✅ Subtle 3D tilt on cards (desktop fine-pointer only)
+- [x] ✅ Hero parallax + drifting gold light, scroll-reveal, gold scroll-progress hairline
+- [x] ✅ Gold-foil buttons, film grain, glass sticky header, SVG icon system
+- [ ] Service-worker offline shell / install prompt (PWA completion)
+- [ ] WebP responsive `srcset` once final photography exists
+- [ ] Lighthouse budget enforced in CI against the production domain
+
+## Desktop vs mobile (automation behaviour)
+
+| Behaviour | Desktop (fine pointer) | Mobile / touch (coarse pointer) |
+|---|---|---|
+| 3D card tilt | ✅ pointermove tilt ≤6°, perspective | ❌ disabled; pressed/hover colour states only |
+| Hero parallax | ✅ scroll-driven, rAF-throttled | ✅ subtle (≤36px) or off with reduced motion |
+| Theme | follows OS; toggle overrides | follows phone dark/light setting automatically; toggle overrides |
+| Touch targets | standard | ≥44px chips, pills, links, finder choices |
+| Concierge pill | bottom-right | bottom-right, safe-area inset aware |
+| Motion | reveals, sheen, drift | same but calmer; all off under `prefers-reduced-motion` |
+
+## 3D / animation rules (kept honest, kept calm)
+- Motion tokens only: 120ms / 180ms / 260ms, `cubic-bezier(.2,.8,.2,1)`; hero drift is ambient-only.
+- Tilt max 6° with perspective; never on touch; never under reduced motion; never animates people/ceremony imagery.
+- Route changes: title + focus + live announcement first, then the reveal.
+
+## Automation already in place
+- Prebuild: route manifest + sitemap + robots sync (`scripts/sync-routes.mjs`)
+- Build: 40 prerendered documents + distinct 404 (`scripts/prepare-github-pages.mjs`)
+- Tests: content validation, smoke suite (routes/meta/assets/features), bundle budgets, CodeQL, dependency review — 9 GitHub workflows
+- Deploy: GitHub Pages (`.github/workflows/pages.yml`) **and** Vercel (`vercel.json`: immutable assets, security headers, CSP with Google Fonts)
+- Themes/data: OS-level `prefers-color-scheme` listener; dream journal + theme in `localStorage` only
+
+## Vercel setup steps
+1. Project `azan` (Azan Team) connected to `culturalpowers-africa/azan`, framework Vite, build `npm run build`, output `dist` (matches `vercel.json`).
+2. Production branch = `main`; feature branches get preview deployments automatically.
+3. Add the real domain in Vercel, point DNS, then set env `SITE_ORIGIN=https://<domain>` and redeploy so canonicals/sitemap/robots match.
+4. Keep GitHub Pages as-is or retire it once Vercel production is verified — not both as canonical.
+
+## Next sprint suggestion (in order)
+1. Domain + `SITE_ORIGIN` + Vercel production verification (this decides canonicals everywhere).
+2. Real-photo commission under the asset register; swap file-for-file.
+3. Enquiry endpoint (Stage 2) so WhatsApp is a choice, not the only door.
+4. PWA offline shell + Lighthouse in CI.
+5. Dependabot majors (Vite 8, actions v7) as standalone PRs.

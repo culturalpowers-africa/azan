@@ -25,6 +25,14 @@ The site exposes exactly 40 routes across the home experience, guidance and serv
 
 Key entry points include `/`, `/guidance`, `/dreams`, `/approach`, `/contact`, `/resources`, `/journal`, `/about`, `/community`, `/faq`, `/pricing`, `/privacy`, `/terms`, `/accessibility`, and the five service detail routes under `/services/`. Deeper pages cover dream preparation and follow-up, relationship communication and family boundaries, home grounding, prosperity for business, and ancestral lineage reflection.
 
+## Vercel (v1.3.0)
+
+`vercel.json` configures Vite builds (`npm run build` → `dist`) with immutable
+asset caching and the same security headers/CSP as nginx. Connect
+`culturalpowers-africa/azan` in the Azan Team, set `SITE_ORIGIN` to the
+production domain once chosen, and preview deployments are automatic per
+branch. See `docs/ROADMAP.md` for the full plan and must-have list.
+
 ## GitHub Pages
 
 The Pages workflow builds with `VITE_BASE_PATH=/azan/`, generates `dist/404.html` for direct nested-route loading, uploads the artifact, and deploys it with the official GitHub Pages actions. Once enabled for the repository, the site will be available at:
@@ -35,7 +43,7 @@ The same source works in Manus Preview because internal links normalize against 
 
 ## Visual assets
 
-Hero and service imagery is bundled under `images/` and imported through Vite, so the published GitHub Pages site does not depend on Manus-only `/manus-storage/` URLs. Replace the current editorial stock images with owned or licensed brand photography before a commercial launch if required.
+Hero and service imagery is bundled under `images/` and imported through Vite, so the published GitHub Pages site does not depend on Manus-only `/manus-storage/` URLs. As of v1.2.0 the site ships owned abstract brand art (landscape, weave, night, stone, ember textures — no people) instead of the previous watermarked stock comps; see `docs/asset-register.md`. Replace with commissioned, rights-cleared brand photography under the register process before a commercial launch. The high-end design pass is documented in `docs/high-end-pass.md`.
 
 ## CI and release workflows
 
