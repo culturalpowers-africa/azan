@@ -559,3 +559,19 @@ html[data-theme="light"] .dream-form textarea { background: rgba(255, 255, 255, 
   .hero-card::before { animation: none; }
   .feature-card[data-tilt], .topic-card[data-tilt], .catalog-card[data-tilt], .library-card[data-tilt], .principle-route[data-tilt] { transform: none !important; transition: none !important; }
 }
+
+/* v1.3.1 — deeper 3D: moving glare on tilted cards + hero mouse depth */
+.hero-card { background-position: calc(50% + var(--hero-mx, 0px)) calc(50% + var(--hero-shift, 0px) + var(--hero-my, 0px)); }
+.feature-card[data-tilt]::after, .topic-card[data-tilt]::after, .catalog-card[data-tilt]::after,
+.library-card[data-tilt]::after, .principle-route[data-tilt]::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(420px circle at var(--glare-x, 50%) var(--glare-y, 50%), rgba(243, 221, 154, .16), transparent 45%);
+  opacity: 0; transition: opacity var(--motion-standard) var(--ease-standard);
+}
+.feature-card[data-tilt]:hover::after, .topic-card[data-tilt]:hover::after, .catalog-card[data-tilt]:hover::after,
+.library-card[data-tilt]:hover::after, .principle-route[data-tilt]:hover::after { opacity: 1; }
+.catalog-card, .library-card, .principle-route { position: relative; }
+@media (prefers-reduced-motion: reduce) {
+  .feature-card[data-tilt]::after, .topic-card[data-tilt]::after, .catalog-card[data-tilt]::after,
+  .library-card[data-tilt]::after, .principle-route[data-tilt]::after { display: none; }
+}

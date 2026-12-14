@@ -370,11 +370,28 @@ const bindTilt = () => {
       const rect = card.getBoundingClientRect();
       const px = (event.clientX - rect.left) / rect.width - 0.5;
       const py = (event.clientY - rect.top) / rect.height - 0.5;
-      card.style.setProperty('--tilt-x', `${(-py * 6).toFixed(2)}deg`);
-      card.style.setProperty('--tilt-y', `${(px * 6).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-x', `${(-py * 8).toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${(px * 8).toFixed(2)}deg`);
+      card.style.setProperty('--glare-x', `${((px + 0.5) * 100).toFixed(1)}%`);
+      card.style.setProperty('--glare-y', `${((py + 0.5) * 100).toFixed(1)}%`);
     });
-    card.addEventListener('pointerleave', () => { card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--tilt-x', '0deg'); card.style.setProperty('--tilt-y', '0deg'); card.style.setProperty('--glare-x', '50%'); card.style.setProperty('--glare-y', '50%'); });
   });
+};
+
+const bindHeroParallax = () => {
+  const hero = document.querySelector('.hero-card');
+  if (!hero || hero.dataset.parallaxBound) return;
+  hero.dataset.parallaxBound = 'true';
+  if (!finePointer.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  hero.addEventListener('pointermove', (event) => {
+    const rect = hero.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    hero.style.setProperty('--hero-mx', `${(px * -14).toFixed(1)}px`);
+    hero.style.setProperty('--hero-my', `${(py * -10).toFixed(1)}px`);
+  });
+  hero.addEventListener('pointerleave', () => { hero.style.setProperty('--hero-mx', '0px'); hero.style.setProperty('--hero-my', '0px'); });
 };
 
 const bindInquiryForms = () => {
@@ -435,6 +452,7 @@ const renderRoute = (path, push = false) => {
   bindPathFinder();
   bindDreamJournal();
   bindTilt();
+  bindHeroParallax();
   prepareMotionTargets();
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const heading = main?.querySelector('h1');
@@ -493,6 +511,7 @@ bindCatalogFilter();
 bindPathFinder();
 bindDreamJournal();
 bindTilt();
+bindHeroParallax();
 normalizeInternalLinks();
 bindLibrarySearch();
 prepareMotionTargets();
