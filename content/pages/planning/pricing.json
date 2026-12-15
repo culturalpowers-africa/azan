@@ -16,6 +16,22 @@
     {
       "heading": "Ask first",
       "body": "Message us before booking if you are unsure which service fits."
+    },
+    {
+      "heading": "How pricing works",
+      "body": "Every service page shows its duration guide. The price is confirmed privately with you before any booking — and until owner-approved prices are published, no payment is taken on this website at all."
+    },
+    {
+      "heading": "Consultations",
+      "body": "Paid one-to-one sessions are the core of Azan: your time, attention and a considered reflective conversation, with the practitioner, delivery mode and terms confirmed in writing first."
+    },
+    {
+      "heading": "Courses, workshops & memberships",
+      "body": "Cultural courses, workshops, learning materials and future memberships will each publish their price and what is included before enrolment opens. Nothing is sold on promises of spiritual results."
+    },
+    {
+      "heading": "Never paying for a guaranteed outcome",
+      "body": "You pay for time and reflection — never for a promised result, a controlled person, wealth, or a fixed future. Prices, inclusions and refund terms are always disclosed before payment."
     }
   ],
   "links": [
@@ -26,6 +42,10 @@
     {
       "path": "/contact",
       "label": "Ask about availability"
+    },
+    {
+      "path": "/booking",
+      "label": "Make a booking enquiry"
     }
   ]
 }

@@ -775,3 +775,66 @@ html[data-theme="light"] .catalog-card .catalog-icon { background-color: var(--p
 @media (max-width: 700px) { .catalog-media { height: 98px; } }
 @media (max-width: 480px) { .catalog-media { height: 84px; } .catalog-card .catalog-icon { margin-top: -24px; } }
 @media (max-width: 380px) { .catalog-media { height: 72px; } }
+
+/* ============ AZAN PLATFORM v1.9 — divisions, culture, learn, booking, account, trust, admin ============ */
+.trust-note { margin: 1.5rem 0; padding: 1.25rem 1.4rem; border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-left: 4px solid var(--gold); border-radius: 14px; background: var(--panel); display: grid; gap: .45rem; }
+.trust-note h2 { margin: 0; }
+.trust-note p { margin: 0; }
+.detail-aside strong { overflow-wrap: anywhere; }
+.division-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+.division-card { display: block; overflow: hidden; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); background: var(--panel); color: inherit; text-decoration: none; transition: transform .35s cubic-bezier(.22,1,.36,1), border-color .35s; }
+.division-card:hover, .division-card:focus-visible { transform: translateY(-4px); border-color: var(--gold); }
+.division-media { display: block; height: 140px; background-size: cover; background-position: center; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+.division-card:hover .division-media { transform: scale(1.06); }
+.division-body { display: grid; gap: .4rem; padding: 1rem 1.1rem 1.15rem; }
+.division-body strong { font-family: 'Cormorant', serif; font-size: 1.35rem; line-height: 1.15; }
+.division-body p { margin: 0; }
+.culture-subjects { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.5rem; }
+.culture-subjects span, .people-chips span { border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent); border-radius: 999px; padding: .3rem .75rem; font-size: .8rem; letter-spacing: .04em; }
+.culture-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.culture-card { border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); border-radius: 16px; background: var(--panel); padding: 1.25rem; display: grid; gap: .6rem; align-content: start; }
+.culture-card h2 { margin: 0; }
+.culture-card p, .culture-card small { margin: 0; }
+.people-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.culture-empty, .account-empty { color: var(--gold-soft); padding: 1rem 0; }
+.learn-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.learn-card { overflow: hidden; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); background: var(--panel); }
+.learn-media { display: block; height: 130px; background-size: cover; background-position: center; }
+.learn-card > div { padding: 1rem 1.15rem 1.2rem; display: grid; gap: .4rem; }
+.learn-card h2 { margin: 0; font-size: 1.5rem; }
+.learn-card p { margin: 0; }
+.booking-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1.5rem; align-items: start; margin-top: 1.5rem; }
+.booking-form { display: grid; gap: .55rem; }
+.consent-check { display: flex !important; align-items: flex-start; gap: .6rem; font-size: .92rem; line-height: 1.45; }
+.consent-check input { width: auto !important; margin-top: .25rem; flex: 0 0 auto; }
+.booking-aside { position: sticky; top: 110px; }
+.account-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.account-panel { border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); border-radius: 16px; background: var(--panel); padding: 1.25rem; display: grid; gap: .55rem; align-content: start; }
+.account-panel h2 { margin: 0; }
+.account-panel p { margin: 0; }
+.account-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .4rem; }
+.account-list { list-style: none; margin: .3rem 0; padding: 0; display: grid; gap: .5rem; }
+.account-list li { display: grid; gap: .15rem; border-bottom: 1px dashed color-mix(in srgb, var(--gold) 35%, transparent); padding-bottom: .45rem; }
+.trust-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.trust-card { border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); border-radius: 16px; background: var(--panel); padding: 1.15rem; display: grid; gap: .45rem; align-content: start; }
+.trust-card h2 { margin: 0; font-size: 1.35rem; }
+.trust-card p { margin: 0; }
+.admin-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.admin-stats > div { border: 1px solid color-mix(in srgb, var(--gold) 28%, transparent); border-radius: 14px; background: var(--panel); padding: 1rem; display: grid; gap: .2rem; text-align: center; }
+.admin-stats strong { font-family: 'Cormorant', serif; font-size: 2rem; color: var(--gold-soft); }
+.admin-systems { display: grid; gap: .6rem; margin: 1.5rem 0; }
+.admin-systems > div { display: grid; grid-template-columns: minmax(180px, .6fr) minmax(0, 1.4fr); gap: 1rem; border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent); border-radius: 12px; background: var(--panel); padding: .9rem 1.1rem; }
+.platform-band { margin: 0; }
+@media (max-width: 960px) {
+  .division-grid, .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .booking-layout { grid-template-columns: minmax(0, 1fr); }
+  .booking-aside { position: static; }
+  .admin-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .division-grid, .culture-grid, .learn-grid, .account-grid, .trust-grid { grid-template-columns: minmax(0, 1fr); }
+  .admin-systems > div { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+  .division-media, .learn-media { height: 120px; }
+}
+.service-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.5rem; margin-bottom: 1.5rem; }
+@media (max-width: 640px) { .service-facts { grid-template-columns: minmax(0, 1fr); } }

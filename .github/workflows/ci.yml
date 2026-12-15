@@ -25,6 +25,11 @@ jobs:
         run: npm ci
       - name: Validate content contracts
         run: npm run check:content
+      - name: Validate pictures, catalogue fields and culture governance
+        run: |
+          npm run check:images
+          npm run check:catalogue
+          npm run check:culture
       - name: Run production smoke tests
         run: npm test
       - name: Audit production dependencies

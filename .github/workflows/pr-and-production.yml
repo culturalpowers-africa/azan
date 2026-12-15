@@ -27,9 +27,13 @@ jobs:
         run: npm run check:content
       - name: Validate every service/page picture resolves
         run: npm run check:images
+      - name: Validate complete 14-service catalogue fields
+        run: npm run check:catalogue
+      - name: Validate culture library governance and research areas
+        run: npm run check:culture
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Build + smoke test all 40 routes, meta, assets, features
+      - name: Build + smoke test all routes, meta, assets, features
         run: npm test
       - name: Enforce bundle budgets
         run: |

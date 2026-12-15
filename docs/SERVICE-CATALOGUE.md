@@ -1,4 +1,6 @@
 # Service catalogue — Phase 1 worksheet (14 services)
+> **v1.9.0 update:** every field below is now rendered on each service's own live page (`/services/catalogue/<id>`). Unapproved items display honestly as “Confirmed before booking / on enquiry” — they become approved values only when the owner signs the checklist below.
+
 
 Source of truth for purpose/suitable/includes: existing site copy (`main.js`
 services + catalogue summaries). **Nothing in the ⏳ columns may be published**

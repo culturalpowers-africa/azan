@@ -121,23 +121,23 @@ const ICONS = {
 };
 
 const serviceCatalog = [
-  { id: 'dreams', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['moon']), image: 'dreams', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.' },
-  { id: 'love-clarity', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'communication', title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.' },
-  { id: 'marriage-support', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['circles']), image: 'marriage', title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.' },
-  { id: 'family-peace', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['home']), image: 'gathering', title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.' },
-  { id: 'ancestral-connection', category: 'Ancestral work', division: 'Ancestral heritage', icon: svgIcon(ICONS['spark']), image: 'ancestors', title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.' },
-  { id: 'business-growth', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['compass']), image: 'business', title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.' },
-  { id: 'protection-grounding', category: 'Grounding', division: 'Reflection', icon: svgIcon(ICONS['shield']), image: 'protection', pos: '50% 65%', title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.' },
-  { id: 'luck-opportunity', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['sun']), image: 'opportunity', title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.' },
-  { id: 'release-patterns', category: 'Grounding', division: 'Reflection', icon: svgIcon(ICONS['waves']), image: 'release', title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.' },
-  { id: 'confidence', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['diamond']), image: 'reflection', title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.' },
-  { id: 'new-love', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'newlove', title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.' },
-  { id: 'home-peace', category: 'Grounding', division: 'Family & home', icon: svgIcon(ICONS['home']), image: 'protection', pos: '68% 30%', title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.' },
-  { id: 'jealousy-conflict', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['waves']), image: 'communication', pos: '74% 30%', title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.' },
-  { id: 'future-direction', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['arrow']), image: 'future', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.' }
+  { id: 'dreams', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['moon']), image: 'dreams', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For you if a dream keeps returning, or a person, place or symbol stays with you after waking.', includes: ['A guided exploration of the dream scene, feelings and memories it brings up', 'Reflection on personal symbolism rather than a one-size-fits-all dream dictionary', 'Notes and a practical prompt to carry into ordinary life'], duration: '45–60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'What if I only remember part of the dream?', faqA: 'Bring what you remember — an image, a feeling, or the moment before waking. Partial dreams are enough to begin.', },
+  { id: 'love-clarity', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'communication', title: 'Love and relationship clarity', summary: 'Create space for honest communication, boundaries, healing, and your next grounded choice.', planDivision: 'Relationships & Family', audience: 'For you if you feel uncertain in love, stuck in a communication pattern, facing an ending, or hoping for new love.', includes: ['A calm conversation about clarity, boundaries and honest communication', 'Space to hear your own needs without pressure to decide quickly', 'A grounded next step that stays within your control'], duration: '45–60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Can you change what another person does?', faqA: 'No. Guidance helps you understand your needs and choices; it never promises to control another person.', },
+  { id: 'marriage-support', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['circles']), image: 'marriage', title: 'Marriage and partnership support', summary: 'Reflect on distance, conflict, trust, and the conversations that may help you reconnect.', planDivision: 'Relationships & Family', audience: 'For couples in a difficult season — distance, conflict, trust questions, or a wish to reconnect.', includes: ['Reflective space for both perspectives where appropriate', 'Conversation prompts for trust, repair and reconnection', 'A practical next step you choose together or alone'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Do both partners need to attend?', faqA: 'No. You can begin alone, and whether a joint conversation is suitable is discussed with you first.', },
+  { id: 'family-peace', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['home']), image: 'gathering', title: 'Family and in-law peace', summary: 'Work through family tension with boundaries, perspective, and practical communication.', planDivision: 'Relationships & Family', audience: 'For family or in-law tension, loyalty pressure, boundaries and communication that keeps repeating.', includes: ['A perspective on the family pattern, not blame', 'Boundary and communication reflection', 'Practical language for a calmer family conversation'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you take sides?', faqA: 'No. The work stays with patterns, boundaries and choices — not judgement about who is right.', },
+  { id: 'ancestral-connection', category: 'Ancestral work', division: 'Ancestral heritage', icon: svgIcon(ICONS['spark']), image: 'ancestors', title: 'Ancestral connection', summary: 'Make room for lineage, memory, belonging, grief, and the wisdom you carry forward.', planDivision: 'Ancestral Heritage & Reflection', audience: 'For questions about family memory, lineage, grief, belonging, or feeling called back to your roots.', includes: ['Respectful space for family stories, names, photographs and memory', 'Reflection connecting memory to present-day choices', 'A grounded way to carry lineage without being weighed down by it'], duration: '60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'What can I bring?', faqA: 'A name, a story, a photograph, or simply the feeling you want to explore. You choose what to share.', },
+  { id: 'business-growth', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['compass']), image: 'business', title: 'Business and purpose', summary: 'Bring a stalled plan or decision and leave with clearer priorities and practical next steps.', planDivision: 'Purpose & Personal Development', audience: 'For business owners and people in career transition facing a decision, a stalled plan, or unclear priorities.', includes: ['Reflection connected to real numbers, people and deadlines', 'Priority-setting and practical next steps', 'A momentum plan you control — no outcome is guaranteed'], duration: '45–60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you guarantee business growth?', faqA: 'No. Reflection can support a decision; growth still depends on informed action and circumstances.', },
+  { id: 'protection-grounding', category: 'Grounding', division: 'Reflection', icon: svgIcon(ICONS['shield']), image: 'protection', pos: '50% 65%', title: 'Protection and grounding', summary: 'Build calmer daily and home practices without fear, dependency, or pressure to buy materials.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For heavy feelings, conflict at home, or losing your daily rhythm and needing to reset.', includes: ['Grounding, home-care and journaling practices matched to your beliefs', 'Simple rituals and routines for a steadier home', 'Safety-first guidance — professional care always comes first where needed'], duration: '60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will I be told something is wrong with my home?', faqA: 'No fear-based language. We focus on practical grounding and calm, never pressure to buy materials.', },
+  { id: 'luck-opportunity', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['sun']), image: 'opportunity', title: 'Opportunity and momentum', summary: 'Reflect on new doors, readiness, and the real actions that turn possibility into movement.', planDivision: 'Purpose & Personal Development', audience: 'For new opportunities, open doors, or plans that feel stalled and need real movement.', includes: ['Reflection on readiness and timing in your own terms', 'Concrete actions that create momentum', 'A clear view of what is — and is not — within your control'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Does this guarantee luck?', faqA: 'No. We focus on readiness and action; nobody can guarantee an opportunity or its outcome.', },
+  { id: 'release-patterns', category: 'Grounding', division: 'Reflection', icon: svgIcon(ICONS['waves']), image: 'release', title: 'Release harmful patterns', summary: 'Name what keeps repeating and choose supportive boundaries, habits, and sources of care.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For patterns that repeat in relationships, habits or self-talk and you want to choose differently.', includes: ['Naming the pattern with compassion, without shame', 'Supportive boundaries, habits and sources of care', 'A small, repeatable practice to replace the old loop'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'How fast will the pattern change?', faqA: 'Change is gradual. We agree on a realistic first practice and review progress honestly with you.', },
+  { id: 'confidence', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['diamond']), image: 'reflection', title: 'Spiritual confidence', summary: 'Reconnect with your values, intuition, and agency without fixed-fate predictions.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For self-doubt, decision fog, or wanting to reconnect with your values, intuition and agency.', includes: ['Reflection on values and inner knowing', 'Practical confidence practices for everyday decisions', 'Space to trust your voice without fixed-fate predictions'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you tell me what my future holds?', faqA: 'No fixed predictions. We strengthen the clarity you already carry so you can choose your next step.', },
+  { id: 'new-love', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['heart']), image: 'newlove', title: 'New love and readiness', summary: 'Clarify what you want, what you will not repeat, and how to approach connection with care.', planDivision: 'Relationships & Family', audience: 'For seeking new love, recovering from an ending, or learning what you will not repeat.', includes: ['Clarity on wants, values and non-negotiables', 'A care-first approach to meeting new people', 'Reflection on old patterns so they are not carried forward blindly'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Can you bring a specific person into my life?', faqA: 'No. Guidance supports readiness and honest choices; it never promises to control another person.', },
+  { id: 'home-peace', category: 'Grounding', division: 'Family & home', icon: svgIcon(ICONS['home']), image: 'protection', pos: '68% 30%', title: 'Peace in the home', summary: 'Create a steadier atmosphere through simple rituals, communication, and practical care.', planDivision: 'Relationships & Family', audience: 'For a household that feels tense or unsettled and you want a steadier atmosphere at home.', includes: ['Simple home rituals and rhythms for calm', 'Communication reflection for household members', 'Practical care steps for the spaces you live in'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Do I need materials or products?', faqA: 'No. Practices use ordinary household rhythms; you will never be pressured to buy anything.', },
+  { id: 'jealousy-conflict', category: 'Relationships', division: 'Relationships', icon: svgIcon(ICONS['waves']), image: 'communication', pos: '74% 30%', title: 'Jealousy and conflict', summary: 'Understand the pattern, protect your boundaries, and prepare a calmer conversation.', planDivision: 'Relationships & Family', audience: 'For jealousy or conflict affecting a relationship and you want to understand the pattern beneath it.', includes: ['Non-judgemental reflection on triggers and needs', 'Boundaries that protect trust on all sides', 'Preparation for a calmer, honest conversation'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will this conversation be used against me?', faqA: 'No. What you share stays private, and the session focuses on understanding — not blame.', },
+  { id: 'future-direction', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['arrow']), image: 'future', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.', planDivision: 'Purpose & Personal Development', audience: 'For broad future questions, big transitions, or feeling unsure what comes next.', includes: ['Turning a broad question into one honest next step', 'Reflection on priorities, timing and readiness', 'A manageable plan for the next season — not a fixed fate'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you predict my future?', faqA: 'No. We make the next step clearer; your choices and actions shape what follows.', }
 ];
 
-const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/contact?topic=${encodeURIComponent(service.title.toLowerCase())}">Explore this path <span aria-hidden="true">→</span></a></div></article>`;
+const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello Ancestral Path, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
 
 const carePromises = [
   { title: 'Respect before interpretation', body: 'We listen to your language, family context, beliefs, and boundaries before offering reflection.' },
@@ -159,9 +159,18 @@ const routeMeta = {
   '/services/love': { title: 'Ancestral Path — Love & Relationship Guidance', description: 'Reflective support for relationship uncertainty, communication, boundaries, and your next honest step.' },
   '/services/protection': { title: 'Ancestral Path — Protection & Clearing', description: 'Grounded spiritual support for heavy feelings, home-care, daily rhythm, and practical wellbeing.' },
   '/services/prosperity': { title: 'Ancestral Path — Prosperity & Purpose', description: 'Reflective support for business decisions, career transitions, purpose, and practical momentum.' },
-  '/services/ancestors': { title: 'Ancestral Path — Ancestral Connection', description: 'A respectful conversation about family memory, lineage, belonging, grief, and present-day choices.' }
+  '/services/ancestors': { title: 'Ancestral Path — Ancestral Connection', description: 'A respectful conversation about family memory, lineage, belonging, grief, and present-day choices.' },
+  '/divisions': { title: 'Ancestral Path — Six Divisions', description: 'Explore the six Azan platform divisions: heritage, ancestral reflection, spiritual guidance, relationships, purpose, and learning.' },
+  '/culture': { title: 'Ancestral Path — African Cultural Knowledge Library', description: 'A searchable research structure for African cultures by region and people. Entries publish only when sourced and culturally reviewed.' },
+  '/learn': { title: 'Ancestral Path — Learning', description: 'Learning paths, courses in development, workshops, interviews, articles and materials for heritage and personal reflection.' },
+  '/practitioners': { title: 'Ancestral Path — Practitioners', description: 'How Azan verifies practitioners before any profile, qualification or service assignment is published.' },
+  '/booking': { title: 'Ancestral Path — Booking Enquiry', description: 'Start a booking enquiry: choose a service, practitioner preference, delivery, date and time zone. Nothing is charged until details are agreed.' },
+  '/account': { title: 'Ancestral Path — Your Private Space', description: 'Your private journal, enquiry history, consent preferences and settings on this device. No password and no payment are taken here.' },
+  '/trust': { title: 'Ancestral Path — Trust, Safety & Representation', description: 'How Azan protects visitors: verified practitioners, permission for cultural material, no fear-based selling, POPIA-aware privacy.' },
+  '/admin': { title: 'Ancestral Path — Operations Overview', description: 'How Azan content, services, enquiries and deploys are managed: GitHub pull requests, tests, then deployment after merge.' }
 };
 contentPages.forEach((page) => { routeMeta[page.path] = { title: `Ancestral Path — ${page.title}`, description: page.intro }; });
+serviceCatalog.forEach((service) => { routeMeta[`/services/catalogue/${service.id}`] = { title: `Ancestral Path — ${service.title}`, description: service.summary }; });
 
 const serviceCard = (key, service) => `
   <article class="route-service-card">
@@ -171,13 +180,206 @@ const serviceCard = (key, service) => `
 
 const detailPage = (key) => {
   const service = services[key];
+  const catalogueByKey = { dreams: 'dreams', love: 'love-clarity', protection: 'protection-grounding', prosperity: 'business-growth', ancestors: 'ancestral-connection' };
+  const cat = serviceCatalog.find((item) => item.id === catalogueByKey[key]);
   return `<section class="route-page service-detail-page">
     <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${service.image}')">
       <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${service.eyebrow}</p><h1>${service.title}</h1><p>${service.short}</p><a class="gold-button inline-button" href="/contact?topic=${key}">Ask about this service <span>↗</span></a></div>
     </div>
     <div class="detail-layout"><div class="detail-main"><p class="eyebrow">WHAT TO EXPECT</p><h2>A considered conversation, shaped around your question.</h2><div class="detail-notes">${service.details.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div></div><aside class="detail-aside"><span class="aside-label">Typical session</span><strong>${service.duration}</strong><span class="aside-rule"></span><span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/contact?topic=${key}">Start a conversation <span>→</span></a><button class="text-button" type="button" data-service-popout="${key}">Quick view <span aria-hidden="true">＋</span></button></aside></div>
+    ${cat ? `<div class="detail-layout"><div class="detail-main"><p class="eyebrow">SESSION FACTS</p><h2>Price, practitioner, delivery & booking — up front.</h2><div class="service-facts">${[['Duration', cat.duration], ['Price', `${cat.price} — confirmed before booking; no payment is taken on this website yet.`], ['Practitioner responsible', cat.practitioner], ['Delivery', `${cat.delivery} — online or in-person confirmed on enquiry.`], ['Booking & cancellation', `${cat.booking}. Nothing is confirmed or charged until agreed with you.`], ['Platform division', cat.planDivision]].map(([label, value], index) => `<div class="detail-note"><span>0${index + 1}</span><p><strong>${label}:</strong> ${value}</p></div>`).join('')}</div>
+    <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><div class="faq-list"><details><summary>${cat.faqQ}<span>＋</span></summary><p>${cat.faqA}</p></details><details><summary>How much does this session cost?<span>＋</span></summary><p>The price is confirmed with you before any booking or payment, and no payment is taken on this website yet.</p></details><details><summary>What are the booking and cancellation terms?<span>＋</span></summary><p>Nothing is booked or charged until availability, practitioner, delivery, price and terms are agreed with you in writing. If plans change, tell us on WhatsApp as early as you can.</p></details></div>
+    <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. Reflective guidance only — no fixed predictions, no guaranteed outcomes, and never a replacement for professional care.</p></div>
+    <a class="outline-button" href="/services/catalogue/${cat.id}">Open the full catalogue service page <span>→</span></a></div></div>` : ''}
   </section>`;
 };
+
+const whatsappEnquiry = (text) => `https://wa.me/27732552543?text=${encodeURIComponent(text)}`;
+
+const catalogueDetailPage = (service) => {
+  const image = assets[service.image] || assets.ancestors;
+  const faqs = [
+    { q: service.faqQ, a: service.faqA },
+    { q: 'How much does this session cost?', a: 'The price is confirmed with you before any booking or payment. No payment is taken on this website yet, and you will never be charged without agreeing the price first.' },
+    { q: 'Who will I speak with, and how will the session happen?', a: 'A verified practitioner is assigned and the delivery mode — online or in-person — is confirmed with you during your enquiry. Practitioner profiles publish only after verification.' },
+    { q: 'What are the booking and cancellation terms?', a: 'Send a booking enquiry first — nothing is booked or charged until availability, price, practitioner, delivery and terms are agreed with you in writing. If plans change, tell us on WhatsApp as early as you can so the time can be offered to someone else.' },
+    { q: 'What are the boundaries of this service?', a: 'This is reflective guidance only: no fixed predictions, no guaranteed outcomes, never a promise to control another person, and never a replacement for medical, mental-health or legal care.' }
+  ];
+  const facts = [
+    ['Duration', service.duration],
+    ['Price', `${service.price} — confirmed with you before booking. No payment is taken on this website yet.`],
+    ['Practitioner responsible', service.practitioner],
+    ['Delivery', `${service.delivery} — online or in-person options are confirmed during your enquiry.`],
+    ['Booking & cancellation', `${service.booking}. No booking is confirmed and nothing is charged until the details are agreed with you.`],
+    ['Platform division', service.planDivision || service.division]
+  ];
+  return `<section class="route-page service-detail-page">
+    <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${image}')">
+      <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${(service.planDivision || service.division).toUpperCase()}</p><h1>${service.title}</h1><p>${service.summary}</p><a class="gold-button inline-button" href="/booking?service=${service.id}">Start a booking enquiry <span>↗</span></a></div>
+    </div>
+    <div class="detail-layout"><div class="detail-main">
+      <p class="eyebrow">WHO THIS IS FOR</p><h2>${service.audience}</h2>
+      <p class="eyebrow">WHAT THE SESSION INCLUDES</p><h2>A considered conversation, shaped around your question.</h2>
+      <div class="detail-notes">${service.includes.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div>
+      <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><h2>Clear answers before you begin.</h2>
+      <div class="faq-list">${faqs.map((faq) => `<details><summary>${faq.q}<span>＋</span></summary><p>${faq.a}</p></details>`).join('')}</div>
+      <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. You may pause or stop at any time. Reflective guidance does not replace professional care, and no outcome is ever guaranteed.</p></div>
+    </div><aside class="detail-aside"><span class="aside-label">Session facts</span>${facts.map(([label, value]) => `<span class="aside-label">${label}</span><strong>${value}</strong><span class="aside-rule"></span>`).join('')}<span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/booking?service=${service.id}">Start a booking enquiry <span>→</span></a><a class="text-button" href="${whatsappEnquiry(`Hello Ancestral Path, I would like to enquire about ${service.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a><a class="text-button" href="/practitioners">How practitioners are verified <span>→</span></a></aside></div>
+  </section>`;
+};
+
+const platformDivisions = [
+  { name: 'African Heritage & Culture', blurb: 'Cultural education, traditions, storytelling, heritage preservation and community knowledge.', href: '/culture', status: 'Culture Library — research structure live', imageKey: 'gathering' },
+  { name: 'Ancestral Heritage & Reflection', blurb: 'Family heritage exploration, remembrance, ancestral history and reflective guidance.', href: '/services/catalogue/ancestral-connection', status: 'Service live in catalogue', imageKey: 'lineage' },
+  { name: 'Spiritual Reflection & Personal Guidance', blurb: 'Dream interpretation, personal reflection, life direction and spiritual confidence.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'dreamsnight' },
+  { name: 'Relationships & Family', blurb: 'Love, marriage, family relationships, conflict resolution and household peace.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'marriage' },
+  { name: 'Purpose & Personal Development', blurb: 'Business reflection, opportunity planning, confidence, personal growth and life transitions.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'business' },
+  { name: 'African Learning & Community', blurb: 'Workshops, cultural courses, educational resources, interviews and community programmes.', href: '/learn', status: 'Learning hub live — courses in development', imageKey: 'community' }
+];
+
+const divisionsPage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE AZAN PLATFORM</p><h1>Six divisions.<br /><em>One trusted home.</em></h1><p>Azan is growing from a guidance website into an African cultural, ancestral, heritage and personal-guidance platform. These are the six divisions that organise everything — services, culture, learning and community. They are proposed divisions, not claims that every service is already offered.</p></div>
+  <div class="division-grid">${platformDivisions.map((item, index) => { const count = serviceCatalog.filter((service) => service.planDivision === item.name).length; return `<a class="division-card" href="${item.href}"><span class="division-media" aria-hidden="true" style="background-image:url('${assets[item.imageKey] || assets.ancestors}')"></span><span class="division-body"><small>DIVISION 0${index + 1} · ${item.status.toUpperCase()}</small><strong>${item.name}</strong><p>${item.blurb}</p><small>${count ? `${count} catalogue ${count === 1 ? 'pathway' : 'pathways'} · ` : ''}Explore <span aria-hidden="true">→</span></small></span></a>`; }).join('')}</div>
+  <div class="route-callout"><p class="eyebrow">HOW AZAN GROWS</p><h2>Accuracy first, then expansion.</h2><p>Azan launches with Southern African cultures first, then East Africa, then expands across the continent through verified research and community participation — never by claiming all traditions are the same.</p><a class="outline-button" href="/culture">See the Culture Library plan <span>→</span></a></div>
+</section>`;
+
+const cultureAreas = [
+  { region: 'Southern Africa', phase: 'Launch first', peoples: ['Zulu', 'Xhosa', 'Sotho', 'Tswana', 'Venda', 'Tsonga', 'Swati', 'Ndebele'] },
+  { region: 'East Africa', phase: 'Second', peoples: ['Baganda', 'Banyankole', 'Basoga', 'Kikuyu', 'Luo', 'Maasai', 'Oromo', 'Somali'] },
+  { region: 'West Africa', phase: 'Expansion', peoples: ['Yoruba', 'Igbo', 'Akan', 'Ewe', 'Wolof', 'Mandinka'] },
+  { region: 'Central Africa', phase: 'Expansion', peoples: ['Kongo', 'Luba', 'Mongo', 'Fang', 'Chokwe'] },
+  { region: 'North Africa', phase: 'Expansion', peoples: ['Amazigh', 'Egyptian', 'Nubian', 'Tuareg'] }
+];
+
+const culturePage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/divisions">← Six divisions</a><p class="eyebrow">AFRICAN CULTURAL KNOWLEDGE LIBRARY</p><h1>Knowledge with<br /><em>sources attached.</em></h1><p>A searchable library organised by region, people, language and cultural subject — built so nothing is published without sources, a named contributor or cultural reviewer, and a review date.</p></div>
+  <div class="trust-note"><p class="eyebrow">HONEST STATUS</p><h2>No cultural entries are published yet.</h2><p>Below are research areas only. Listing a people or region is never a claim that communities share the same beliefs or practices. An entry publishes only when it has references, a contributor and cultural reviewer, a review date and corrections history — and sacred or restricted knowledge stays private.</p></div>
+  <div class="library-tools"><label for="culture-search">Search regions and peoples</label><input id="culture-search" data-culture-search type="search" placeholder="Try Zulu, East Africa, Maasai..." aria-describedby="culture-results" /><p id="culture-results" class="library-results" data-culture-count role="status" aria-live="polite"></p></div>
+  <div class="culture-subjects" aria-label="Research subjects"><span>Storytelling</span><span>Family heritage</span><span>Language</span><span>Home & daily life</span><span>Reflection practices</span><span>Community knowledge</span></div>
+  <div class="culture-grid">${cultureAreas.map((area) => `<article class="culture-card" data-culture-card data-search="${`${area.region} ${area.phase} ${area.peoples.join(' ')} storytelling family heritage language home daily life reflection practices community knowledge`.toLowerCase()}"><p class="eyebrow">${area.phase.toUpperCase()}</p><h2>${area.region}</h2><p>Research area — no entries published yet. Entries publish only with sources and a named cultural reviewer.</p><div class="people-chips">${area.peoples.map((people) => `<span>${people}</span>`).join('')}</div><small>Research subjects: storytelling · family heritage · language · home & daily life · reflection practices · community knowledge. Entry languages are recorded from the community language name, per entry.</small><small>Every future entry will show: community · country & region · original language & alternative names · history · sources · contributor / reviewer · date reviewed · corrections history.</small></article>`).join('')}</div>
+  <div class="culture-empty" data-culture-empty hidden>No research areas match that search. Try a region or people name.</div>
+  <div class="route-callout warm-callout"><p class="eyebrow">COMMUNITY KNOWLEDGE</p><h2>Permission comes before publishing.</h2><p>Community-owned material publishes only with permission. If you are a cultural contributor or reviewer for Southern or East African communities, start a conversation with us on WhatsApp.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello Ancestral Path, I would like to talk about contributing to or reviewing content for the African Cultural Knowledge Library.')}" target="_blank" rel="noreferrer">Talk about contributing ↗</a></div>
+</section>`;
+
+const learningPaths = [
+  { title: 'Beginning with family memory', audience: 'For exploring lineage, names, photographs and the stories that shape you.', meta: 'Articles & guided prompts now · course after review', href: '/journal/ancestral-memory', imageKey: 'lineage' },
+  { title: 'Understanding your dreams', audience: 'For keeping a dream journal and reading symbols through your own memory and feelings.', meta: 'Private journal now · guided path in development', href: '/dreams', imageKey: 'dreamsnight' },
+  { title: 'Boundaries in love & family', audience: 'For communication, in-law peace and saying yes and no with care.', meta: 'Articles now · workshop format in development', href: '/journal/relationship-boundaries', imageKey: 'communication' },
+  { title: 'Grounding home & daily rhythm', audience: 'For steadier home atmosphere, morning rituals and calmer days.', meta: 'Articles now · workshop format in development', href: '/journal/grounding-at-home', imageKey: 'protection' },
+  { title: 'Purpose, work & momentum', audience: 'For business reflection, opportunity and choosing a meaningful next step.', meta: 'Articles now · course after review', href: '/journal/prosperity-with-purpose', imageKey: 'business' }
+];
+
+const learnPage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/divisions">← Six divisions</a><p class="eyebrow">AFRICAN LEARNING & COMMUNITY</p><h1>Learn at the<br /><em>pace of reflection.</em></h1><p>Learning paths built from the same reflective work as our services — articles and guided prompts today, with cultural courses, workshops and recorded interviews added only after review and permission.</p></div>
+  <div class="learn-grid">${learningPaths.map((path, index) => `<article class="learn-card"><span class="learn-media" aria-hidden="true" style="background-image:url('${assets[path.imageKey] || assets.ancestors}')"></span><div><p class="eyebrow">PATH 0${index + 1} · ${path.meta.toUpperCase()}</p><h2>${path.title}</h2><p>${path.audience}</p><a class="text-button" href="${path.href}">Begin this path <span aria-hidden="true">→</span></a></div></article>`).join('')}</div>
+  <div class="three-column-notes">
+    <div><span>01</span><h3>Cultural courses</h3><p>In development: structured heritage courses publish only with sourced content and named reviewers. No enrolment or payment is taken yet.</p></div>
+    <div><span>02</span><h3>Workshops & gatherings</h3><p>Small circles and practical workshops are announced on the community events page when confirmed. <a href="/community/events">See gatherings →</a></p></div>
+    <div><span>03</span><h3>Interviews & materials</h3><p>Recorded interviews publish only with permission from every contributor. Articles and prompts are available now in the <a href="/journal">journal</a> and <a href="/resources">resources library</a>.</p></div>
+  </div>
+  <div class="trust-note"><p class="eyebrow">LANGUAGES</p><h2>English first — reviewed translations next.</h2><p>Site content launches in English. Southern African language editions (for example isiZulu, isiXhosa, Sesotho and Setswana) will be added per community review — cultural content is never machine-translated and published unchecked.</p></div>
+</section>`;
+
+const practitionersPage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/guidance">← Guidance</a><p class="eyebrow">VERIFIED PRACTITIONER NETWORK</p><h1>Verified before<br /><em>they are listed.</em></h1><p>Azan does not publish practitioner names, photographs or qualifications until they have been checked. This page explains the standard every practitioner must meet before a profile appears.</p></div>
+  <div class="principles-route">
+    <div class="principle-route"><span>01</span><h2>Identity & qualifications checked</h2><p>Stated qualifications, training and experience are verified — never invented, exaggerated or copied from marketing claims.</p></div>
+    <div class="principle-route"><span>02</span><h2>Experience reviewed</h2><p>Relevant practice experience is reviewed against the services they will offer, including their cultural context and limits.</p></div>
+    <div class="principle-route"><span>03</span><h2>Community accountability</h2><p>Where work touches community-owned knowledge, permission and accountability come first. Sacred or restricted knowledge is never published.</p></div>
+    <div class="principle-route"><span>04</span><h2>Boundaries & safety</h2><p>Practitioners agree to reflective-only practice: no fear-based selling, no promised outcomes, and professional care always comes first.</p></div>
+  </div>
+  <div class="detail-layout"><div class="detail-main"><p class="eyebrow">WHAT A PUBLISHED PROFILE WILL SHOW</p><h2>Everything you need to choose with confidence.</h2><div class="detail-notes">
+    <div class="detail-note"><span>01</span><p>Name and photograph — only with the practitioner’s consent</p></div>
+    <div class="detail-note"><span>02</span><p>Verified qualifications and experience, in their own accurate words</p></div>
+    <div class="detail-note"><span>03</span><p>Services offered, languages, and online or in-person delivery</p></div>
+    <div class="detail-note"><span>04</span><p>How to enquire, and the consent and boundary standards they work to</p></div>
+  </div></div><aside class="detail-aside"><span class="aside-label">Current status</span><strong>Verification in progress</strong><span class="aside-rule"></span><p>No individual profiles are published yet. When you enquire, a suitable practitioner is matched privately and confirmed with you before anything is booked.</p><a class="outline-button" href="/booking">Make a booking enquiry <span>→</span></a><a class="text-button" href="/trust">Read our trust standards <span>→</span></a></aside></div>
+</section>`;
+
+const bookingPage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/guidance">← Guidance</a><p class="eyebrow">BOOKING ENQUIRY</p><h1>Choose a service.<br /><em>We confirm together.</em></h1><p>Tell us the service, practitioner preference, delivery, date and time zone that suit you. This sends a private WhatsApp enquiry — it is not a confirmed booking, and no payment is taken on this website.</p></div>
+  <div class="three-column-notes journey-steps">
+    <div><span>01</span><h3>Choose a service</h3><p>Every catalogue service has its own page with purpose, audience, inclusions, duration guide and FAQs.</p></div>
+    <div><span>02</span><h3>Share preferences</h3><p>Practitioner preference, online or in-person, preferred date and time zone.</p></div>
+    <div><span>03</span><h3>We confirm together</h3><p>Availability, practitioner, delivery, price and cancellation terms are agreed with you before anything is booked or charged.</p></div>
+  </div>
+  <div class="booking-layout"><form class="booking-form inquiry-form" data-booking-form>
+    <label for="booking-service">Service</label>
+    <div class="select-wrap"><select id="booking-service" name="service" required>${serviceCatalog.map((service) => `<option value="${service.id}">${service.title}</option>`).join('')}<option value="other">Not sure — help me choose</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-practitioner">Practitioner preference</label>
+    <div class="select-wrap"><select id="booking-practitioner" name="practitioner"><option>No preference — please assign the best fit</option><option>I have a preference to discuss</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-delivery">Delivery preference</label>
+    <div class="select-wrap"><select id="booking-delivery" name="delivery"><option>Please confirm options with me</option><option>Online</option><option>In-person</option><option>Either works</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-date">Preferred date <small>(optional)</small></label>
+    <input id="booking-date" name="date" type="date" />
+    <label for="booking-time">Preferred time</label>
+    <div class="select-wrap"><select id="booking-time" name="time"><option>No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-timezone">Time zone</label>
+    <div class="select-wrap"><select id="booking-timezone" name="timezone"><option>Africa/Johannesburg (SAST)</option><option>Other — I will tell you</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-name">Your name <small>(optional)</small></label>
+    <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="So we can greet you properly..." />
+    <label for="booking-message">A little about your question <small>(optional)</small></label>
+    <textarea id="booking-message" name="message" rows="4" placeholder="Share only what feels comfortable..."></textarea>
+    <label class="consent-check"><input type="checkbox" name="consent" required /> I understand this is a booking enquiry — not a confirmed booking — and that reflective guidance guarantees no outcome.</label>
+    <button class="gold-button" type="submit"><span>Prepare my booking enquiry on WhatsApp</span><span aria-hidden="true">↗</span></button>
+    <p class="form-notice">Nothing is confirmed or charged until availability, practitioner, delivery, price and cancellation terms are agreed with you. Please do not send medical records, passwords, or information you would not want processed by Meta.</p>
+    <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+  </form>
+  <aside class="campaign-panel booking-aside"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">WHAT HAPPENS NEXT</p><h2>Confirmed in writing, before payment.</h2><p>We reply on WhatsApp to confirm fit, practitioner, delivery, price and terms. Only then is a session booked, with a confirmation and session instructions. Reminders and rescheduling happen on the same private thread.</p><p class="eyebrow">CANCELLATION</p><p>If plans change, tell us as early as you can on WhatsApp. Any fee or refund term is agreed with you in writing before payment — never invented afterwards.</p><a class="text-button" href="/terms">Read the full terms <span>→</span></a></div></aside></div>
+</section>`;
+
+const accountPage = () => `<section class="route-page editorial-route" data-account-tools>
+  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">YOUR PRIVATE SPACE</p><h1>Your space,<br /><em>on this device.</em></h1><p>No password and no account are needed today: your private journal, enquiry history and preferences are kept only in this browser on this device. Server accounts with secure login arrive with the booking platform.</p></div>
+  <div class="account-grid">
+    <article class="account-panel"><p class="eyebrow">PRIVATE JOURNAL</p><h2>Dream journal</h2><p data-account-dream-count>No dreams saved yet.</p><p>Write, export or delete your journal. Nothing is sent anywhere unless you choose to share it.</p><div class="account-actions"><a class="gold-button inline-button" href="/dreams">Open journal <span>↗</span></a><button class="outline-button" type="button" data-account-export>Export my journal</button><button class="text-button" type="button" data-account-clear-dreams>Delete journal on this device</button></div></article>
+    <article class="account-panel"><p class="eyebrow">ENQUIRY HISTORY</p><h2>Booking enquiries you prepared</h2><ul class="account-list" data-account-enquiries><li class="account-empty">No enquiries prepared on this device yet.</li></ul><p>These are enquiries you prepared here — a booking exists only once Azan confirms it with you on WhatsApp.</p><div class="account-actions"><a class="outline-button" href="/booking">Start a booking enquiry <span>→</span></a><button class="text-button" type="button" data-account-clear-enquiries>Clear this history</button></div></article>
+    <article class="account-panel"><p class="eyebrow">CONSENT & PREFERENCES</p><h2>Your boundaries, remembered here</h2><label class="consent-check"><input type="checkbox" data-account-consent /> I understand Azan offers reflective guidance with no guaranteed outcomes, and I will share only what I choose.</label><p>Saved only on this device. Read the <a href="/privacy">privacy note</a> and <a href="/terms">terms</a>.</p></article>
+    <article class="account-panel"><p class="eyebrow">RECEIPTS & PAYMENTS</p><h2>Nothing to charge — yet</h2><p>No payments are taken on this website, so there are no receipts here. When secure payments launch, prices, refund terms and receipts will be confirmed before you pay and kept in your account.</p></article>
+    <article class="account-panel"><p class="eyebrow">SETTINGS</p><h2>Device settings</h2><p>Theme follows your phone automatically. You can return to that any time, and your journal stays private either way.</p><div class="account-actions"><button class="outline-button" type="button" data-account-theme>Follow my device theme</button><a class="text-button" href="/accessibility">Accessibility <span>→</span></a></div></article>
+    <article class="account-panel"><p class="eyebrow">SESSION HISTORY</p><h2>Conversations</h2><p>Confirmed sessions are arranged privately on WhatsApp today. The account platform will keep your booking history, reminders and session notes in one secure place.</p><a class="text-button" href="/booking">Prepare an enquiry <span>→</span></a></article>
+  </div>
+  <p class="form-status" data-account-status role="status" aria-live="polite"></p>
+</section>`;
+
+const trustPage = () => {
+  const items = [
+    ['Verified practitioners', 'Qualifications and experience are checked before any profile or service assignment is published. Nothing is invented.'],
+    ['Permission first', 'Community-owned cultural material publishes only with permission, with sources, a reviewer and a review date.'],
+    ['No invented traditions', 'Azan never invents rituals, histories or cultural authority — and never presents all African traditions as one belief system.'],
+    ['Sacred knowledge stays private', 'Restricted or sacred knowledge is not published. When in doubt, Azan keeps it out.'],
+    ['No fear-based selling', 'No doom messages, no urgent-payment pressure, no made-up scarcity. Ever.'],
+    ['Honest limits', 'No controlling another person, no guaranteed wealth or love, no fixed-future predictions.'],
+    ['Professional care first', 'Spiritual guidance never replaces medical, psychological, legal or financial professionals.'],
+    ['Privacy & POPIA', 'Share only what is necessary. You may ask us to stop, correct or delete your enquiry information at any time. Read the privacy note.']
+  ];
+  return `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/approach">← Our approach</a><p class="eyebrow">TRUST, SAFETY & REPRESENTATION</p><h1>Trust is the<br /><em>foundation.</em></h1><p>These standards sit underneath every service, page and conversation — not as marketing, but as the rules Azan works by.</p></div>
+  <div class="trust-grid">${items.map((item, index) => `<article class="trust-card"><span>0${index + 1}</span><h2>${item[0]}</h2><p>${item[1]}</p></article>`).join('')}</div>
+  <div class="route-callout"><p class="eyebrow">CORRECTIONS & CONCERNS</p><h2>If something is wrong, tell us.</h2><p>Spotted an error, a cultural concern, or a privacy issue? Message us on WhatsApp and it will be reviewed and corrected openly.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello Ancestral Path, I would like to raise a correction or concern about something on the website.')}" target="_blank" rel="noreferrer">Raise a correction ↗</a><a class="outline-button" href="/privacy">Privacy note <span>→</span></a><a class="outline-button" href="/terms">Terms <span>→</span></a></div>
+</section>`;
+};
+
+const adminPage = () => `<section class="route-page editorial-route">
+  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>How Azan<br /><em>is managed.</em></h1><p>A transparent look at the machinery: content is edited in GitHub, every pull request is tested automatically, and production deploys only after a green merge. No visitor data is collected by this page.</p></div>
+  <div class="admin-stats">
+    <div><strong>${serviceCatalog.length}</strong><span>catalogue services</span></div>
+    <div><strong>${cultureAreas.reduce((total, area) => total + area.peoples.length, 0)}</strong><span>culture research areas</span></div>
+    <div><strong>${Object.keys(routeMeta).length}</strong><span>live routes</span></div>
+    <div><strong>14</strong><span>service pictures validated</span></div>
+  </div>
+  <div class="three-column-notes">
+    <div><span>01</span><h3>Content & services</h3><p>Services, pages and pictures are edited in the repository and checked by automated validation (content, pictures, catalogue fields, culture governance).</p></div>
+    <div><span>02</span><h3>Pull request → tests</h3><p>Every change is built on a pull request. All test workflows must pass — routes, links, bundles, security scans — before anyone merges.</p></div>
+    <div><span>03</span><h3>Merge → deploy</h3><p>After a green merge, GitHub Pages and Vercel deploy automatically. The site owner merges; deployment never happens straight from a feature branch.</p></div>
+  </div>
+  <div class="admin-systems" role="table" aria-label="Azan management systems">
+    <div role="row"><strong>Code, content & services</strong><span>GitHub repository — pull requests, reviews, full history</span></div>
+    <div role="row"><strong>Hosting & performance</strong><span>Vercel + GitHub Pages — analytics and uptime monitoring</span></div>
+    <div role="row"><strong>Enquiries & bookings</strong><span>WhatsApp today — booking platform blueprint in docs/ARCHITECTURE.md</span></div>
+    <div role="row"><strong>Payments & reports</strong><span>Manual until a payment provider is connected — no payment is taken on the website yet</span></div>
+  </div>
+  <div class="route-callout warm-callout"><p class="eyebrow">FOR THE OWNER</p><h2>Operate from GitHub & WhatsApp.</h2><p>The full operating manual is in <code>docs/ADMIN.md</code> in the repository.</p><a class="gold-button inline-button" href="https://github.com/culturalpowers-africa/azan" target="_blank" rel="noreferrer">Open the repository ↗</a></div>
+</section>`;
 
 const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre.</p></div><div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 cultural service pathways · choose the one that speaks to your question</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/contact">Start a private conversation <span aria-hidden="true">↗</span></a></div></aside></div>${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
 
@@ -202,6 +404,16 @@ const routeContent = (path) => {
   if (path === '/dreams') return dreamsPage();
   if (path === '/approach') return approachPage();
   if (path === '/contact') return contactPage();
+  if (path === '/divisions') return divisionsPage();
+  if (path === '/culture') return culturePage();
+  if (path === '/learn') return learnPage();
+  if (path === '/practitioners') return practitionersPage();
+  if (path === '/booking') return bookingPage();
+  if (path === '/account') return accountPage();
+  if (path === '/trust') return trustPage();
+  if (path === '/admin') return adminPage();
+  const catalogueService = serviceCatalog.find((service) => path === `/services/catalogue/${service.id}`);
+  if (catalogueService) return catalogueDetailPage(catalogueService);
   const serviceKey = Object.keys(services).find((key) => path === `/services/${key}`);
   if (serviceKey) return detailPage(serviceKey);
   const contentPage = contentPages.find((page) => page.path === path);
@@ -249,7 +461,7 @@ const prepareMotionTargets = () => {
   bindHeroParticles();
   bindCounters();
   bindMagnetic();
-  const targets = document.querySelectorAll('main > section, .feature-card, .story-panel, .topic-card, .content-section-card, .detail-note, .principle-route, .library-card');
+  const targets = document.querySelectorAll('main > section, .feature-card, .story-panel, .topic-card, .content-section-card, .detail-note, .principle-route, .library-card, .division-card, .culture-card, .learn-card, .account-panel, .trust-card');
   targets.forEach((target, index) => {
     target.classList.add('reveal-target');
     target.style.setProperty('--reveal-delay', `${Math.min(index % 6, 5) * 45}ms`);
@@ -387,11 +599,122 @@ const bindDreamJournal = () => {
   render();
 };
 
+const ENQUIRY_KEY = 'azan-enquiries';
+const loadEnquiries = () => { try { return JSON.parse(localStorage.getItem(ENQUIRY_KEY) || '[]'); } catch { return []; } };
+const saveEnquiry = (entry) => {
+  try { localStorage.setItem(ENQUIRY_KEY, JSON.stringify([{ ...entry, date: new Date().toISOString() }, ...loadEnquiries()].slice(0, 20))); } catch {}
+};
+
+const bindBookingForm = () => {
+  const form = document.querySelector('[data-booking-form]');
+  if (!form || form.dataset.bound) return;
+  form.dataset.bound = 'true';
+  const requested = new URLSearchParams(window.location.search).get('service');
+  const select = form.querySelector('select[name="service"]');
+  if (requested && select && [...select.options].some((option) => option.value === requested)) select.value = requested;
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const get = (key) => String(data.get(key) || '').trim();
+    const serviceTitle = select?.selectedOptions?.[0]?.textContent?.trim() || get('service') || 'Guidance';
+    const lines = [
+      'Hello Ancestral Path, I would like to make a booking enquiry.',
+      `Service: ${serviceTitle}`,
+      get('practitioner') ? `Practitioner preference: ${get('practitioner')}` : '',
+      get('delivery') ? `Delivery preference: ${get('delivery')}` : '',
+      get('date') ? `Preferred date: ${get('date')}` : '',
+      get('time') ? `Preferred time: ${get('time')}` : '',
+      get('timezone') ? `Time zone: ${get('timezone')}` : '',
+      get('name') ? `My name is ${get('name')}.` : '',
+      get('message') ? `About my question: ${get('message')}` : '',
+      'I understand this is an enquiry, not a confirmed booking, and no payment is taken on the website. Please confirm availability, practitioner, delivery, price and terms with me.'
+    ].filter(Boolean);
+    saveEnquiry({ service: serviceTitle, status: 'Booking enquiry prepared — not yet confirmed' });
+    const status = form.querySelector('[data-form-status]');
+    if (status) status.textContent = 'Your booking enquiry is ready in WhatsApp — and saved in Your private space on this device. Nothing is confirmed or charged until Azan agrees the details with you.';
+    window.open('https://wa.me/27732552543?text=' + encodeURIComponent(lines.join('\n\n')), '_blank', 'noopener,noreferrer');
+  });
+};
+
+const bindCultureSearch = () => {
+  const input = document.querySelector('[data-culture-search]');
+  if (!input) return;
+  const cards = [...document.querySelectorAll('[data-culture-card]')];
+  const count = document.querySelector('[data-culture-count]');
+  const empty = document.querySelector('[data-culture-empty]');
+  const update = () => {
+    const query = input.value.trim().toLowerCase();
+    const visible = cards.filter((card) => {
+      const matches = !query || (card.dataset.search || '').includes(query) || card.textContent.toLowerCase().includes(query);
+      card.hidden = !matches;
+      return matches;
+    });
+    if (count) count.textContent = `${visible.length} ${visible.length === 1 ? 'region' : 'regions'} shown · research areas only — no entries published yet`;
+    if (empty) empty.hidden = visible.length !== 0;
+  };
+  input.addEventListener('input', update);
+  update();
+};
+
+const bindAccountTools = () => {
+  const root = document.querySelector('[data-account-tools]');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = 'true';
+  const status = root.querySelector('[data-account-status]');
+  const setStatus = (text) => { if (status) status.textContent = text; };
+  const render = () => {
+    const dreams = loadDreams();
+    const countEl = root.querySelector('[data-account-dream-count]');
+    if (countEl) countEl.textContent = dreams.length ? `${dreams.length} ${dreams.length === 1 ? 'dream' : 'dreams'} kept privately on this device.` : 'No dreams saved yet — your journal is empty and private.';
+    const list = root.querySelector('[data-account-enquiries]');
+    if (list) {
+      const enquiries = loadEnquiries();
+      list.innerHTML = enquiries.length
+        ? enquiries.map((entry) => `<li><strong>${escapeHtml(entry.service)}</strong><span>${escapeHtml(entry.status || 'Enquiry prepared')} · ${escapeHtml(new Date(entry.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span></li>`).join('')
+        : '<li class="account-empty">No enquiries prepared on this device yet. <a href="/booking">Start a booking enquiry</a></li>';
+    }
+  };
+  render();
+  root.querySelector('[data-account-export]')?.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(loadDreams(), null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'azan-private-journal.json';
+    anchor.click();
+    URL.revokeObjectURL(url);
+    setStatus('Your private journal has been downloaded from this device.');
+  });
+  root.querySelector('[data-account-clear-dreams]')?.addEventListener('click', () => {
+    try { localStorage.removeItem(DREAM_KEY); } catch {}
+    render();
+    setStatus('Dream journal deleted from this device.');
+  });
+  root.querySelector('[data-account-clear-enquiries]')?.addEventListener('click', () => {
+    try { localStorage.removeItem(ENQUIRY_KEY); } catch {}
+    render();
+    setStatus('Enquiry history cleared from this device.');
+  });
+  root.querySelector('[data-account-theme]')?.addEventListener('click', () => {
+    try { localStorage.removeItem('azan-theme'); } catch {}
+    applyTheme(systemTheme());
+    setStatus('Theme now follows your device setting.');
+  });
+  const consent = root.querySelector('[data-account-consent]');
+  if (consent) {
+    try { consent.checked = JSON.parse(localStorage.getItem('azan-preferences') || '{}').boundaries === true; } catch {}
+    consent.addEventListener('change', () => {
+      try { localStorage.setItem('azan-preferences', JSON.stringify({ boundaries: consent.checked })); } catch {}
+      setStatus(consent.checked ? 'Preference saved on this device.' : 'Preference cleared on this device.');
+    });
+  }
+};
+
 /* Subtle 3D tilt — desktop fine-pointer only, never under reduced motion. */
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const bindTilt = () => {
   if (!finePointer.matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  document.querySelectorAll('.feature-card, .topic-card, .catalog-card, .library-card, .principle-route').forEach((card) => {
+  document.querySelectorAll('.feature-card, .topic-card, .catalog-card, .library-card, .principle-route, .division-card, .learn-card').forEach((card) => {
     if (card.dataset.tiltBound) return;
     card.dataset.tiltBound = 'true';
     card.setAttribute('data-tilt', '');
@@ -540,6 +863,7 @@ const bindInquiryForms = () => {
       const preferredTime = String(data.get('time') || '').trim();
       const text = [`Hello Ancestral Path, I would like guidance on ${topic}.`, clientName ? `My name is ${clientName}.` : '', message ? `Here is a little about my question: ${message}` : '', preferredTime ? `Preferred contact time: ${preferredTime}.` : '', 'Please let me know how to begin.'].filter(Boolean).join('\n\n');
       if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-busy', 'true'); const label = submitButton.querySelector('[data-submit-label]'); if (label) label.textContent = 'Opening WhatsApp…'; }
+      saveEnquiry({ service: String(topic || 'Guidance'), status: 'Enquiry prepared — not yet confirmed' });
       const popup = window.open('https://wa.me/27732552543?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
       if (status) status.textContent = popup ? 'Your message is ready in WhatsApp — we look forward to hearing from you.' : 'Your browser blocked the new tab. Use the WhatsApp link below to continue.';
       window.setTimeout(() => { if (submitButton) { submitButton.disabled = false; submitButton.removeAttribute('aria-busy'); const label = submitButton.querySelector('[data-submit-label]'); if (label) label.textContent = 'Prepare my WhatsApp message'; } }, 1400);
@@ -581,6 +905,9 @@ const renderRoute = (path, push = false) => {
   bindCatalogFilter();
   bindPathFinder();
   bindDreamJournal();
+  bindBookingForm();
+  bindCultureSearch();
+  bindAccountTools();
   bindTilt();
   bindHeroParallax();
   prepareMotionTargets();
@@ -642,6 +969,9 @@ bindHeroForm();
 bindCatalogFilter();
 bindPathFinder();
 bindDreamJournal();
+bindBookingForm();
+bindCultureSearch();
+bindAccountTools();
 bindTilt();
 bindHeroParallax();
 normalizeInternalLinks();

@@ -69,3 +69,13 @@
 3. Enquiry endpoint (Stage 2) so WhatsApp is a choice, not the only door.
 4. PWA offline shell + Lighthouse in CI.
 5. Dependabot majors (Vite 8, actions v7) as standalone PRs.
+## v1.9.0 — everything from the owner plan, built on the static platform
+- [x] ✅ Six divisions public (`/divisions` + home band); all 14 services mapped to plan divisions
+- [x] ✅ Own page per service (`/services/catalogue/<id>`): purpose, audience, includes, duration, price, practitioner, delivery, booking/cancellation, FAQs, consent — validated by `check:catalogue`
+- [x] ✅ Culture Library structure live (`/culture`, searchable; `check:culture`); zero entries until sourced/reviewed
+- [x] ✅ Learning hub (`/learn`), practitioner verification (`/practitioners`), structured booking enquiry (`/booking`), private space (`/account`), trust (`/trust`), operations overview (`/admin`)
+- [x] ✅ Booking/cancellation/refund + POPIA sections on terms, privacy and pricing pages
+- [x] ✅ Architecture + DB schema + API contract + admin manual blueprinted (`docs/ARCHITECTURE.md`, `architecture/`, `docs/ADMIN.md`)
+- [ ] ⏳ Owner approvals still gate publication: prices, named practitioners + verified qualifications, delivery modes, booking terms
+- [ ] ⏳ Server phases (accounts, payments, practitioner platform, admin panel): providers/credentials needed — see `docs/ARCHITECTURE.md`
+

@@ -16,6 +16,18 @@
     {
       "heading": "Your choice",
       "body": "You can ask us to stop a conversation at any time."
+    },
+    {
+      "heading": "Information kept on this device",
+      "body": "Your dream journal, the booking enquiries you prepare, and your consent preference are stored only in your own browser on this device. You can export or delete them any time in Your private space. Nothing is uploaded by this website."
+    },
+    {
+      "heading": "POPIA-aware handling",
+      "body": "South African POPIA principles guide how enquiry information is handled: only the minimum information needed, used only for your enquiry, and safely kept. You may ask us to stop a conversation, or to correct or delete information you have sent us, at any time on WhatsApp. Operator details will be published here once confirmed."
+    },
+    {
+      "heading": "Future accounts & payments",
+      "body": "If customer accounts or payments launch, this note will be updated before any new information is collected, and sensitive details will be processed only by the approved providers shown then."
     }
   ],
   "links": [
@@ -26,6 +38,14 @@
     {
       "path": "/terms",
       "label": "Read terms"
+    },
+    {
+      "path": "/account",
+      "label": "Your private space"
+    },
+    {
+      "path": "/trust",
+      "label": "Trust & safety"
     }
   ]
 }

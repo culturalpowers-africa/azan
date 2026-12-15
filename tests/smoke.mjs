@@ -4,9 +4,15 @@ import { spawn } from 'node:child_process';
 
 const routes = JSON.parse(readFileSync('public/manus-routes.json', 'utf8')).routes;
 const expectedRoutes = routes.map((route) => route.path);
-assert.equal(expectedRoutes.length, 40, 'route manifest should contain forty production pages');
+assert.equal(expectedRoutes.length, 62, 'route manifest should contain all 62 platform pages');
 assert.ok(routes.every((route) => route.title && route.description), 'every route should include SEO metadata');
 assert.ok(expectedRoutes.includes('/resources') && expectedRoutes.includes('/services/ancestors/lineage'), 'expanded content routes should be present');
+for (const platformRoute of ['/divisions', '/culture', '/learn', '/practitioners', '/booking', '/account', '/trust', '/admin']) {
+  assert.ok(expectedRoutes.includes(platformRoute), `${platformRoute} platform route should be present`);
+}
+for (const catalogueId of ['dreams', 'love-clarity', 'marriage-support', 'family-peace', 'ancestral-connection', 'business-growth', 'protection-grounding', 'luck-opportunity', 'release-patterns', 'confidence', 'new-love', 'home-peace', 'jealousy-conflict', 'future-direction']) {
+  assert.ok(expectedRoutes.includes(`/services/catalogue/${catalogueId}`), `own service page should exist for ${catalogueId}`);
+}
 assert.ok(existsSync('dist/index.html'), 'production build should emit dist/index.html');
 assert.ok(existsSync('dist/404.html'), 'production build should emit a distinct 404.html');
 const notFound = readFileSync('dist/404.html', 'utf8');
@@ -61,6 +67,24 @@ assert.match(js, /division:/, 'catalogue services should carry platform division
 assert.ok(existsSync('docs/AZAN-PLATFORM-PLAN.md'), 'adopted platform plan should be committed');
 assert.ok(existsSync('docs/SERVICE-CATALOGUE.md'), 'Phase 1 catalogue worksheet should be committed');
 assert.ok(existsSync('docs/CULTURE-LIBRARY.md'), 'Phase 2 culture library structure should be committed');
+assert.match(js, /catalogueDetailPage/, 'every catalogue service should render its own full service page');
+assert.match(js, /planDivision:/, 'catalogue services should carry their platform-plan division');
+assert.match(js, /platformDivisions/, 'the six platform divisions should be wired');
+assert.match(js, /cultureAreas/, 'the cultural knowledge library research areas should be wired');
+assert.match(js, /learningPaths/, 'the learning platform paths should be wired');
+assert.match(js, /bindBookingForm/, 'the structured booking enquiry should be wired');
+assert.match(js, /bindAccountTools/, 'the private account space tools should be wired');
+assert.match(js, /azan-enquiries/, 'booking enquiry history should be kept on this device');
+assert.match(js, /data-culture-search/, 'the culture library should be searchable');
+assert.match(home, /platform-band/, 'home should present the six platform divisions');
+assert.match(home, /href="\/culture"/, 'home should link to the Culture Library');
+assert.match(home, /href="\/learn"/, 'home should link to the learning hub');
+assert.ok(existsSync('docs/ARCHITECTURE.md'), 'target architecture blueprint should be committed');
+assert.ok(existsSync('docs/ADMIN.md'), 'administration operating manual should be committed');
+assert.ok(existsSync('architecture/schema.sql'), 'database schema blueprint should be committed');
+assert.ok(existsSync('architecture/api-contract.md'), 'API contract blueprint should be committed');
+assert.ok(existsSync('scripts/validate-catalogue.mjs'), 'catalogue validation script should exist');
+assert.ok(existsSync('scripts/validate-culture.mjs'), 'culture validation script should exist');
 assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
 for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
   assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);

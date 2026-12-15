@@ -17,13 +17,13 @@ The Vite development server runs on port 3000. The app is content-driven: hand-a
 npm test
 ```
 
-The test command synchronizes the route manifest, builds the production bundle, creates the GitHub Pages `404.html` fallback, starts a preview server, checks all forty routes, verifies the WhatsApp CTA, and validates the five managed service image references.
+The test command synchronizes the route manifest, builds the production bundle, creates the GitHub Pages `404.html` fallback, starts a preview server, checks all 62 routes, verifies the WhatsApp CTA, and validates the five managed service image references.
 
 ## Production routes
 
-The site exposes exactly 40 routes across the home experience, guidance and service pages, journal, resources, about, community, contact, legal, and service-support content. The complete machine-readable route contract is served at `/manus-routes.json`.
+The site exposes exactly 62 routes across the home experience, guidance and service pages, journal, resources, about, community, contact, legal, and service-support content. The complete machine-readable route contract is served at `/manus-routes.json`.
 
-Key entry points include `/`, `/guidance`, `/dreams`, `/approach`, `/contact`, `/resources`, `/journal`, `/about`, `/community`, `/faq`, `/pricing`, `/privacy`, `/terms`, `/accessibility`, and the five service detail routes under `/services/`. Deeper pages cover dream preparation and follow-up, relationship communication and family boundaries, home grounding, prosperity for business, and ancestral lineage reflection.
+Key entry points include `/`, `/guidance`, `/divisions`, `/culture`, `/learn`, `/practitioners`, `/booking`, `/account`, `/trust`, `/dreams`, `/approach`, `/contact`, `/resources`, `/journal`, `/about`, `/community`, `/faq`, `/pricing`, `/privacy`, `/terms`, `/accessibility`, the five signature service pages and all fourteen catalogue service pages under `/services/`. Deeper pages cover dream preparation and follow-up, relationship communication and family boundaries, home grounding, prosperity for business, and ancestral lineage reflection.
 
 ## Vercel (v1.3.0)
 
@@ -53,7 +53,8 @@ The repository contains nine workflows under `.github/workflows/`:
 - `release.yml` — tagged/manual production artifact builds.
 - `pages.yml` — GitHub Pages build and deployment.
 - `html-validation.yml` — required source, manifest, and build-file checks.
-- `route-matrix.yml` — matrix verification for all forty routes.
+- `route-matrix.yml` — matrix verification for all 62 routes.
+- `pr-and-production.yml` — full test-all gate on pull requests, then production deploy after merge to `main`.
 - `dependency-review.yml` — pull-request dependency review.
 - `codeql.yml` — scheduled and change-based JavaScript analysis.
 - `link-check.yml` — full preview and conversion smoke suite.

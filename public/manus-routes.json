@@ -51,6 +51,116 @@
       "description": "A respectful conversation about family memory, lineage, belonging, grief, and present-day choices."
     },
     {
+      "path": "/divisions",
+      "title": "Ancestral Path — Six Divisions",
+      "description": "Explore the six Azan platform divisions: heritage, ancestral reflection, spiritual guidance, relationships, purpose, and learning."
+    },
+    {
+      "path": "/culture",
+      "title": "Ancestral Path — African Cultural Knowledge Library",
+      "description": "A searchable research structure for African cultures by region and people. Entries publish only when sourced and culturally reviewed."
+    },
+    {
+      "path": "/learn",
+      "title": "Ancestral Path — Learning",
+      "description": "Learning paths, courses in development, workshops, interviews, articles and materials for heritage and personal reflection."
+    },
+    {
+      "path": "/practitioners",
+      "title": "Ancestral Path — Practitioners",
+      "description": "How Azan verifies practitioners before any profile, qualification or service assignment is published."
+    },
+    {
+      "path": "/booking",
+      "title": "Ancestral Path — Booking Enquiry",
+      "description": "Start a booking enquiry: choose a service, practitioner preference, delivery, date and time zone. Nothing is charged until details are agreed."
+    },
+    {
+      "path": "/account",
+      "title": "Ancestral Path — Your Private Space",
+      "description": "Your private journal, enquiry history, consent preferences and settings on this device. No password and no payment are taken here."
+    },
+    {
+      "path": "/trust",
+      "title": "Ancestral Path — Trust, Safety & Representation",
+      "description": "How Azan protects visitors: verified practitioners, permission for cultural material, no fear-based selling, POPIA-aware privacy."
+    },
+    {
+      "path": "/admin",
+      "title": "Ancestral Path — Operations Overview",
+      "description": "How Azan content, services, enquiries and deploys are managed: GitHub pull requests, tests, then deployment after merge."
+    },
+    {
+      "path": "/services/catalogue/dreams",
+      "title": "Ancestral Path — Dream interpretation",
+      "description": "Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary."
+    },
+    {
+      "path": "/services/catalogue/love-clarity",
+      "title": "Ancestral Path — Love and relationship clarity",
+      "description": "Create space for honest communication, boundaries, healing, and your next grounded choice."
+    },
+    {
+      "path": "/services/catalogue/marriage-support",
+      "title": "Ancestral Path — Marriage and partnership support",
+      "description": "Reflect on distance, conflict, trust, and the conversations that may help you reconnect."
+    },
+    {
+      "path": "/services/catalogue/family-peace",
+      "title": "Ancestral Path — Family and in-law peace",
+      "description": "Work through family tension with boundaries, perspective, and practical communication."
+    },
+    {
+      "path": "/services/catalogue/ancestral-connection",
+      "title": "Ancestral Path — Ancestral connection",
+      "description": "Make room for lineage, memory, belonging, grief, and the wisdom you carry forward."
+    },
+    {
+      "path": "/services/catalogue/business-growth",
+      "title": "Ancestral Path — Business and purpose",
+      "description": "Bring a stalled plan or decision and leave with clearer priorities and practical next steps."
+    },
+    {
+      "path": "/services/catalogue/protection-grounding",
+      "title": "Ancestral Path — Protection and grounding",
+      "description": "Build calmer daily and home practices without fear, dependency, or pressure to buy materials."
+    },
+    {
+      "path": "/services/catalogue/luck-opportunity",
+      "title": "Ancestral Path — Opportunity and momentum",
+      "description": "Reflect on new doors, readiness, and the real actions that turn possibility into movement."
+    },
+    {
+      "path": "/services/catalogue/release-patterns",
+      "title": "Ancestral Path — Release harmful patterns",
+      "description": "Name what keeps repeating and choose supportive boundaries, habits, and sources of care."
+    },
+    {
+      "path": "/services/catalogue/confidence",
+      "title": "Ancestral Path — Spiritual confidence",
+      "description": "Reconnect with your values, intuition, and agency without fixed-fate predictions."
+    },
+    {
+      "path": "/services/catalogue/new-love",
+      "title": "Ancestral Path — New love and readiness",
+      "description": "Clarify what you want, what you will not repeat, and how to approach connection with care."
+    },
+    {
+      "path": "/services/catalogue/home-peace",
+      "title": "Ancestral Path — Peace in the home",
+      "description": "Create a steadier atmosphere through simple rituals, communication, and practical care."
+    },
+    {
+      "path": "/services/catalogue/jealousy-conflict",
+      "title": "Ancestral Path — Jealousy and conflict",
+      "description": "Understand the pattern, protect your boundaries, and prepare a calmer conversation."
+    },
+    {
+      "path": "/services/catalogue/future-direction",
+      "title": "Ancestral Path — Future direction",
+      "description": "Turn a broad question about your future into one honest, manageable next step."
+    },
+    {
       "path": "/about",
       "title": "Ancestral Path — A modern space for old questions",
       "description": "Ancestral Path brings together reflective spiritual guidance, editorial learning, and a clear respect for personal agency."

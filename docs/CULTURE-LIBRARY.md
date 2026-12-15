@@ -1,6 +1,6 @@
 # African cultural knowledge library — Phase 2 structure
 
-**Status: structure only. Zero cultural entries are published.** Nothing below
+**Status (v1.9.0): public research-area index live at `/culture` (searchable, 5 regions, 31 peoples). Zero cultural entries are published.** Nothing below
 may be published as cultural fact until it has sources, a named contributor or
 cultural reviewer, and a review date. Listing a people/region is a *research
 area*, never a claim that communities share beliefs or practices.
