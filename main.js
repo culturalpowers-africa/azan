@@ -151,7 +151,7 @@ const syncMobileTabBar = (path) => {
   });
 };
 
-const NAV_ICONS = { '#top': 'home', '/': 'home', '/guidance': 'grid', '/culture': 'book', '/learn': 'spark', '/dreams': 'moon', '/journal': 'bookmark', '/approach': 'compass', '/contact': 'chat' };
+const NAV_ICONS = { '/': 'home', '/guidance': 'grid', '/culture': 'book', '/learn': 'spark', '/dreams': 'moon', '/journal': 'bookmark', '/approach': 'compass', '/contact': 'chat' };
 
 const decorateNavIcons = () => {
   document.querySelectorAll('.site-nav a').forEach((link) => {
@@ -2194,9 +2194,20 @@ const closeModal = () => {
   modalTrigger = null;
 };
 
+const ROUTE_ALIASES = { '/services': '/guidance', '/services/catalogue': '/guidance', '/catalogue': '/guidance', '/home': '/' };
+
+const normalizePath = (path) => path.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase() || '/';
+
 const renderRoute = (path, push = false) => {
-  const cleanPath = path.split('?')[0].replace(/\/$/, '') || '/';
-  if (push) window.history.pushState({}, '', routeHref(path));
+  const [rawPath, rawQuery] = path.split('?');
+  let cleanPath = normalizePath(rawPath || '/');
+  const aliasTarget = ROUTE_ALIASES[cleanPath];
+  if (aliasTarget) {
+    cleanPath = aliasTarget;
+    window.history.replaceState({}, '', `${routeHref(cleanPath)}${rawQuery ? `?${rawQuery}` : ''}`);
+  } else if (push) {
+    window.history.pushState({}, '', `${routeHref(cleanPath)}${rawQuery ? `?${rawQuery}` : ''}`);
+  }
   if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); }
   const metadata = routeMeta[cleanPath] || { title: 'AZAN — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
@@ -2252,7 +2263,7 @@ document.addEventListener('click', (event) => {
 modalClose?.addEventListener('click', closeModal);
 modal?.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
 const canonicalizeBrowserPath = () => {
-  const cleanPath = stripBase(window.location.pathname);
+  const cleanPath = normalizePath(stripBase(window.location.pathname));
   const canonicalPath = routeHref(cleanPath);
   if (window.location.pathname !== canonicalPath) window.history.replaceState({}, '', `${canonicalPath}${window.location.search}${window.location.hash}`);
   return cleanPath;

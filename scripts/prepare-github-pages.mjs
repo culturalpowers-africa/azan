@@ -21,7 +21,7 @@ const escapeHtml = (value) => String(value)
 
 const routeDocument = (route) => {
   const title = escapeHtml(route.title);
-  const description = escapeHtml(route.description || 'Reflective spiritual guidance, cultural learning, and practical care from Ancestral Path.');
+  const description = escapeHtml(route.description || 'Reflective spiritual guidance, cultural learning, and practical care from AZAN.');
   const canonical = `${origin}${route.path === '/' ? '/' : route.path}`;
   const image = `${origin}/og-image.jpg`;
   return shell
@@ -50,10 +50,19 @@ for (const route of manifest.routes) {
   await writeFile(join(routeDir, 'index.html'), routeDocument(route));
 }
 
+const ALIAS_STUBS = { '/services': '/guidance', '/services/catalogue': '/guidance', '/catalogue': '/guidance', '/home': '/' };
+for (const [alias, target] of Object.entries(ALIAS_STUBS)) {
+  const aliasDir = join(distRoot, alias.replace(/^\//, ''));
+  await mkdir(aliasDir, { recursive: true });
+  const depth = alias.split('/').filter(Boolean).length;
+  const rel = `${'../'.repeat(depth)}${target === '/' ? '' : `${target.replace(/^\//, '')}/`}`;
+  await writeFile(join(aliasDir, 'index.html'), `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>AZAN — Redirecting</title><link rel="canonical" href="${origin}${target}" /><meta http-equiv="refresh" content="0; url=${rel}" /></head><body><p>Redirecting to <a href="${rel}">AZAN${target === '/' ? ' home' : target}</a>…</p></body></html>`);
+}
+
 const notFound = shell
-  .replace(/<title>[^<]*<\/title>/, '<title>Ancestral Path — Page not found</title>')
+  .replace(/<title>[^<]*<\/title>/, '<title>AZAN — Page not found</title>')
   .replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="The page you requested could not be found." />')
-  .replace('<main id="main-content">', '<main id="main-content" tabindex="-1"><section class="route-page route-not-found"><p class="eyebrow">404 · PAGE NOT FOUND</p><h1>That path has<br /><em>gone quiet.</em></h1><p>Try returning to the home page or begin with guidance.</p><a class="gold-button inline-button" href="./">Return home <span aria-hidden="true">→</span></a></section>');
+  .replace(/<main id="main-content"[^>]*>/, '<main id="main-content" tabindex="-1"><section class="route-page route-not-found"><p class="eyebrow">404 · PAGE NOT FOUND</p><h1>That path has<br /><em>gone quiet.</em></h1><p>Try returning to the home page or begin with guidance.</p><a class="gold-button inline-button" href="' + publicPrefix + '">Return home <span aria-hidden="true">→</span></a></section>');
 await writeFile(join(distRoot, '404.html'), notFound);
 
 console.log(`Prepared ${manifest.routes.length} prerendered route documents and a distinct 404 page.`);

@@ -33,6 +33,8 @@ jobs:
         run: npm run check:culture
       - name: Validate the 499-pathway expanded catalogue
         run: npm run check:expanded
+      - name: Validate every internal link resolves to a real route
+        run: npm run check:links
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - name: Build + smoke test all routes, meta, assets, features

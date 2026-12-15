@@ -1,6 +1,6 @@
 {
   "name": "ancestralpath",
-  "version": "1.14.0",
+  "version": "1.14.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,14 +11,15 @@
     "prebuild": "node scripts/sync-routes.mjs",
     "build": "vite build && node scripts/prepare-github-pages.mjs",
     "preview": "vite preview --host 0.0.0.0 --port 3000",
-    "test": "npm run build && node tests/smoke.mjs",
+    "test": "npm run build && node tests/smoke.mjs && node scripts/validate-links.mjs",
     "test:routes": "node tests/smoke.mjs",
     "check:content": "node scripts/validate-content.mjs",
     "generate:load-fixture": "node scripts/generate-load-fixture.mjs",
     "check:images": "node scripts/validate-images.mjs",
     "check:catalogue": "node scripts/validate-catalogue.mjs",
     "check:culture": "node scripts/validate-culture.mjs",
-    "check:expanded": "node scripts/validate-expanded.mjs"
+    "check:expanded": "node scripts/validate-expanded.mjs",
+    "check:links": "node scripts/validate-links.mjs"
   },
   "devDependencies": {
     "vite": "^6.4.6"
