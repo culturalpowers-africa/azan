@@ -118,8 +118,58 @@ const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
   waves: '<path d="M2.5 9c2.2 0 2.2 1.8 4.5 1.8S9.2 9 11.5 9s2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/><path d="M2.5 14.5c2.2 0 2.2 1.8 4.5 1.8s2.2-1.8 4.5-1.8 2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/>',
   diamond: '<path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8.5l3.2 3.5L12 15.5l-3.2-3.5z"/>',
-  arrow: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h7M13 8.5 16.5 12 13 15.5"/>'
+  arrow: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h7M13 8.5 16.5 12 13 15.5"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M7.5 14.5h2M12 14.5h2M16.5 14.5h.01"/>',
+  book: '<path d="M12 7.2C10.4 5.6 7.9 4.9 4 4.9v13.7c3.9 0 6.4.7 8 2.3 1.6-1.6 4.1-2.3 8-2.3V4.9c-3.9 0-6.4.7-8 2.3z"/><path d="M12 7.2v13.7"/>',
+  user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.1-3.1 3.9-4.7 7.2-4.7s6.1 1.6 7.2 4.7"/>',
+  chat: '<path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 4.7-3.8 8.5-8.5 8.5-1.1 0-2.2-.2-3.2-.6L4 21l1.1-3.4A8.5 8.5 0 1 1 12 3.5z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/>',
+  bookmark: '<path d="M7 3.5h10V21l-5-4.2L7 21z"/>'
 };
+
+const MOBILE_TABS = [
+  { href: '/', label: 'Home', icon: 'home', match: (path) => path === '/' || path === '' },
+  { href: '/guidance', label: 'Services', icon: 'grid', match: (path) => path.startsWith('/guidance') || path.startsWith('/services/') },
+  { href: '/booking', label: 'Book', icon: 'calendar', center: true, match: (path) => path.startsWith('/booking') },
+  { href: '/culture', label: 'Culture', icon: 'book', match: (path) => path.startsWith('/culture') },
+  { href: '/account', label: 'Account', icon: 'user', match: (path) => path.startsWith('/account') }
+];
+
+const renderMobileTabBar = () => {
+  const bar = document.querySelector('[data-mobile-tabbar]');
+  if (!bar || bar.children.length) return;
+  bar.innerHTML = MOBILE_TABS.map((tab) => `<a class="tab-item${tab.center ? ' tab-center' : ''}" href="${tab.href}" data-tab="${tab.label}" aria-label="${tab.label}"><span class="tab-orb" aria-hidden="true">${svgIcon(ICONS[tab.icon])}</span><span class="tab-label">${tab.label}</span></a>`).join('');
+};
+
+const syncMobileTabBar = (path) => {
+  const current = path || location.pathname;
+  document.querySelectorAll('.mobile-tabbar .tab-item').forEach((link) => {
+    const tab = MOBILE_TABS.find((item) => item.label === link.dataset.tab);
+    const active = tab ? tab.match(current) : false;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  });
+};
+
+const NAV_ICONS = { '#top': 'home', '/': 'home', '/guidance': 'grid', '/culture': 'book', '/learn': 'spark', '/dreams': 'moon', '/journal': 'bookmark', '/approach': 'compass', '/contact': 'chat' };
+
+const decorateNavIcons = () => {
+  document.querySelectorAll('.site-nav a').forEach((link) => {
+    if (link.querySelector('.nav-ic')) return;
+    const raw = link.getAttribute('href') || '';
+    let key = NAV_ICONS[raw];
+    if (!key) { try { key = NAV_ICONS[stripBase(new URL(link.href).pathname)]; } catch { key = null; } }
+    if (!key || !ICONS[key]) return;
+    const span = document.createElement('span');
+    span.className = 'nav-ic';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = svgIcon(ICONS[key]);
+    link.prepend(span);
+  });
+};
+
+renderMobileTabBar();
+decorateNavIcons();
 
 const serviceCatalog = [
   { id: 'dreams', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['moon']), image: 'dreams', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For you if a dream keeps returning, or a person, place or symbol stays with you after waking.', includes: ['A guided exploration of the dream scene, feelings and memories it brings up', 'Reflection on personal symbolism rather than a one-size-fits-all dream dictionary', 'Notes and a practical prompt to carry into ordinary life'], duration: '45–60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'What if I only remember part of the dream?', faqA: 'Bring what you remember — an image, a feeling, or the moment before waking. Partial dreams are enough to begin.', },
@@ -641,6 +691,7 @@ const setActiveNav = (path) => {
     const isGuidanceDetail = target === '/guidance' && path.startsWith('/services/');
     link.classList.toggle('is-active', target === path || isGuidanceDetail || (path === '/' && target === '/'));
   });
+  syncMobileTabBar(path);
 };
 
 const normalizeInternalLinks = () => {

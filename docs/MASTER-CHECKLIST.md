@@ -113,11 +113,12 @@ credential, provider or professional the website cannot invent.
 - [x] Staging environment (Vercel preview deployments per PR)
 - [x] End-to-end testing (build + smoke over all 128 routes in CI)
 - [x] Mobile testing (responsive system; verified layouts at phone widths)
+- [x] Mobile app-style navigation (bottom tab bar — Home, Services, Book, Culture, Account — with 3D orb icons and safe-area support; icon menu sheet for all other pages)
 - [x] Launch checklist (this document + PR gates)
 - [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
 - [x] Continuous service improvement (PR → tests → owner merge → deploy)
 
-**Score:** 72 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
+**Score:** 73 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
 decision, provider credential or professional review — none can be faked by
 the website). Deliberately NOT built yet, per the plan: massive historical
 archive, genealogy database, AI spiritual adviser, social network, crypto,

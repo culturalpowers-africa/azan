@@ -79,6 +79,9 @@ assert.match(js, /bindBookingForm/, 'the structured booking enquiry should be wi
 assert.match(js, /bindAccountTools/, 'the private account space tools should be wired');
 assert.match(js, /azan-enquiries/, 'booking enquiry history should be kept on this device');
 assert.match(js, /data-culture-search/, 'the culture library should be searchable');
+assert.match(js, /mobile-tabbar/, 'mobile bottom tab bar should be wired');
+assert.match(js, /tab-orb/, 'mobile tab bar should use 3D orb icons');
+assert.match(home, /data-mobile-tabbar/, 'mobile tab bar mount should exist in the shell');
 assert.match(home, /platform-band/, 'home should present the six platform divisions');
 assert.match(home, /href="\/culture"/, 'home should link to the Culture Library');
 assert.match(home, /href="\/learn"/, 'home should link to the learning hub');
