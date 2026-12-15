@@ -85,6 +85,25 @@ assert.ok(existsSync('architecture/schema.sql'), 'database schema blueprint shou
 assert.ok(existsSync('architecture/api-contract.md'), 'API contract blueprint should be committed');
 assert.ok(existsSync('scripts/validate-catalogue.mjs'), 'catalogue validation script should exist');
 assert.ok(existsSync('scripts/validate-culture.mjs'), 'culture validation script should exist');
+const expandedProblems = js.match(/const EXPANDED_PROBLEMS = \[([\s\S]*?)\n\];/)?.[1] || '';
+const expandedFormats = js.match(/const EXPANDED_FORMATS = \[([\s\S]*?)\n\];/)?.[1] || '';
+const expandedExtrasBlock = js.match(/const expandedExtras = \[([\s\S]*?)\n\];/)?.[1] || '';
+const problemCount = [...expandedProblems.matchAll(/slug:/g)].length;
+const formatCount = [...expandedFormats.matchAll(/slug:/g)].length;
+const extrasCount = [...expandedExtrasBlock.matchAll(/slug:/g)].length;
+assert.equal(problemCount, 37, 'expanded catalogue should carry 37 problem areas');
+assert.equal(formatCount, 13, 'expanded catalogue should carry 13 session formats');
+assert.equal(14 + problemCount * formatCount + extrasCount, 499, 'full catalogue should present 499 pathways');
+assert.match(js, /openPathwayModal/, 'pathway pop-out cards should be wired');
+assert.match(js, /data-expanded-popout/, 'expanded pathway cards should open pop-outs');
+assert.match(js, /bookingServiceOptions/, 'booking should offer the full pathway library');
+assert.match(js, /VITE_SUPABASE_URL/, 'Supabase cloud integration should be env-driven');
+assert.match(js, /bindSupabaseAccount/, 'cloud account panel should be wired');
+assert.match(js, /syncDreamToCloud/, 'dream journal should sync to the private cloud journal');
+assert.match(js, /spherePoints/, 'hero should render the real-time 3D sphere');
+assert.match(home, /data-count="499"/, 'home should show the 499 pathway count');
+assert.ok(existsSync('scripts/validate-expanded.mjs'), 'expanded catalogue validation script should exist');
+assert.ok(existsSync('docs/SUPABASE.md'), 'Supabase setup documentation should be committed');
 assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
 for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
   assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);

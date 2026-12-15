@@ -20,9 +20,9 @@ everything below is labelled honestly: **Implemented** (live), **Blueprint**
 |---|---|---|
 | Frontend | Existing Vite → TypeScript, progressively modularised | 🔵 Blueprint: modularise route-by-route (catalogue/culture data first), never big-bang |
 | Backend | TypeScript API | 🔵 Blueprint (`architecture/api-contract.md`) |
-| Database | PostgreSQL | 🔵 Blueprint (`architecture/schema.sql`) |
-| DB access | Drizzle ORM | 🔵 Blueprint — adopt with the API |
-| Authentication | Managed auth with MFA | ⛔ Blocked: needs provider choice + credentials; no fake login is built meanwhile |
+| Database | PostgreSQL | ✅ Live: Supabase project `azan` (499 services, 48 guides seeded; see `docs/SUPABASE.md`) |
+| DB access | Drizzle ORM | ◐ Website uses PostgREST directly (RLS); Drizzle arrives with the TypeScript API |
+| Authentication | Managed auth with MFA | ◐ Live-configured: Supabase email auth (confirm-email, redirect allow-list set); MFA enrolment per staff account in dashboard |
 | Images/documents | Cloudflare R2 | 🔵 Blueprint: asset register + validation exist; move files when backend lands |
 | Hosting | Vercel or Cloudflare | ✅ Implemented (Vercel) |
 | Bot protection | Cloudflare Turnstile | 🔵 Blueprint: add to booking/contact forms with the API (env keys in `.env.example`) |
@@ -44,3 +44,11 @@ everything below is labelled honestly: **Implemented** (live), **Blueprint**
 - Private-by-default: restricted cultural knowledge never enters publishable tables
   (`culture_entries.sensitivity = 'restricted'` stays out of the public API).
 - Secrets only in deployment-provider env vars (see `.env.example`); never committed.
+
+## v1.10.0 update (15 Dec 2026)
+Supabase is now the live cloud backend for data + auth (see `docs/SUPABASE.md`):
+499 pathways + 48 guides seeded, RLS on every table, booking enquiries and
+private journal sync wired into the site (env-driven, on-device fallback).
+Still blueprinted: dedicated TypeScript API, R2 media, Turnstile, email
+notifications, payments. The hero 3D sphere is a lightweight canvas renderer
+(no library weight) so phones stay fast.

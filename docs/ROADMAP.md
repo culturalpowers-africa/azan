@@ -79,3 +79,13 @@
 - [ ] ⏳ Owner approvals still gate publication: prices, named practitioners + verified qualifications, delivery modes, booking terms
 - [ ] ⏳ Server phases (accounts, payments, practitioner platform, admin panel): providers/credentials needed — see `docs/ARCHITECTURE.md`
 
+## v1.10.0 — Supabase cloud, 499 pathways, pop-outs, 3D hero
+- [x] ✅ Supabase project `azan` live: schema + RLS migration, auth configured (email, redirects)
+- [x] ✅ 499 pathways in the database and on the site (14 signature + 485 problem×format pathways with pictures); `check:expanded` guards the matrix
+- [x] ✅ Rich pop-out cards for every pathway (meaning, audience, includes, facts, booking CTA)
+- [x] ✅ 48 cultural practice/problem guides seeded in Supabase
+- [x] ✅ Cloud account in `/account`: sign-up/sign-in, private journal sync, bookings saved to Supabase
+- [x] ✅ Real-time 3D hero (rotating sphere + orbit rings, pointer parallax, reduced-motion safe)
+- [ ] ⏳ Set `VITE_SUPABASE_URL` + publishable key in Vercel (Production/Preview) and GitHub variables (Pages), then redeploy
+- [ ] ⏳ Payments, email notifications, Turnstile, R2 media: providers still to connect (blueprinted)
+

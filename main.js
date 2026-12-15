@@ -137,7 +137,105 @@ const serviceCatalog = [
   { id: 'future-direction', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['arrow']), image: 'future', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.', planDivision: 'Purpose & Personal Development', audience: 'For broad future questions, big transitions, or feeling unsure what comes next.', includes: ['Turning a broad question into one honest next step', 'Reflection on priorities, timing and readiness', 'A manageable plan for the next season — not a fixed fate'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you predict my future?', faqA: 'No. We make the next step clearer; your choices and actions shape what follows.', }
 ];
 
-const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello Ancestral Path, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
+const EXPANDED_PROBLEMS = [
+  { slug: 'marriage-distance', title: 'Marriage distance and silence', division: 'Relationships & Family', category: 'Relationships', image: 'marriage' },
+  { slug: 'money-stress-couple', title: 'Money stress inside a marriage', division: 'Relationships & Family', category: 'Relationships', image: 'communication' },
+  { slug: 'in-law-boundaries', title: 'In-law tension and boundaries', division: 'Relationships & Family', category: 'Relationships', image: 'gathering' },
+  { slug: 'jealousy-trust', title: 'Jealousy and rebuilding trust', division: 'Relationships & Family', category: 'Relationships', image: 'communication' },
+  { slug: 'family-gathering-conflict', title: 'Arguments at family gatherings', division: 'Relationships & Family', category: 'Relationships', image: 'gathering' },
+  { slug: 'elder-care-disagreements', title: 'Disagreements about caring for elders', division: 'Relationships & Family', category: 'Relationships', image: 'hands' },
+  { slug: 'parenting-disagreements', title: 'Parents disagreeing about discipline', division: 'Relationships & Family', category: 'Relationships', image: 'hands' },
+  { slug: 'new-baby-pressure', title: 'Pressure and exhaustion after a new baby', division: 'Relationships & Family', category: 'Relationships', image: 'newlove' },
+  { slug: 'teenage-communication', title: 'Talking respectfully with teenagers', division: 'Relationships & Family', category: 'Relationships', image: 'communication' },
+  { slug: 'grief-parent', title: 'Grief after losing a parent', division: 'Ancestral Heritage & Reflection', category: 'Ancestral work', image: 'lineage' },
+  { slug: 'ancestor-guilt', title: 'Guilt and questions when remembering ancestors', division: 'Ancestral Heritage & Reflection', category: 'Ancestral work', image: 'lineage' },
+  { slug: 'family-story-gaps', title: 'Gaps in family stories and identity', division: 'Ancestral Heritage & Reflection', category: 'Ancestral work', image: 'ancestors' },
+  { slug: 'tense-home', title: 'A home that feels tense and heavy', division: 'Spiritual Reflection & Personal Guidance', category: 'Grounding', image: 'protection' },
+  { slug: 'troubling-dreams', title: 'Troubling dreams and broken sleep', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'dreamsnight' },
+  { slug: 'recurring-dreams-person', title: 'Recurring dreams about the same person', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'dreams' },
+  { slug: 'dreams-deceased-relatives', title: 'Worrying dreams about relatives who have passed', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'dreams' },
+  { slug: 'work-burnout', title: 'Work burnout and loss of purpose', division: 'Purpose & Personal Development', category: 'Purpose', image: 'business' },
+  { slug: 'business-pressure', title: 'Pressure around a business decision', division: 'Purpose & Personal Development', category: 'Purpose', image: 'business' },
+  { slug: 'opportunity-fear', title: 'Fear of taking a new opportunity', division: 'Purpose & Personal Development', category: 'Purpose', image: 'opportunity' },
+  { slug: 'career-transition', title: 'Career transition and starting again', division: 'Purpose & Personal Development', category: 'Purpose', image: 'future' },
+  { slug: 'wedding-family-expectations', title: 'Wedding plans and family expectations', division: 'Relationships & Family', category: 'Relationships', image: 'marriage' },
+  { slug: 'funeral-obligations', title: 'Funeral duties and family obligation pressure', division: 'Ancestral Heritage & Reflection', category: 'Ancestral work', image: 'gathering' },
+  { slug: 'inheritance-disagreements', title: 'Inheritance and family property disagreements', division: 'Relationships & Family', category: 'Relationships', image: 'gathering' },
+  { slug: 'elder-respect-communication', title: 'Respectful communication with elders', division: 'African Heritage & Culture', category: 'Ancestral work', image: 'gathering' },
+  { slug: 'family-meeting-after-conflict', title: 'Calling a family meeting after conflict', division: 'African Heritage & Culture', category: 'Relationships', image: 'gathering' },
+  { slug: 'storytelling-tradition-loss', title: 'Storytelling and oral tradition fading at home', division: 'African Heritage & Culture', category: 'Ancestral work', image: 'gathering' },
+  { slug: 'language-loss-family', title: 'Children losing the home language', division: 'African Heritage & Culture', category: 'Ancestral work', image: 'lineage' },
+  { slug: 'diaspora-identity', title: 'Cultural identity while living away from home', division: 'African Heritage & Culture', category: 'Reflection', image: 'future' },
+  { slug: 'separation-healing', title: 'Healing after separation and starting again', division: 'Relationships & Family', category: 'Relationships', image: 'release' },
+  { slug: 'new-love-readiness', title: 'Readiness for new love after hurt', division: 'Relationships & Family', category: 'Relationships', image: 'newlove' },
+  { slug: 'trust-after-betrayal', title: 'Rebuilding trust after betrayal', division: 'Relationships & Family', category: 'Relationships', image: 'communication' },
+  { slug: 'coparenting-after-separation', title: 'Calm communication when co-parenting', division: 'Relationships & Family', category: 'Relationships', image: 'hands' },
+  { slug: 'ageing-parents-burnout', title: 'Exhaustion from caring for ageing parents', division: 'Relationships & Family', category: 'Relationships', image: 'hands' },
+  { slug: 'pressure-about-children', title: 'Family pressure about having children', division: 'Relationships & Family', category: 'Relationships', image: 'newlove' },
+  { slug: 'loneliness-relocation', title: 'Loneliness after moving or relocating', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'future' },
+  { slug: 'spiritual-confidence-loss', title: 'Losing confidence in your inner voice', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'reflection' },
+  { slug: 'repeating-patterns', title: 'The same pattern repeating in love and life', division: 'Spiritual Reflection & Personal Guidance', category: 'Grounding', image: 'release' }
+];
+
+const EXPANDED_FORMATS = [
+  { slug: 'private-guidance', label: 'Private guidance conversation' },
+  { slug: 'couple-preparation', label: 'Couple conversation preparation' },
+  { slug: 'family-mediation', label: 'Family mediation preparation' },
+  { slug: 'dream-reflection', label: 'Dream reflection session' },
+  { slug: 'ancestral-memory', label: 'Ancestral memory session' },
+  { slug: 'home-grounding', label: 'Home grounding session' },
+  { slug: 'purpose-planning', label: 'Purpose and next-steps planning' },
+  { slug: 'communication-boundaries', label: 'Communication and boundaries session' },
+  { slug: 'grief-reflection', label: 'Grief reflection conversation' },
+  { slug: 'new-beginning', label: 'New beginning readiness session' },
+  { slug: 'conflict-repair', label: 'Conflict repair conversation' },
+  { slug: 'elder-meeting', label: 'Elder and family meeting preparation' },
+  { slug: 'follow-up', label: 'Follow-up and accountability session' }
+];
+
+const expandedExtras = [
+  { slug: 'safety-and-support-home', title: 'Safety and support when home does not feel safe', division: 'Spiritual Reflection & Personal Guidance', category: 'Grounding', image: 'protection', problem: 'Safety at home', format: 'Safety-first support', summary: 'Safety-first reflective support and referral to professional and community help when home does not feel safe.', audience: 'For anyone who does not feel safe at home and wants a steady first step and trusted referrals.', includes: ['Safety-first conversation with no judgement and no pressure', 'Practical steps and professional/community referral options', 'A follow-up plan you control'], duration: 'Confirmed on enquiry' },
+  { slug: 'culture-library-consultation', title: 'Culture Library research consultation', division: 'African Heritage & Culture', category: 'Ancestral work', image: 'ancestors', problem: 'Cultural knowledge research', format: 'Research consultation', summary: 'A conversation about contributing to, reviewing, or researching a Culture Library entry with sources and permission.', audience: 'For cultural contributors, reviewers, teachers and community knowledge holders.', includes: ['Discussion of the entry schema: sources, reviewer, review date', 'Permission and sensitivity boundaries agreed up front', 'A corrections process for published entries'], duration: 'Confirmed on enquiry' },
+  { slug: 'practitioner-matching', title: 'Practitioner matching conversation', division: 'Spiritual Reflection & Personal Guidance', category: 'Reflection', image: 'hands', problem: 'Choosing the right practitioner', format: 'Matching conversation', summary: 'A short conversation to match your question with a suitable verified practitioner and delivery mode.', audience: 'For anyone unsure which service or practitioner fits their question.', includes: ['A short, no-pressure matching conversation', 'Clear explanation of suitable services and delivery modes', 'Price and terms confirmed before anything is booked'], duration: 'Confirmed on enquiry' },
+  { slug: 'learning-path-consultation', title: 'Learning path consultation', division: 'African Learning & Community', category: 'Reflection', image: 'community', problem: 'Choosing a learning path', format: 'Learning consultation', summary: 'Choose a learning path — family memory, dreams, boundaries, grounding at home, or purpose and work.', audience: 'For learners, families, schools and community groups planning reflective learning.', includes: ['A conversation about your learning goal and audience', 'A recommended path from the learning hub', 'Next steps for articles, workshops or group sessions'], duration: 'Confirmed on enquiry' }
+];
+
+const expandedServices = EXPANDED_PROBLEMS.flatMap((problem) => EXPANDED_FORMATS.map((format) => ({
+  slug: `${problem.slug}-${format.slug}`,
+  title: `${problem.title} — ${format.label}`,
+  division: problem.division,
+  category: problem.category,
+  image: problem.image,
+  problem: problem.title,
+  format: format.label,
+  summary: `Reflective pathway for ${problem.title.toLowerCase()}: a calm, culturally respectful conversation and practical next steps.`,
+  audience: `For people facing ${problem.title.toLowerCase()} who want ${format.label.toLowerCase()} with care and clear boundaries.`,
+  includes: [`A respectful session focused on ${problem.title.toLowerCase()}`, 'Culturally grounded reflection prompts and a home practice you choose', 'A grounded next step agreed with you — no outcome is guaranteed'],
+  duration: 'Confirmed on enquiry'
+}))).concat(expandedExtras);
+
+const TOTAL_PATHWAYS = serviceCatalog.length + expandedServices.length;
+
+const expandedCard = (entry) => `<article class="expanded-card"><button type="button" class="expanded-media" data-expanded-popout="${entry.slug}" style="background-image:url('${assets[entry.image] || assets.ancestors}')" aria-label="Open pop-out details for ${entry.title}"><span>${entry.format}</span></button><div class="expanded-body"><p class="eyebrow">${entry.division.toUpperCase()}</p><h3>${entry.title}</h3><p>${entry.summary}</p><div class="expanded-actions"><button class="text-button" type="button" data-expanded-popout="${entry.slug}">Pop-out details <span aria-hidden="true">＋</span></button><a class="text-button" href="/booking?service=${entry.slug}">Book <span aria-hidden="true">→</span></a></div></div></article>`;
+
+const bookingServiceOptions = () => `<optgroup label="Signature services">${serviceCatalog.map((service) => `<option value="${service.id}">${service.title}</option>`).join('')}</optgroup>${[...new Set(expandedServices.map((entry) => entry.division))].map((division) => `<optgroup label="${division}">${expandedServices.filter((entry) => entry.division === division).map((entry) => `<option value="${entry.slug}">${entry.title}</option>`).join('')}</optgroup>`).join('')}<option value="other">Not sure — help me choose</option>`;
+
+const coreToPathway = (service) => ({
+  slug: service.id, title: service.title, division: service.planDivision || service.division, category: service.category,
+  image: service.image, problem: service.title, format: 'Signature service', summary: service.summary,
+  audience: service.audience, includes: service.includes, duration: service.duration
+});
+
+const openPathwayModal = (entry) => {
+  if (!modal || !modalContent || !entry) return;
+  modalTrigger = document.activeElement;
+  modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul><div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><a class="gold-button inline-button" href="/booking?service=${entry.slug}">Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello Ancestral Path, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
+  if (!modal.open) modal.showModal();
+  window.requestAnimationFrame(() => modal.classList.add('is-entering'));
+  modal.querySelector('.modal-close')?.focus();
+};
+
+const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Quick view <span aria-hidden="true">＋</span></button><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello Ancestral Path, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
 
 const carePromises = [
   { title: 'Respect before interpretation', body: 'We listen to your language, family context, beliefs, and boundaries before offering reflection.' },
@@ -305,7 +403,7 @@ const bookingPage = () => `<section class="route-page editorial-route">
   </div>
   <div class="booking-layout"><form class="booking-form inquiry-form" data-booking-form>
     <label for="booking-service">Service</label>
-    <div class="select-wrap"><select id="booking-service" name="service" required>${serviceCatalog.map((service) => `<option value="${service.id}">${service.title}</option>`).join('')}<option value="other">Not sure — help me choose</option></select><span aria-hidden="true">⌄</span></div>
+    <div class="select-wrap"><select id="booking-service" name="service" required>${bookingServiceOptions()}</select><span aria-hidden="true">⌄</span></div>
     <label for="booking-practitioner">Practitioner preference</label>
     <div class="select-wrap"><select id="booking-practitioner" name="practitioner"><option>No preference — please assign the best fit</option><option>I have a preference to discuss</option></select><span aria-hidden="true">⌄</span></div>
     <label for="booking-delivery">Delivery preference</label>
@@ -329,8 +427,9 @@ const bookingPage = () => `<section class="route-page editorial-route">
 </section>`;
 
 const accountPage = () => `<section class="route-page editorial-route" data-account-tools>
-  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">YOUR PRIVATE SPACE</p><h1>Your space,<br /><em>on this device.</em></h1><p>No password and no account are needed today: your private journal, enquiry history and preferences are kept only in this browser on this device. Server accounts with secure login arrive with the booking platform.</p></div>
+  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">YOUR PRIVATE SPACE</p><h1>Your space,<br /><em>on this device.</em></h1><p>Your private journal, enquiry history and preferences are kept in this browser on this device — and, if you choose, synced to your own secure Supabase account below. No one else can see your cloud journal or bookings (Row Level Security).</p></div>
   <div class="account-grid">
+    <article class="account-panel" data-supabase-account><p class="eyebrow">SECURE CLOUD ACCOUNT · SUPABASE</p><h2>Your private cloud space</h2><p data-auth-state>Loading your account…</p><form class="auth-form" data-auth-form hidden><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required /><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" /><div class="account-actions"><button class="gold-button" type="button" data-auth-action="signup"><span>Create account</span></button><button class="outline-button" type="button" data-auth-action="signin"><span>Sign in</span></button></div></form><div class="account-actions"><button class="outline-button" type="button" data-auth-signout hidden>Sign out</button><button class="text-button" type="button" data-cloud-sync>Sync my journal to cloud</button><button class="text-button" type="button" data-cloud-load>Load my cloud journal</button></div><ul class="account-list" data-cloud-journal></ul><p class="form-status" data-auth-status role="status" aria-live="polite"></p><p>Protected by Row Level Security: your journal and bookings are visible only to your signed-in account. Without signing in, everything stays on this device.</p></article>
     <article class="account-panel"><p class="eyebrow">PRIVATE JOURNAL</p><h2>Dream journal</h2><p data-account-dream-count>No dreams saved yet.</p><p>Write, export or delete your journal. Nothing is sent anywhere unless you choose to share it.</p><div class="account-actions"><a class="gold-button inline-button" href="/dreams">Open journal <span>↗</span></a><button class="outline-button" type="button" data-account-export>Export my journal</button><button class="text-button" type="button" data-account-clear-dreams>Delete journal on this device</button></div></article>
     <article class="account-panel"><p class="eyebrow">ENQUIRY HISTORY</p><h2>Booking enquiries you prepared</h2><ul class="account-list" data-account-enquiries><li class="account-empty">No enquiries prepared on this device yet.</li></ul><p>These are enquiries you prepared here — a booking exists only once Azan confirms it with you on WhatsApp.</p><div class="account-actions"><a class="outline-button" href="/booking">Start a booking enquiry <span>→</span></a><button class="text-button" type="button" data-account-clear-enquiries>Clear this history</button></div></article>
     <article class="account-panel"><p class="eyebrow">CONSENT & PREFERENCES</p><h2>Your boundaries, remembered here</h2><label class="consent-check"><input type="checkbox" data-account-consent /> I understand Azan offers reflective guidance with no guaranteed outcomes, and I will share only what I choose.</label><p>Saved only on this device. Read the <a href="/privacy">privacy note</a> and <a href="/terms">terms</a>.</p></article>
@@ -381,7 +480,16 @@ const adminPage = () => `<section class="route-page editorial-route">
   <div class="route-callout warm-callout"><p class="eyebrow">FOR THE OWNER</p><h2>Operate from GitHub & WhatsApp.</h2><p>The full operating manual is in <code>docs/ADMIN.md</code> in the repository.</p><a class="gold-button inline-button" href="https://github.com/culturalpowers-africa/azan" target="_blank" rel="noreferrer">Open the repository ↗</a></div>
 </section>`;
 
-const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre.</p></div><div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 cultural service pathways · choose the one that speaks to your question</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/contact">Start a private conversation <span aria-hidden="true">↗</span></a></div></aside></div>${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
+const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre. Start with a signature service, or search all ${TOTAL_PATHWAYS} pathways by problem, practice and division.</p></div>
+<div class="admin-stats"><div><strong>${TOTAL_PATHWAYS}</strong><span>pathways in the full catalogue</span></div><div><strong>${serviceCatalog.length}</strong><span>signature services with full pages</span></div><div><strong>6</strong><span>platform divisions</span></div><div><strong>${cultureAreas.reduce((total, area) => total + area.peoples.length, 0)}</strong><span>culture research areas</span></div></div>
+<div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 signature cultural service pathways · tap Quick view for a pop-out, or open the full service page</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/booking">Start a booking enquiry <span aria-hidden="true">↗</span></a></div></aside></div>
+<section class="expanded-library" aria-labelledby="expanded-library-title"><div class="route-intro"><p class="eyebrow">FULL PATHWAY LIBRARY</p><h2 id="expanded-library-title">Every problem has<br /><em>a pathway.</em></h2><p>Family problems, dreams, grief, work pressure, cultural identity and more — organised by the real-life problem, the cultural practice that supports it, and the session format. Tap any picture for a rich pop-out with meaning, inclusions and booking.</p></div>
+<div class="expanded-tools"><label for="expanded-search">Search pathways</label><input id="expanded-search" data-expanded-search type="search" placeholder="Try jealousy, in-law, dreams, grief, business..." aria-describedby="expanded-count" /><label for="expanded-division">Division</label><div class="select-wrap"><select id="expanded-division" data-expanded-division><option value="All">All divisions</option><option>African Heritage & Culture</option><option>Ancestral Heritage & Reflection</option><option>Spiritual Reflection & Personal Guidance</option><option>Relationships & Family</option><option>Purpose & Personal Development</option><option>African Learning & Community</option></select><span aria-hidden="true">⌄</span></div></div>
+<p class="catalog-status" data-expanded-count role="status" aria-live="polite"></p>
+<div class="expanded-grid" data-expanded-grid>${expandedServices.slice(0, 60).map(expandedCard).join('')}</div>
+<div class="catalog-empty" data-expanded-empty hidden>No pathways match that search. Try a broader word like family, dreams or grief.</div>
+<button class="outline-button expanded-more" type="button" data-expanded-more>Show more pathways <span aria-hidden="true">↓</span></button></section>
+${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
 
 const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved only on this device — nothing is sent anywhere unless you choose to share it in a conversation.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
 
@@ -593,6 +701,7 @@ const bindDreamJournal = () => {
     if (!textValue) return;
     const dreams = [{ text: textValue, mood: String(data.get('mood') || 'Curious'), date: new Date().toISOString() }, ...loadDreams()].slice(0, 50);
     try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreams)); } catch { if (status) status.textContent = 'Storage is unavailable on this device, so the dream could not be kept.'; return; }
+    syncDreamToCloud(dreams[0]);
     form.reset();
     render();
   });
@@ -612,7 +721,7 @@ const bindBookingForm = () => {
   const requested = new URLSearchParams(window.location.search).get('service');
   const select = form.querySelector('select[name="service"]');
   if (requested && select && [...select.options].some((option) => option.value === requested)) select.value = requested;
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const get = (key) => String(data.get(key) || '').trim();
@@ -629,9 +738,17 @@ const bindBookingForm = () => {
       get('message') ? `About my question: ${get('message')}` : '',
       'I understand this is an enquiry, not a confirmed booking, and no payment is taken on the website. Please confirm availability, practitioner, delivery, price and terms with me.'
     ].filter(Boolean);
-    saveEnquiry({ service: serviceTitle, status: 'Booking enquiry prepared — not yet confirmed' });
+    let cloudSaved = false;
+    if (supabaseConfigured) {
+      const sessionNow = loadSupabaseSession();
+      try {
+        await supabaseRequest('/rest/v1/bookings', { method: 'POST', accessToken: sessionNow?.access_token, body: { service_slug: select?.value || serviceTitle, customer_id: sessionNow?.user?.id || null, guest_name: get('name') || null, delivery_mode: get('delivery') === 'Online' ? 'online' : get('delivery') === 'In-person' ? 'in-person' : null, starts_at: get('date') ? new Date(`${get('date')}T09:00:00`).toISOString() : null, time_zone: get('timezone') || 'Africa/Johannesburg', notes: lines.join('\n\n'), status: 'enquiry' } });
+        cloudSaved = true;
+      } catch {}
+    }
+    saveEnquiry({ service: serviceTitle, status: cloudSaved ? 'Booking enquiry saved to your cloud account + WhatsApp ready' : 'Booking enquiry prepared — not yet confirmed' });
     const status = form.querySelector('[data-form-status]');
-    if (status) status.textContent = 'Your booking enquiry is ready in WhatsApp — and saved in Your private space on this device. Nothing is confirmed or charged until Azan agrees the details with you.';
+    if (status) status.textContent = `Your booking enquiry is ready in WhatsApp — and saved in Your private space${cloudSaved ? ' and your private cloud account' : ''} on this device. Nothing is confirmed or charged until Azan agrees the details with you.`;
     window.open('https://wa.me/27732552543?text=' + encodeURIComponent(lines.join('\n\n')), '_blank', 'noopener,noreferrer');
   });
 };
@@ -710,6 +827,173 @@ const bindAccountTools = () => {
   }
 };
 
+/* Supabase (optional, env-driven): cloud accounts, private journal sync and booking enquiries.
+   The publishable/anon key is safe for browsers ONLY because Row Level Security protects every table.
+   Without env vars the site falls back to on-device storage + WhatsApp. */
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL || '').replace(/\/$/, '');
+const SUPABASE_ANON_KEY = import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY || '';
+const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+const SUPABASE_SESSION_KEY = 'azan-supabase-session';
+const loadSupabaseSession = () => { try { return JSON.parse(localStorage.getItem(SUPABASE_SESSION_KEY) || 'null'); } catch { return null; } };
+const saveSupabaseSession = (session) => { try { session ? localStorage.setItem(SUPABASE_SESSION_KEY, JSON.stringify(session)) : localStorage.removeItem(SUPABASE_SESSION_KEY); } catch {} };
+const supabaseRequest = async (path, { method = 'GET', body, accessToken } = {}) => {
+  const response = await fetch(`${SUPABASE_URL}${path}`, {
+    method,
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${accessToken || SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  if (!response.ok) throw new Error(`Supabase request failed (${response.status})`);
+  if (response.status === 204) return null;
+  const text = await response.text();
+  return text ? JSON.parse(text) : null;
+};
+const supabaseAuth = async (endpoint, body) => {
+  const response = await fetch(`${SUPABASE_URL}/auth/v1/${endpoint}`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error_description || data.msg || data.message || `Authentication failed (${response.status})`);
+  return data;
+};
+const syncDreamToCloud = async (dream) => {
+  const session = loadSupabaseSession();
+  if (!supabaseConfigured || !session?.user?.id || !dream) return;
+  try {
+    await supabaseRequest('/rest/v1/journal_entries', {
+      method: 'POST', accessToken: session.access_token,
+      body: { user_id: session.user.id, kind: 'dream', mood: dream.mood || 'Curious', body: dream.text, entry_date: dream.date || new Date().toISOString() }
+    });
+  } catch {}
+};
+
+const bindExpandedLibrary = () => {
+  const grid = document.querySelector('[data-expanded-grid]');
+  if (!grid || grid.dataset.bound) return;
+  grid.dataset.bound = 'true';
+  const search = document.querySelector('[data-expanded-search]');
+  const divisionSelect = document.querySelector('[data-expanded-division]');
+  const count = document.querySelector('[data-expanded-count]');
+  const empty = document.querySelector('[data-expanded-empty]');
+  const more = document.querySelector('[data-expanded-more]');
+  let limit = 60;
+  const matches = () => expandedServices.filter((entry) => {
+    const query = (search?.value || '').trim().toLowerCase();
+    const division = divisionSelect?.value || 'All';
+    return (division === 'All' || entry.division === division)
+      && (!query || `${entry.slug} ${entry.title} ${entry.problem} ${entry.format} ${entry.division} ${entry.category}`.toLowerCase().includes(query));
+  });
+  const render = () => {
+    const list = matches();
+    grid.innerHTML = list.slice(0, limit).map(expandedCard).join('');
+    if (count) count.textContent = `${list.length} pathways · ${TOTAL_PATHWAYS} in the full catalogue (14 signature + ${expandedServices.length} pathways)`;
+    if (empty) empty.hidden = list.length !== 0;
+    if (more) more.hidden = list.length <= limit;
+    normalizeInternalLinks();
+    bindTilt();
+  };
+  search?.addEventListener('input', () => { limit = 60; render(); });
+  divisionSelect?.addEventListener('change', () => { limit = 60; render(); });
+  more?.addEventListener('click', () => { limit += 60; render(); });
+  render();
+};
+
+const bindSupabaseAccount = () => {
+  const root = document.querySelector('[data-supabase-account]');
+  if (!root || root.dataset.bound) return;
+  root.dataset.bound = 'true';
+  const state = root.querySelector('[data-auth-state]');
+  const status = root.querySelector('[data-auth-status]');
+  const form = root.querySelector('[data-auth-form]');
+  const signOutButton = root.querySelector('[data-auth-signout]');
+  const setStatus = (text) => { if (status) status.textContent = text; };
+  const renderState = () => {
+    const session = loadSupabaseSession();
+    if (!supabaseConfigured) {
+      if (state) state.textContent = 'Cloud accounts are being connected for this deployment. Until then, your journal and enquiries stay privately on this device.';
+      if (form) form.hidden = true;
+      if (signOutButton) signOutButton.hidden = true;
+      return;
+    }
+    if (session?.user?.email) {
+      if (state) state.textContent = `Signed in as ${session.user.email}. Your cloud journal and bookings are private to your account (Row Level Security).`;
+      if (form) form.hidden = true;
+      if (signOutButton) signOutButton.hidden = false;
+    } else {
+      if (state) state.textContent = 'Create a free private account or sign in. Your journal syncs only to your own account — never publicly.';
+      if (form) form.hidden = false;
+      if (signOutButton) signOutButton.hidden = true;
+    }
+  };
+  const credentials = () => ({
+    email: String(root.querySelector('[name="email"]')?.value || '').trim(),
+    password: String(root.querySelector('[name="password"]')?.value || '')
+  });
+  const finishAuth = (data, fallback) => {
+    if (data.access_token && data.user) {
+      saveSupabaseSession({ access_token: data.access_token, refresh_token: data.refresh_token, user: { id: data.user.id, email: data.user.email } });
+      setStatus('Welcome to your private Azan space. You can now sync your journal to the cloud.');
+    } else {
+      setStatus(fallback);
+    }
+    renderState();
+  };
+  root.querySelector('[data-auth-action="signup"]')?.addEventListener('click', async () => {
+    if (!supabaseConfigured) return;
+    const { email, password } = credentials();
+    if (!email || password.length < 6) { setStatus('Enter an email and a password of at least 6 characters.'); return; }
+    try {
+      const data = await supabaseAuth('signup', { email, password, options: { emailRedirectTo: `${window.location.origin}${routeHref('/account')}` } });
+      finishAuth(data, 'Account created — check your email to confirm your address, then sign in.');
+    } catch (error) { setStatus(error.message); }
+  });
+  root.querySelector('[data-auth-action="signin"]')?.addEventListener('click', async () => {
+    if (!supabaseConfigured) return;
+    const { email, password } = credentials();
+    if (!email || !password) { setStatus('Enter your email and password to sign in.'); return; }
+    try {
+      const data = await supabaseAuth('token?grant_type=password', { email, password });
+      finishAuth(data, 'Signed in.');
+    } catch (error) { setStatus(error.message); }
+  });
+  signOutButton?.addEventListener('click', () => {
+    saveSupabaseSession(null);
+    setStatus('Signed out. Your on-device journal stays on this device.');
+    renderState();
+  });
+  root.querySelector('[data-cloud-sync]')?.addEventListener('click', async () => {
+    const session = loadSupabaseSession();
+    if (!session?.user?.id) { setStatus('Sign in first, then sync your journal.'); return; }
+    const dreams = loadDreams();
+    if (!dreams.length) { setStatus('No local dreams to sync yet — write one in the dream journal first.'); return; }
+    let saved = 0;
+    for (const dream of dreams) {
+      try {
+        await supabaseRequest('/rest/v1/journal_entries', {
+          method: 'POST', accessToken: session.access_token,
+          body: { user_id: session.user.id, kind: 'dream', mood: dream.mood || 'Curious', body: dream.text, entry_date: dream.date || new Date().toISOString() }
+        });
+        saved += 1;
+      } catch {}
+    }
+    setStatus(`Synced ${saved} of ${dreams.length} dreams to your private cloud journal.`);
+  });
+  root.querySelector('[data-cloud-load]')?.addEventListener('click', async () => {
+    const session = loadSupabaseSession();
+    const list = root.querySelector('[data-cloud-journal]');
+    if (!session?.user?.id) { setStatus('Sign in first to load your cloud journal.'); return; }
+    try {
+      const rows = await supabaseRequest(`/rest/v1/journal_entries?user_id=eq.${session.user.id}&order=entry_date.desc&limit=20`, { accessToken: session.access_token });
+      if (list) list.innerHTML = (rows || []).length
+        ? rows.map((row) => `<li><strong>${escapeHtml(row.mood || 'Dream')}</strong><span>${escapeHtml(new Date(row.entry_date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><p>${escapeHtml(row.body)}</p></li>`).join('')
+        : '<li class="account-empty">No cloud journal entries yet. Sync your local journal to copy them up.</li>';
+      setStatus('Cloud journal loaded — visible only to you.');
+    } catch { setStatus('Could not load your cloud journal right now. Your on-device journal is unaffected.'); }
+  });
+  renderState();
+};
+
 /* Subtle 3D tilt — desktop fine-pointer only, never under reduced motion. */
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 const bindTilt = () => {
@@ -763,8 +1047,12 @@ const bindHeroParticles = () => {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
   const hero = canvas.closest('.hero-card');
+  hero?.addEventListener('pointermove', (event) => { const rect = hero.getBoundingClientRect(); hero3d.mx = (event.clientX - rect.left) / (rect.width || 1) - 0.5; hero3d.my = (event.clientY - rect.top) / (rect.height || 1) - 0.5; });
   const DPR = Math.min(1.5, window.devicePixelRatio || 1);
   let motes = [];
+  const spherePoints = Array.from({ length: 170 }, (_, i) => { const phi = Math.acos(1 - (2 * (i + 0.5)) / 170); const theta = Math.PI * (1 + Math.sqrt(5)) * i; return { x: Math.sin(phi) * Math.cos(theta), y: Math.cos(phi), z: Math.sin(phi) * Math.sin(theta) }; });
+  let sphereAngle = 0;
+  const hero3d = { mx: 0, my: 0 };
   const resize = () => {
     if (!hero.isConnected) return;
     const rect = hero.getBoundingClientRect();
@@ -796,6 +1084,15 @@ const bindHeroParticles = () => {
       ctx.shadowBlur = 6;
       ctx.fill();
     }
+    const cx3 = rect.width * 0.76; const cy3 = rect.height * 0.44; const rad3 = Math.min(rect.width, rect.height) * 0.36;
+    const tilt3 = 0.38 + hero3d.my * 0.9; const cosT = Math.cos(tilt3); const sinT = Math.sin(tilt3);
+    const cosA = Math.cos(sphereAngle); const sinA = Math.sin(sphereAngle);
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(cx3, cy3, rad3 * 1.5, rad3 * 0.44, -0.35 + hero3d.mx * 0.6, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(217,168,75,.35)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx3, cy3, rad3 * 1.22, rad3 * 1.22, 0, 0, Math.PI * 2); ctx.strokeStyle = 'rgba(239,201,121,.16)'; ctx.stroke();
+    for (const pt of spherePoints) { const x1 = pt.x * cosA - pt.z * sinA; const z1 = pt.x * sinA + pt.z * cosA; const y1 = pt.y * cosT - z1 * sinT; const z2 = pt.y * sinT + z1 * cosT; const scale3 = 1.25 / (1.7 + z2 * 0.55); const sx3 = cx3 + x1 * rad3 * scale3; const sy3 = cy3 + y1 * rad3 * scale3; const depth3 = (z2 + 1) / 2; ctx.beginPath(); ctx.arc(sx3, sy3, Math.max(0.5, 1.9 * scale3 * (0.5 + depth3)), 0, Math.PI * 2); ctx.fillStyle = `rgba(239,201,121,${(0.12 + depth3 * 0.8).toFixed(3)})`; ctx.fill(); }
+    ctx.restore();
+    sphereAngle += 0.0032;
     ctx.restore();
     particleRAF = requestAnimationFrame(tick);
   };
@@ -908,6 +1205,8 @@ const renderRoute = (path, push = false) => {
   bindBookingForm();
   bindCultureSearch();
   bindAccountTools();
+  bindExpandedLibrary();
+  bindSupabaseAccount();
   bindTilt();
   bindHeroParallax();
   prepareMotionTargets();
@@ -919,6 +1218,10 @@ const renderRoute = (path, push = false) => {
 };
 
 document.addEventListener('click', (event) => {
+  const catalogTrigger = event.target.closest('[data-catalog-popout]');
+  if (catalogTrigger) { event.preventDefault(); const found = serviceCatalog.find((item) => item.id === catalogTrigger.dataset.catalogPopout); if (found) openPathwayModal(coreToPathway(found)); return; }
+  const expandedTrigger = event.target.closest('[data-expanded-popout]');
+  if (expandedTrigger) { event.preventDefault(); const foundExpanded = expandedServices.find((item) => item.slug === expandedTrigger.dataset.expandedPopout); if (foundExpanded) openPathwayModal(foundExpanded); return; }
   const serviceTrigger = event.target.closest('[data-service-popout]');
   if (serviceTrigger) { event.preventDefault(); openModal(serviceTrigger.dataset.servicePopout); return; }
   const link = event.target.closest('a');
@@ -972,6 +1275,8 @@ bindDreamJournal();
 bindBookingForm();
 bindCultureSearch();
 bindAccountTools();
+  bindExpandedLibrary();
+  bindSupabaseAccount();
 bindTilt();
 bindHeroParallax();
 normalizeInternalLinks();

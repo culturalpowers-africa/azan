@@ -32,6 +32,10 @@
     {
       "heading": "Your information",
       "body": "WhatsApp enquiries are handled on WhatsApp. Your private dream journal and enquiry history are stored only in your own browser on this device unless you choose to share them. See the privacy note for details."
+    },
+    {
+      "heading": "Cloud accounts & bookings",
+      "body": "Booking enquiries sent from the booking page are also saved as enquiries (not confirmed bookings) in the Azan database. If you are signed in, the enquiry is linked to your private account so you can see it in Your private space. Prices, practitioners and terms are still confirmed with you personally before anything is booked or charged."
     }
   ],
   "links": [

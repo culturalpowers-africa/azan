@@ -62,3 +62,14 @@ profile status updated (`verification_pending → verified_unpublished → publi
 GitHub secrets (e.g. future `VERCEL_TOKEN`), Vercel env vars, and provider keys
 live only in those providers — never in chat, commits, or the repo
 (`.env.example` documents names only).
+
+## Supabase dashboard (cloud data & accounts)
+- Project: **azan** (org AZAN, EU-West-1). Tables/policies/auth: `docs/SUPABASE.md`.
+- Weekly: Auth → Users (support sign-in issues), Table Editor → `bookings`
+  (new `enquiry` rows to answer on WhatsApp), `journal_entries` counts only.
+- **Never** copy the `service_role` secret key into the repo, chat, or any
+  frontend env var. The website uses the publishable key + Row Level Security.
+- Frontend env (Vercel project env vars; GitHub repo *variables* for Pages):
+  `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable). Redeploy after changing.
+- POPIA requests: delete the user in Auth → Users (cascades profile/journal/consents).
+- Sanity check (SQL editor): `select count(*) from services where status='published';` → 499.

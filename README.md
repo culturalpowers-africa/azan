@@ -23,7 +23,7 @@ The test command synchronizes the route manifest, builds the production bundle, 
 
 The site exposes exactly 62 routes across the home experience, guidance and service pages, journal, resources, about, community, contact, legal, and service-support content. The complete machine-readable route contract is served at `/manus-routes.json`.
 
-Key entry points include `/`, `/guidance`, `/divisions`, `/culture`, `/learn`, `/practitioners`, `/booking`, `/account`, `/trust`, `/dreams`, `/approach`, `/contact`, `/resources`, `/journal`, `/about`, `/community`, `/faq`, `/pricing`, `/privacy`, `/terms`, `/accessibility`, the five signature service pages and all fourteen catalogue service pages under `/services/`. Deeper pages cover dream preparation and follow-up, relationship communication and family boundaries, home grounding, prosperity for business, and ancestral lineage reflection.
+Key entry points include `/`, `/guidance`, `/divisions`, `/culture`, `/learn`, `/practitioners`, `/booking`, `/account`, `/trust`, `/dreams`, `/approach`, `/contact`, `/resources`, `/journal`, `/about`, `/community`, `/faq`, `/pricing`, `/privacy`, `/terms`, `/accessibility`, the five signature service pages and all fourteen catalogue service pages under `/services/`. Deeper pages cover dream preparation and follow-up, relationship communication and family boundaries, home grounding, prosperity for business, and ancestral lineage reflection. The guidance catalogue presents **499 pathways** — 14 signature services with full pages plus 485 problem/practice pathways with picture pop-out cards — backed by Supabase (`docs/SUPABASE.md`) with an on-device fallback, and cloud accounts for private journal sync and booking enquiries.
 
 ## Vercel (v1.3.0)
 

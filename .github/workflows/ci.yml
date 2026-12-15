@@ -30,6 +30,7 @@ jobs:
           npm run check:images
           npm run check:catalogue
           npm run check:culture
+          npm run check:expanded
       - name: Run production smoke tests
         run: npm test
       - name: Audit production dependencies

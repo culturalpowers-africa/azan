@@ -28,6 +28,10 @@
     {
       "heading": "Future accounts & payments",
       "body": "If customer accounts or payments launch, this note will be updated before any new information is collected, and sensitive details will be processed only by the approved providers shown then."
+    },
+    {
+      "heading": "Optional cloud account (Supabase)",
+      "body": "If you create an account, your email address is held by Supabase Auth and your private journal and booking enquiries are stored in the Azan Supabase database (EU-West-1), protected so only your signed-in account can read them. Cloud sync is always your choice — without an account everything stays on your own device. You may ask us to delete your account and cloud data at any time via WhatsApp."
     }
   ],
   "links": [

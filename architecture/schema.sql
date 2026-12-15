@@ -171,3 +171,42 @@ create table audit_log (
 create index bookings_customer_idx on bookings(customer_id, starts_at);
 create index culture_region_idx on culture_entries(region);
 create index services_status_idx on services(status);
+
+-- =====================================================================
+-- v1.10.0 live addendum (Supabase project "azan", migration azan_platform_schema)
+-- The tables below are LIVE. services gained problem + image_key columns;
+-- bookings gained service_slug + guest_name (guest enquiries have no account).
+-- =====================================================================
+alter table services add column if not exists problem text;
+alter table services add column if not exists image_key text not null default 'ancestors';
+
+create table if not exists journal_entries (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  kind text not null default 'dream' check (kind in ('dream','journal')),
+  mood text,
+  body text not null,
+  entry_date timestamptz not null default now(),
+  created_at timestamptz not null default now()
+);
+
+create table if not exists guides (
+  slug text primary key,
+  kind text not null check (kind in ('practice','problem')),
+  title text not null,
+  division text not null,
+  summary text not null,
+  steps jsonb not null default '[]',
+  prompts jsonb not null default '[]',
+  cultural_context text,
+  sensitivity text not null default 'public' check (sensitivity in ('public','context-required','restricted')),
+  image_key text not null default 'gathering',
+  status text not null default 'published',
+  created_at timestamptz not null default now()
+);
+
+alter table profiles enable row level security;
+alter table journal_entries enable row level security;
+alter table guides enable row level security;
+-- Owner-only policies for journal/profiles and public-read for guides/services
+-- are documented in docs/SUPABASE.md (they match the live migration).
