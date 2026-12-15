@@ -1,6 +1,6 @@
 {
   "name": "ancestralpath",
-  "version": "1.8.0",
+  "version": "1.13.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -15,7 +15,10 @@
     "test:routes": "node tests/smoke.mjs",
     "check:content": "node scripts/validate-content.mjs",
     "generate:load-fixture": "node scripts/generate-load-fixture.mjs",
-    "check:images": "node scripts/validate-images.mjs"
+    "check:images": "node scripts/validate-images.mjs",
+    "check:catalogue": "node scripts/validate-catalogue.mjs",
+    "check:culture": "node scripts/validate-culture.mjs",
+    "check:expanded": "node scripts/validate-expanded.mjs"
   },
   "devDependencies": {
     "vite": "^6.4.6"

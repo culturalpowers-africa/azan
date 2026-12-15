@@ -16,6 +16,10 @@
     {
       "heading": "A practical close",
       "body": "Every conversation ends by returning to what you can choose next."
+    },
+    {
+      "heading": "Verified before listed",
+      "body": "No practitioner profile is published until identity, stated qualifications and experience have been checked and community accountability considered. Matching happens privately until that standard is met."
     }
   ],
   "links": [
@@ -26,6 +30,10 @@
     {
       "path": "/contact",
       "label": "Start a conversation"
+    },
+    {
+      "path": "/practitioners",
+      "label": "How practitioners are verified"
     }
   ]
 }

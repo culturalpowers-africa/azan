@@ -4,9 +4,18 @@ import { spawn } from 'node:child_process';
 
 const routes = JSON.parse(readFileSync('public/manus-routes.json', 'utf8')).routes;
 const expectedRoutes = routes.map((route) => route.path);
-assert.equal(expectedRoutes.length, 40, 'route manifest should contain forty production pages');
+assert.equal(expectedRoutes.length, 128, 'route manifest should contain all 128 platform pages (62 + 66 additional defined services)');
 assert.ok(routes.every((route) => route.title && route.description), 'every route should include SEO metadata');
 assert.ok(expectedRoutes.includes('/resources') && expectedRoutes.includes('/services/ancestors/lineage'), 'expanded content routes should be present');
+for (const platformRoute of ['/divisions', '/culture', '/learn', '/practitioners', '/booking', '/account', '/trust', '/admin']) {
+  assert.ok(expectedRoutes.includes(platformRoute), `${platformRoute} platform route should be present`);
+}
+for (const definedId of ['recurring-dream-guidance', 'ancestral-heritage-exploration', 'general-spiritual-consultation', 'spiritual-grounding-consultation', 'marriage-preparation-guidance', 'in-law-relationship-guidance', 'career-direction-guidance', 'personal-renewal-consultation', 'introduction-to-african-spiritual-traditions', 'follow-up-spiritual-consultation', 'buganda-spiritual-heritage-education']) {
+  assert.ok(expectedRoutes.includes(`/services/catalogue/${definedId}`), `own service page should exist for ${definedId}`);
+}
+for (const catalogueId of ['dreams', 'love-clarity', 'marriage-support', 'family-peace', 'ancestral-connection', 'business-growth', 'protection-grounding', 'luck-opportunity', 'release-patterns', 'confidence', 'new-love', 'home-peace', 'jealousy-conflict', 'future-direction']) {
+  assert.ok(expectedRoutes.includes(`/services/catalogue/${catalogueId}`), `own service page should exist for ${catalogueId}`);
+}
 assert.ok(existsSync('dist/index.html'), 'production build should emit dist/index.html');
 assert.ok(existsSync('dist/404.html'), 'production build should emit a distinct 404.html');
 const notFound = readFileSync('dist/404.html', 'utf8');
@@ -61,6 +70,73 @@ assert.match(js, /division:/, 'catalogue services should carry platform division
 assert.ok(existsSync('docs/AZAN-PLATFORM-PLAN.md'), 'adopted platform plan should be committed');
 assert.ok(existsSync('docs/SERVICE-CATALOGUE.md'), 'Phase 1 catalogue worksheet should be committed');
 assert.ok(existsSync('docs/CULTURE-LIBRARY.md'), 'Phase 2 culture library structure should be committed');
+assert.match(js, /catalogueDetailPage/, 'every catalogue service should render its own full service page');
+assert.match(js, /planDivision:/, 'catalogue services should carry their platform-plan division');
+assert.match(js, /platformDivisions/, 'the six platform divisions should be wired');
+assert.match(js, /cultureAreas/, 'the cultural knowledge library research areas should be wired');
+assert.match(js, /learningPaths/, 'the learning platform paths should be wired');
+assert.match(js, /bindBookingForm/, 'the structured booking enquiry should be wired');
+assert.match(js, /bindAccountTools/, 'the private account space tools should be wired');
+assert.match(js, /azan-enquiries/, 'booking enquiry history should be kept on this device');
+assert.match(js, /data-culture-search/, 'the culture library should be searchable');
+assert.match(home, /platform-band/, 'home should present the six platform divisions');
+assert.match(home, /href="\/culture"/, 'home should link to the Culture Library');
+assert.match(home, /href="\/learn"/, 'home should link to the learning hub');
+assert.ok(existsSync('docs/ARCHITECTURE.md'), 'target architecture blueprint should be committed');
+assert.ok(existsSync('docs/ADMIN.md'), 'administration operating manual should be committed');
+assert.ok(existsSync('architecture/schema.sql'), 'database schema blueprint should be committed');
+assert.ok(existsSync('architecture/api-contract.md'), 'API contract blueprint should be committed');
+assert.ok(existsSync('scripts/validate-catalogue.mjs'), 'catalogue validation script should exist');
+assert.ok(existsSync('scripts/validate-culture.mjs'), 'culture validation script should exist');
+const expandedProblems = js.match(/const EXPANDED_PROBLEMS = \[([\s\S]*?)\n\];/)?.[1] || '';
+const expandedFormats = js.match(/const EXPANDED_FORMATS = \[([\s\S]*?)\n\];/)?.[1] || '';
+const expandedExtrasBlock = js.match(/const expandedExtras = \[([\s\S]*?)\n\];/)?.[1] || '';
+const problemCount = [...expandedProblems.matchAll(/slug:/g)].length;
+const formatCount = [...expandedFormats.matchAll(/slug:/g)].length;
+const extrasCount = [...expandedExtrasBlock.matchAll(/slug:/g)].length;
+assert.equal(problemCount, 37, 'expanded catalogue should carry 37 problem areas');
+assert.equal(formatCount, 13, 'expanded catalogue should carry 13 session formats');
+assert.equal(14 + problemCount * formatCount + extrasCount, 499, 'full catalogue should present 499 pathways');
+assert.match(js, /openPathwayModal/, 'pathway pop-out cards should be wired');
+assert.match(js, /data-expanded-popout/, 'expanded pathway cards should open pop-outs');
+assert.match(js, /bookingServiceOptions/, 'booking should offer the full pathway library');
+assert.match(js, /VITE_SUPABASE_URL/, 'Supabase cloud integration should be env-driven');
+assert.match(js, /bindSupabaseAccount/, 'cloud account panel should be wired');
+assert.match(js, /bindHeroThree/, 'Three.js hero layer should be wired');
+assert.match(js, /data-favourite/, 'favourite pathways should be wired');
+assert.match(js, /toggleFavourite/, 'favourite toggling should sync to Supabase when signed in');
+assert.match(js, /openGuideModal/, 'culture guides should open as pop-outs');
+assert.match(js, /data-cloud-bookings/, 'cloud booking history should be wired');
+assert.match(js, /rest\/v1\/services/, 'the pathway library should load live rows from Supabase');
+assert.match(home, /data-hero-three/, 'home should carry the Three.js hero canvas');
+assert.match(home, /three@0\.152\.2/, 'home should load Three.js from the CDN');
+assert.match(readFileSync('vercel.json', 'utf8'), /cdn\.jsdelivr\.net/, 'CSP should allow the Three.js CDN script');
+assert.match(readFileSync('vercel.json', 'utf8'), /supabase\.co/, 'CSP should allow Supabase connections from the browser');
+assert.match(js, /data-guides-grid/, 'culture page should surface the Supabase guides');
+assert.match(js, /bindSupabaseGuides/, 'Supabase guides loader should be wired');
+assert.match(js, /syncDreamToCloud/, 'dream journal should sync to the private cloud journal');
+assert.match(js, /refreshSupabaseSession/, 'auth should refresh access tokens before expiry');
+assert.match(js, /auth\/v1\/logout|signOutSupabase/, 'sign-out should call the Supabase logout endpoint');
+assert.match(js, /grant_type=refresh_token/, 'refresh flow should use the refresh-token grant');
+assert.match(js, /journalCloudConsent/, 'cloud journal sync should be explicit opt-in');
+assert.match(js, /data-cloud-consent/, 'account should expose the cloud journal consent control');
+assert.match(js, /zonedTimeToUtcIso/, 'booking times should convert with the chosen time zone');
+assert.match(js, /preferred_date/, 'booking should persist the preferred date separately from the confirmed start');
+assert.match(js, /bindAdminDashboard/, 'protected admin dashboard should be wired');
+assert.match(js, /data-admin-root/, 'admin page should render the protected dashboard shell');
+assert.match(js, /bindAccountDashboard/, 'customer dashboard (profile, support, reviews, practitioner space) should be wired');
+assert.match(js, /data-support-form/, 'support request forms should be wired');
+assert.match(js, /practitioner_availability/, 'practitioner availability should be wired');
+assert.match(js, /definedServices/, 'the 80 defined services should drive pages, directory and booking');
+assert.ok(existsSync('data/services-additional.mjs'), 'the 66 additional defined services data file should exist');
+assert.ok(existsSync('docs/MASTER-CHECKLIST.md'), 'master implementation checklist should exist');
+assert.ok(existsSync('supabase/migrations/20261215_v112_operations.sql'), 'v1.12 migration should be version-controlled');
+assert.match(js, /spherePoints/, 'hero should render the real-time 3D sphere');
+assert.match(home, /data-count="499"/, 'home should show the 499 pathway count');
+assert.match(home, /data-count="80"/, 'home should show the 80 defined services count');
+assert.match(home, /data-count="128"/, 'home should show the 128 page count');
+assert.ok(existsSync('scripts/validate-expanded.mjs'), 'expanded catalogue validation script should exist');
+assert.ok(existsSync('docs/SUPABASE.md'), 'Supabase setup documentation should be committed');
 assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
 for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
   assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);

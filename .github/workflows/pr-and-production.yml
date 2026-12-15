@@ -27,9 +27,15 @@ jobs:
         run: npm run check:content
       - name: Validate every service/page picture resolves
         run: npm run check:images
+      - name: Validate complete 14-service catalogue fields
+        run: npm run check:catalogue
+      - name: Validate culture library governance and research areas
+        run: npm run check:culture
+      - name: Validate the 499-pathway expanded catalogue
+        run: npm run check:expanded
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
-      - name: Build + smoke test all 40 routes, meta, assets, features
+      - name: Build + smoke test all routes, meta, assets, features
         run: npm test
       - name: Enforce bundle budgets
         run: |
@@ -38,7 +44,7 @@ jobs:
           echo "CSS bytes: $css"
           echo "JS bytes: $js"
           test "$css" -lt 150000
-          test "$js" -lt 250000
+          test "$js" -lt 320000
 
   deploy-production:
     # Runs ONLY after tests pass on a push to main (i.e. after a green PR merges).

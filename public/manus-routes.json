@@ -2,202 +2,642 @@
   "routes": [
     {
       "path": "/",
-      "title": "Ancestral Path — Home",
-      "description": "Reflective spiritual guidance, cultural learning, and practical care from Ancestral Path."
+      "title": "AZAN — Home",
+      "description": "Reflective spiritual guidance, cultural learning, and practical care from AZAN."
     },
     {
       "path": "/guidance",
-      "title": "Ancestral Path — Guidance",
+      "title": "AZAN — Guidance",
       "description": "Explore grounded, reflective guidance for dreams, relationships, protection, prosperity, and ancestral connection."
     },
     {
       "path": "/dreams",
-      "title": "Ancestral Path — Dream Interpretation",
+      "title": "AZAN — Dream Interpretation",
       "description": "Explore dreams through memory, emotion, symbols, and practical reflection."
     },
     {
       "path": "/approach",
-      "title": "Ancestral Path — Our Approach",
-      "description": "Learn how Ancestral Path keeps spiritual reflection respectful, grounded, and centered on your agency."
+      "title": "AZAN — Our Approach",
+      "description": "Learn how AZAN keeps spiritual reflection respectful, grounded, and centered on your agency."
     },
     {
       "path": "/contact",
-      "title": "Ancestral Path — Contact",
-      "description": "Begin a private conversation with Ancestral Path and choose the contact path that works for you."
+      "title": "AZAN — Contact",
+      "description": "Begin a private conversation with AZAN and choose the contact path that works for you."
     },
     {
       "path": "/services/dreams",
-      "title": "Ancestral Path — Dream Interpretation Service",
+      "title": "AZAN — Dream Interpretation Service",
       "description": "A grounded dream interpretation conversation for recurring dreams, symbols, feelings, and reflection."
     },
     {
       "path": "/services/love",
-      "title": "Ancestral Path — Love & Relationship Guidance",
+      "title": "AZAN — Love & Relationship Guidance",
       "description": "Reflective support for relationship uncertainty, communication, boundaries, and your next honest step."
     },
     {
       "path": "/services/protection",
-      "title": "Ancestral Path — Protection & Clearing",
+      "title": "AZAN — Protection & Clearing",
       "description": "Grounded spiritual support for heavy feelings, home-care, daily rhythm, and practical wellbeing."
     },
     {
       "path": "/services/prosperity",
-      "title": "Ancestral Path — Prosperity & Purpose",
+      "title": "AZAN — Prosperity & Purpose",
       "description": "Reflective support for business decisions, career transitions, purpose, and practical momentum."
     },
     {
       "path": "/services/ancestors",
-      "title": "Ancestral Path — Ancestral Connection",
+      "title": "AZAN — Ancestral Connection",
       "description": "A respectful conversation about family memory, lineage, belonging, grief, and present-day choices."
     },
     {
+      "path": "/divisions",
+      "title": "AZAN — Six Divisions",
+      "description": "Explore the six Azan platform divisions: heritage, ancestral reflection, spiritual guidance, relationships, purpose, and learning."
+    },
+    {
+      "path": "/culture",
+      "title": "AZAN — African Cultural Knowledge Library",
+      "description": "A searchable research structure for African cultures by region and people. Entries publish only when sourced and culturally reviewed."
+    },
+    {
+      "path": "/learn",
+      "title": "AZAN — Learning",
+      "description": "Learning paths, courses in development, workshops, interviews, articles and materials for heritage and personal reflection."
+    },
+    {
+      "path": "/practitioners",
+      "title": "AZAN — Practitioners",
+      "description": "How Azan verifies practitioners before any profile, qualification or service assignment is published."
+    },
+    {
+      "path": "/booking",
+      "title": "AZAN — Booking Enquiry",
+      "description": "Start a booking enquiry: choose a service, practitioner preference, delivery, date and time zone. Nothing is charged until details are agreed."
+    },
+    {
+      "path": "/account",
+      "title": "AZAN — Your Private Space",
+      "description": "Your private journal, enquiry history, consent preferences and settings on this device. No password and no payment are taken here."
+    },
+    {
+      "path": "/trust",
+      "title": "AZAN — Trust, Safety & Representation",
+      "description": "How Azan protects visitors: verified practitioners, permission for cultural material, no fear-based selling, POPIA-aware privacy."
+    },
+    {
+      "path": "/admin",
+      "title": "AZAN — Operations Overview",
+      "description": "How Azan content, services, enquiries and deploys are managed: GitHub pull requests, tests, then deployment after merge."
+    },
+    {
+      "path": "/services/catalogue/dreams",
+      "title": "AZAN — Dream interpretation",
+      "description": "Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary."
+    },
+    {
+      "path": "/services/catalogue/love-clarity",
+      "title": "AZAN — Love and relationship clarity",
+      "description": "Create space for honest communication, boundaries, healing, and your next grounded choice."
+    },
+    {
+      "path": "/services/catalogue/marriage-support",
+      "title": "AZAN — Marriage and partnership support",
+      "description": "Reflect on distance, conflict, trust, and the conversations that may help you reconnect."
+    },
+    {
+      "path": "/services/catalogue/family-peace",
+      "title": "AZAN — Family and in-law peace",
+      "description": "Work through family tension with boundaries, perspective, and practical communication."
+    },
+    {
+      "path": "/services/catalogue/ancestral-connection",
+      "title": "AZAN — Ancestral connection",
+      "description": "Make room for lineage, memory, belonging, grief, and the wisdom you carry forward."
+    },
+    {
+      "path": "/services/catalogue/business-growth",
+      "title": "AZAN — Business and purpose",
+      "description": "Bring a stalled plan or decision and leave with clearer priorities and practical next steps."
+    },
+    {
+      "path": "/services/catalogue/protection-grounding",
+      "title": "AZAN — Protection and grounding",
+      "description": "Build calmer daily and home practices without fear, dependency, or pressure to buy materials."
+    },
+    {
+      "path": "/services/catalogue/luck-opportunity",
+      "title": "AZAN — Opportunity and momentum",
+      "description": "Reflect on new doors, readiness, and the real actions that turn possibility into movement."
+    },
+    {
+      "path": "/services/catalogue/release-patterns",
+      "title": "AZAN — Release harmful patterns",
+      "description": "Name what keeps repeating and choose supportive boundaries, habits, and sources of care."
+    },
+    {
+      "path": "/services/catalogue/confidence",
+      "title": "AZAN — Spiritual confidence",
+      "description": "Reconnect with your values, intuition, and agency without fixed-fate predictions."
+    },
+    {
+      "path": "/services/catalogue/new-love",
+      "title": "AZAN — New love and readiness",
+      "description": "Clarify what you want, what you will not repeat, and how to approach connection with care."
+    },
+    {
+      "path": "/services/catalogue/home-peace",
+      "title": "AZAN — Peace in the home",
+      "description": "Create a steadier atmosphere through simple rituals, communication, and practical care."
+    },
+    {
+      "path": "/services/catalogue/jealousy-conflict",
+      "title": "AZAN — Jealousy and conflict",
+      "description": "Understand the pattern, protect your boundaries, and prepare a calmer conversation."
+    },
+    {
+      "path": "/services/catalogue/future-direction",
+      "title": "AZAN — Future direction",
+      "description": "Turn a broad question about your future into one honest, manageable next step."
+    },
+    {
+      "path": "/services/catalogue/recurring-dream-guidance",
+      "title": "AZAN — Recurring dream guidance",
+      "description": "For the same dream returning night after night — explore what keeps asking for attention, gently and without a dream dictionary."
+    },
+    {
+      "path": "/services/catalogue/nightmare-reflection",
+      "title": "AZAN — Nightmare reflection",
+      "description": "A calm, unhurried space to sit with frightening dreams — separating fear, memory and meaning at your pace."
+    },
+    {
+      "path": "/services/catalogue/symbolic-dream-exploration",
+      "title": "AZAN — Symbolic dream exploration",
+      "description": "Go deeper into one striking symbol — water, a house, a road, an animal — through your own memories and associations."
+    },
+    {
+      "path": "/services/catalogue/water-dream-interpretation",
+      "title": "AZAN — Water-related dream interpretation",
+      "description": "Rivers, rain, floods, the sea or a leaking tap — water in dreams often speaks about emotion, cleansing and movement. We explore yours."
+    },
+    {
+      "path": "/services/catalogue/animal-dream-interpretation",
+      "title": "AZAN — Animal-related dream interpretation",
+      "description": "Snakes, birds, cattle, lions or a lost dog — animals in dreams carry character, instinct and sometimes ancestral echoes. We read them with care."
+    },
+    {
+      "path": "/services/catalogue/family-member-dream-reflection",
+      "title": "AZAN — Family-member dream reflection",
+      "description": "Dreams about parents, children, partners or relatives who have passed — exploring memory, love, unfinished words and the bonds dreams keep alive."
+    },
+    {
+      "path": "/services/catalogue/spiritual-dream-journaling",
+      "title": "AZAN — Spiritual dream journaling",
+      "description": "Learn a sustainable dream journaling practice — capturing dreams warm, tracking patterns, and reading your own inner weather over time."
+    },
+    {
+      "path": "/services/catalogue/ancestral-heritage-exploration",
+      "title": "AZAN — Ancestral heritage exploration",
+      "description": "Trace the names, places and stories you know — and see clearly what is known, what is whispered, and what has been lost."
+    },
+    {
+      "path": "/services/catalogue/family-spiritual-traditions-consultation",
+      "title": "AZAN — Family spiritual traditions consultation",
+      "description": "Untangle which practices belong to your family, which to your wider community, and which you choose to carry — without judgement."
+    },
+    {
+      "path": "/services/catalogue/ancestral-remembrance-guidance",
+      "title": "AZAN — Ancestral remembrance guidance",
+      "description": "Thoughtful guidance on remembering those who came before — anniversaries, prayers, stories, photographs — in ways that fit your family."
+    },
+    {
+      "path": "/services/catalogue/family-lineage-reflection",
+      "title": "AZAN — Family lineage reflection",
+      "description": "Look at the arc of your lineage — migrations, hardships, achievements — and what of it you intentionally carry into your own choices."
+    },
+    {
+      "path": "/services/catalogue/cultural-heritage-guidance",
+      "title": "AZAN — Cultural heritage guidance",
+      "description": "Practical guidance for living your culture with knowledge and pride — language, foodways, greetings, dress, stories — in a modern home."
+    },
+    {
+      "path": "/services/catalogue/ancestral-dreams-consultation",
+      "title": "AZAN — Ancestral dreams consultation",
+      "description": "For dreams of late relatives, old homes and ancestral places — reflection that honours the bond without claiming to channel the dead."
+    },
+    {
+      "path": "/services/catalogue/family-spiritual-history-discussion",
+      "title": "AZAN — Family spiritual history discussion",
+      "description": "A facilitated conversation for capturing your family's spiritual history while elders can still tell it — in their words, with their consent."
+    },
+    {
+      "path": "/services/catalogue/general-spiritual-consultation",
+      "title": "AZAN — General spiritual consultation",
+      "description": "An open conversation for whatever is on your spirit — bring the question that will not settle, and find words and direction for it."
+    },
+    {
+      "path": "/services/catalogue/personal-spiritual-direction",
+      "title": "AZAN — Personal spiritual direction",
+      "description": "Ongoing reflective direction for the season you are in — regular conversation that tracks growth, practice and choices over time."
+    },
+    {
+      "path": "/services/catalogue/life-purpose-reflection",
+      "title": "AZAN — Life-purpose reflection",
+      "description": "Slow reflection on calling and contribution — the work, care and creativity your life keeps pointing toward."
+    },
+    {
+      "path": "/services/catalogue/personal-growth-consultation",
+      "title": "AZAN — Personal growth consultation",
+      "description": "A structured look at your growth edges — habits, reactions and blind spots — with a kinder, practical path for change."
+    },
+    {
+      "path": "/services/catalogue/spiritual-identity-exploration",
+      "title": "AZAN — Spiritual identity exploration",
+      "description": "Who are you becoming, spiritually? Explore belief, belonging and practice as they are yours — inherited, chosen or questioned."
+    },
+    {
+      "path": "/services/catalogue/inner-peace-guidance",
+      "title": "AZAN — Inner peace guidance",
+      "description": "For a mind that will not rest — breath, prayer, routine and perspective for steadier days and quieter nights."
+    },
+    {
+      "path": "/services/catalogue/spiritual-self-discovery",
+      "title": "AZAN — Spiritual self-discovery",
+      "description": "A guided season of noticing — gifts, wounds, longings — to discover the spiritual shape of your own life."
+    },
+    {
+      "path": "/services/catalogue/spiritual-grounding-consultation",
+      "title": "AZAN — Spiritual grounding consultation",
+      "description": "Feeling unrooted, scattered or overwhelmed — rebuild steadiness through body, home and daily rhythm."
+    },
+    {
+      "path": "/services/catalogue/personal-protection-guidance",
+      "title": "AZAN — Personal protection guidance",
+      "description": "Calm, non-fearful guidance for feeling spiritually exposed — boundaries, prayer, routine and home practices that restore a sense of shelter."
+    },
+    {
+      "path": "/services/catalogue/home-protection-guidance",
+      "title": "AZAN — Home protection guidance",
+      "description": "Make home feel sheltered again — atmosphere, boundaries, prayer and simple care practices for the household."
+    },
+    {
+      "path": "/services/catalogue/emotional-boundaries-consultation",
+      "title": "AZAN — Emotional boundaries consultation",
+      "description": "For the quietly exhausted — learn to notice emotional overreach, say no with love, and recover your own inner space."
+    },
+    {
+      "path": "/services/catalogue/fear-and-uncertainty-guidance",
+      "title": "AZAN — Fear and uncertainty guidance",
+      "description": "When the future feels dark or decisions feel paralysing — steady reflection that shrinks fear to its true size."
+    },
+    {
+      "path": "/services/catalogue/love-life-guidance",
+      "title": "AZAN — Love-life guidance",
+      "description": "The bigger picture of your love life — patterns, readiness, standards — reflected on calmly and honestly."
+    },
+    {
+      "path": "/services/catalogue/marriage-preparation-guidance",
+      "title": "AZAN — Marriage preparation guidance",
+      "description": "Before the wedding noise — reflective preparation for the marriage itself: money, family, conflict, faith and daily kindness."
+    },
+    {
+      "path": "/services/catalogue/partnership-compatibility-reflection",
+      "title": "AZAN — Partnership compatibility reflection",
+      "description": "Look honestly at fit — values, temperament, money, family, faith — beyond chemistry and early excitement."
+    },
+    {
+      "path": "/services/catalogue/separation-and-heartbreak-support",
+      "title": "AZAN — Separation and heartbreak support",
+      "description": "Gentle, dignified support through endings — grief, self-worth, practical loosening, and the slow return of your own ground."
+    },
+    {
+      "path": "/services/catalogue/family-conflict-consultation",
+      "title": "AZAN — Family conflict consultation",
+      "description": "For the argument that will not die — mapping the real issues beneath the shouting and finding language that de-escalates."
+    },
+    {
+      "path": "/services/catalogue/parent-and-child-relationship-guidance",
+      "title": "AZAN — Parent and child relationship guidance",
+      "description": "Softer ground between parent and child — at any age — through understanding, repair and respectful communication."
+    },
+    {
+      "path": "/services/catalogue/marriage-and-household-harmony",
+      "title": "AZAN — Marriage and household harmony",
+      "description": "The everyday diplomacy of a shared home — chores, money, children, rest — tended with fairness and warmth."
+    },
+    {
+      "path": "/services/catalogue/in-law-relationship-guidance",
+      "title": "AZAN — In-law relationship guidance",
+      "description": "Navigate in-law terrain with respect and boundaries — visits, money requests, respect norms, and your partner's loyalty bind."
+    },
+    {
+      "path": "/services/catalogue/family-unity-guidance",
+      "title": "AZAN — Family unity guidance",
+      "description": "Rebuild the feeling of one family — gatherings, shared purpose, remembrance — so people want to come back to the table."
+    },
+    {
+      "path": "/services/catalogue/family-transition-support",
+      "title": "AZAN — Family transition support",
+      "description": "Guidance through family seasons of change — births, deaths, moves, marriages, retirement — so transitions gather rather than scatter."
+    },
+    {
+      "path": "/services/catalogue/career-direction-guidance",
+      "title": "AZAN — Career direction guidance",
+      "description": "Stuck, restless or at a fork in your work life — reflective direction that respects both calling and livelihood."
+    },
+    {
+      "path": "/services/catalogue/financial-mindset-reflection",
+      "title": "AZAN — Financial mindset reflection",
+      "description": "The stories money carries in your family — fear, shame, generosity, scarcity — reflected on so decisions get clearer."
+    },
+    {
+      "path": "/services/catalogue/business-decision-guidance",
+      "title": "AZAN — Business decision guidance",
+      "description": "A reflective sounding board for a real business decision — hire, price, expand, partner, close — with numbers and values both on the table."
+    },
+    {
+      "path": "/services/catalogue/professional-confidence-guidance",
+      "title": "AZAN — Professional confidence guidance",
+      "description": "For capable people who second-guess themselves — rebuild professional confidence rooted in evidence, not hype."
+    },
+    {
+      "path": "/services/catalogue/work-reflection-consultation",
+      "title": "AZAN — Work-related spiritual reflection",
+      "description": "Bring your spiritual life into your working week — ethics, stress, meaning and rhythm at work, reflected on with care."
+    },
+    {
+      "path": "/services/catalogue/entrepreneurship-purpose-consultation",
+      "title": "AZAN — Entrepreneurship purpose consultation",
+      "description": "Why this business, why now, why you — purpose clarity for founders building something that must carry meaning as well as profit."
+    },
+    {
+      "path": "/services/catalogue/personal-renewal-consultation",
+      "title": "AZAN — Personal renewal consultation",
+      "description": "A considered reset after a hard season — releasing what is finished and re-entering life steadier, cleaner in intention."
+    },
+    {
+      "path": "/services/catalogue/spiritual-cleansing-education",
+      "title": "AZAN — Spiritual cleansing education",
+      "description": "Learn what cleansing means across African traditions — water, salt, smoke, prayer, washing — and how to discern practice from marketing."
+    },
+    {
+      "path": "/services/catalogue/home-cleansing-education",
+      "title": "AZAN — Home cleansing education",
+      "description": "Understand home renewal practices — prayer, water, smoke, salt, order — and what belongs to households versus specialists."
+    },
+    {
+      "path": "/services/catalogue/letting-go-consultation",
+      "title": "AZAN — Letting-go consultation",
+      "description": "For the grip of old grief, guilt, roles or relationships — a supported process of releasing what your hands keep holding."
+    },
+    {
+      "path": "/services/catalogue/life-transition-guidance",
+      "title": "AZAN — Life-transition guidance",
+      "description": "Marked thresholds — new home, new country, retirement, graduation, widowhood — walked through with intention and support."
+    },
+    {
+      "path": "/services/catalogue/new-beginnings-consultation",
+      "title": "AZAN — New beginnings consultation",
+      "description": "Turn the page deliberately — consult on a fresh start in work, love, home or spirit, with grounded preparation."
+    },
+    {
+      "path": "/services/catalogue/personal-reflection-and-release",
+      "title": "AZAN — Personal reflection and release",
+      "description": "A quieter sibling of letting-go work — structured reflection that ends in a chosen release: a grudge, a habit, a chapter."
+    },
+    {
+      "path": "/services/catalogue/spiritual-routine-development",
+      "title": "AZAN — Spiritual routine development",
+      "description": "Build a daily and weekly spiritual rhythm you will actually keep — prayer, reflection, remembrance, rest — sized to real life."
+    },
+    {
+      "path": "/services/catalogue/introduction-to-african-spiritual-traditions",
+      "title": "AZAN — Introduction to African spiritual traditions",
+      "description": "A respectful first map of African spiritual traditions — many peoples, many paths — with sources and humility built in."
+    },
+    {
+      "path": "/services/catalogue/buganda-spiritual-heritage-education",
+      "title": "AZAN — Buganda spiritual heritage education",
+      "description": "Focused education on Buganda spiritual heritage — clans, kingship memory, burial and remembrance customs — in development with cultural review."
+    },
+    {
+      "path": "/services/catalogue/african-ancestral-customs-education",
+      "title": "AZAN — African ancestral customs education",
+      "description": "Learn how ancestral remembrance is practised across different peoples — similarities, differences, and respectful borrowing lines."
+    },
+    {
+      "path": "/services/catalogue/cultural-symbolism-consultation",
+      "title": "AZAN — Cultural symbolism consultation",
+      "description": "Decode the symbols around you — proverbs, colours, animals, objects — through the cultures that carry them, with sources attached."
+    },
+    {
+      "path": "/services/catalogue/traditional-values-and-family-heritage",
+      "title": "AZAN — Traditional values and family heritage",
+      "description": "Recover the values your family actually lives by — respect, ubuntu/botho values, hospitality, hard work — and teach them on purpose."
+    },
+    {
+      "path": "/services/catalogue/spiritual-practices-and-cultural-context",
+      "title": "AZAN — Spiritual practices and cultural context",
+      "description": "Understand practices in their context — why, when and by whom — so participation is meaningful rather than costume."
+    },
+    {
+      "path": "/services/catalogue/respectful-ancestral-remembrance-education",
+      "title": "AZAN — Respectful ancestral remembrance education",
+      "description": "Education on remembrance done well — names, stories, anniversaries, care for graves and photographs — across common African patterns."
+    },
+    {
+      "path": "/services/catalogue/african-spiritual-history-consultation",
+      "title": "AZAN — African spiritual history consultation",
+      "description": "A guided look at spiritual history on the continent — ancient roots, transformations, colonial encounters, living continuities — sourced and even-handed."
+    },
+    {
+      "path": "/services/catalogue/follow-up-spiritual-consultation",
+      "title": "AZAN — Follow-up spiritual consultation",
+      "description": "Continue an earlier Azan consultation — review what shifted, honour what held, adjust the practice, take the next step."
+    },
+    {
+      "path": "/services/catalogue/monthly-personal-guidance-session",
+      "title": "AZAN — Monthly personal guidance session",
+      "description": "A standing monthly conversation — one hour a month to track life, practice and decisions with a reflective guide. Launching soon as a package."
+    },
+    {
+      "path": "/services/catalogue/personal-spiritual-development-programme",
+      "title": "AZAN — Personal spiritual development programme",
+      "description": "A structured multi-session journey — foundations, practices, heritage and integration — currently being designed with reviewers."
+    },
+    {
+      "path": "/services/catalogue/guided-reflection-session",
+      "title": "AZAN — Guided reflection session",
+      "description": "A facilitated inward session — breath, memory, imagery and journaling led gently toward one clear insight."
+    },
+    {
+      "path": "/services/catalogue/group-spiritual-discussion",
+      "title": "AZAN — Group spiritual discussion",
+      "description": "Small facilitated discussion circles on themes like dreams, remembrance and values — in development pending venue/online format confirmation."
+    },
+    {
+      "path": "/services/catalogue/spiritual-education-workshop",
+      "title": "AZAN — Spiritual education workshop",
+      "description": "Half-day style educational workshops on approved themes (dreams, boundaries, remembrance) — in development with reviewed content."
+    },
+    {
+      "path": "/services/catalogue/family-heritage-discussion-session",
+      "title": "AZAN — Family heritage discussion session",
+      "description": "A facilitated multi-generational family sitting to discuss and record heritage — in development as a structured family offering."
+    },
+    {
+      "path": "/services/catalogue/personal-spiritual-progress-review",
+      "title": "AZAN — Personal spiritual progress review",
+      "description": "Step back and take stock — a periodic review of your practices, growth and direction with a reflective guide."
+    },
+    {
       "path": "/about",
-      "title": "Ancestral Path — A modern space for old questions",
-      "description": "Ancestral Path brings together reflective spiritual guidance, editorial learning, and a clear respect for personal agency."
+      "title": "AZAN — A modern space for old questions",
+      "description": "AZAN brings together reflective spiritual guidance, editorial learning, and a clear respect for personal agency."
     },
     {
       "path": "/about/method",
-      "title": "Ancestral Path — Three movements: listen, reflect, return",
+      "title": "AZAN — Three movements: listen, reflect, return",
       "description": "A simple framework keeps the work warm without letting it become vague."
     },
     {
       "path": "/about/practitioner",
-      "title": "Ancestral Path — A listening practice before a performance",
+      "title": "AZAN — A listening practice before a performance",
       "description": "The work begins with attention: to your question, your language, and the context that makes it yours."
     },
     {
       "path": "/about/values",
-      "title": "Ancestral Path — Care is a practice, not a promise",
+      "title": "AZAN — Care is a practice, not a promise",
       "description": "These are the standards behind every service, page, and conversation."
     },
     {
       "path": "/accessibility",
-      "title": "Ancestral Path — A calmer experience for more people",
-      "description": "We are building Ancestral Path so visitors can read, navigate, and contact us in ways that work for them."
+      "title": "AZAN — A calmer experience for more people",
+      "description": "We are building AZAN so visitors can read, navigate, and contact us in ways that work for them."
     },
     {
       "path": "/community",
-      "title": "Ancestral Path — A wider circle of learning and care",
+      "title": "AZAN — A wider circle of learning and care",
       "description": "Explore stories, gatherings, and resources for people who want reflection to remain connected to community."
     },
     {
       "path": "/community/events",
-      "title": "Ancestral Path — Gatherings for reflection and shared learning",
+      "title": "AZAN — Gatherings for reflection and shared learning",
       "description": "When live circles and workshops are available, this page will hold the details and registration link."
     },
     {
       "path": "/community/stories",
-      "title": "Ancestral Path — What people say about beginning again",
+      "title": "AZAN — What people say about beginning again",
       "description": "Short, anonymized reflections about finding language, setting boundaries, and returning to purpose."
     },
     {
       "path": "/contact/booking",
-      "title": "Ancestral Path — Find the right first conversation",
+      "title": "AZAN — Find the right first conversation",
       "description": "Use the contact form to tell us what is happening and which kind of guidance sounds closest."
     },
     {
       "path": "/contact/contact-faq",
-      "title": "Ancestral Path — Questions about reaching out",
+      "title": "AZAN — Questions about reaching out",
       "description": "A few practical answers for visitors who are deciding whether to send a message."
     },
     {
       "path": "/contact/whatsapp",
-      "title": "Ancestral Path — Begin privately, one message at a time",
+      "title": "AZAN — Begin privately, one message at a time",
       "description": "Our WhatsApp path is designed for a simple first step: choose a topic, share what feels comfortable, and ask what comes next."
     },
     {
       "path": "/faq",
-      "title": "Ancestral Path — Clear answers before you begin",
+      "title": "AZAN — Clear answers before you begin",
       "description": "A straightforward guide to sessions, boundaries, privacy, and what spiritual guidance can and cannot do."
     },
     {
       "path": "/journal",
-      "title": "Ancestral Path — Notes for the inner work of ordinary days",
+      "title": "AZAN — Notes for the inner work of ordinary days",
       "description": "Short, considered essays on dreams, relationships, home, ancestry, and purpose."
     },
     {
       "path": "/journal/ancestral-memory",
-      "title": "Ancestral Path — What family memory asks us to carry—and what it asks us to release",
+      "title": "AZAN — What family memory asks us to carry—and what it asks us to release",
       "description": "Lineage can be a source of belonging without becoming a weight you must carry alone."
     },
     {
       "path": "/journal/grounding-at-home",
-      "title": "Ancestral Path — Small rituals that make a home feel more settled",
+      "title": "AZAN — Small rituals that make a home feel more settled",
       "description": "Simple, low-pressure practices for creating a calmer rhythm where you live."
     },
     {
       "path": "/journal/prosperity-with-purpose",
-      "title": "Ancestral Path — Prosperity feels different when it serves a life you actually want",
+      "title": "AZAN — Prosperity feels different when it serves a life you actually want",
       "description": "A reflection on ambition, money, service, and choosing momentum that has meaning."
     },
     {
       "path": "/journal/relationship-boundaries",
-      "title": "Ancestral Path — Boundaries are a form of care, not a punishment",
+      "title": "AZAN — Boundaries are a form of care, not a punishment",
       "description": "A grounded reflection on saying yes, saying no, and making room for honest connection."
     },
     {
       "path": "/journal/understanding-dream-symbols",
-      "title": "Ancestral Path — Understanding dream symbols without a one-size-fits-all dictionary",
+      "title": "AZAN — Understanding dream symbols without a one-size-fits-all dictionary",
       "description": "Symbols become useful when they connect to your memory, feelings, and current life."
     },
     {
       "path": "/pricing",
-      "title": "Ancestral Path — Choose a conversation that fits the question",
+      "title": "AZAN — Choose a conversation that fits the question",
       "description": "Session lengths are shared as a guide so you can choose what feels comfortable before contacting us."
     },
     {
       "path": "/privacy",
-      "title": "Ancestral Path — Your story should be handled with care",
-      "description": "A plain-language privacy note for visitors who contact Ancestral Path."
+      "title": "AZAN — Your story should be handled with care",
+      "description": "A plain-language privacy note for visitors who contact AZAN."
     },
     {
       "path": "/resources",
-      "title": "Ancestral Path — A library for the questions that stay with you",
+      "title": "AZAN — A library for the questions that stay with you",
       "description": "Practical prompts, gentle reading, and grounded ways to reflect between conversations."
     },
     {
       "path": "/services/ancestors/lineage",
-      "title": "Ancestral Path — A gentle entry into lineage work",
+      "title": "AZAN — A gentle entry into lineage work",
       "description": "You can begin with a name, a family story, a photograph, or simply a feeling of being called back."
     },
     {
       "path": "/services/dreams/follow-up",
-      "title": "Ancestral Path — What to do after a dream reading",
+      "title": "AZAN — What to do after a dream reading",
       "description": "Insight becomes useful when you give it a small place in ordinary life."
     },
     {
       "path": "/services/dreams/what-to-bring",
-      "title": "Ancestral Path — What to bring to a dream conversation",
+      "title": "AZAN — What to bring to a dream conversation",
       "description": "You only need the dream you remember and the feeling that made you want to ask about it."
     },
     {
       "path": "/services/love/communication",
-      "title": "Ancestral Path — Guidance for a clearer conversation",
+      "title": "AZAN — Guidance for a clearer conversation",
       "description": "Use reflection to decide what you need to say, ask, or stop carrying alone."
     },
     {
       "path": "/services/love/family",
-      "title": "Ancestral Path — When love and family are tangled",
+      "title": "AZAN — When love and family are tangled",
       "description": "A careful place to explore in-laws, family pressure, loyalty, and the peace you want at home."
     },
     {
       "path": "/services/prosperity/business",
-      "title": "Ancestral Path — Protect what you are building",
+      "title": "AZAN — Protect what you are building",
       "description": "Spiritual reflection can support a business decision when it stays connected to numbers, people, and action."
     },
     {
       "path": "/services/protection/grounding",
-      "title": "Ancestral Path — A simple grounding sequence",
+      "title": "AZAN — A simple grounding sequence",
       "description": "A three-minute practice for returning from a heavy moment to the room you are in."
     },
     {
       "path": "/services/protection/home",
-      "title": "Ancestral Path — Grounding practices for home",
+      "title": "AZAN — Grounding practices for home",
       "description": "Protection begins with creating a home rhythm that helps you feel present and steady."
     },
     {
       "path": "/terms",
-      "title": "Ancestral Path — The boundaries of spiritual guidance",
+      "title": "AZAN — The boundaries of spiritual guidance",
       "description": "These terms keep the service honest, respectful, and clear about what it is—and is not."
     }
   ]

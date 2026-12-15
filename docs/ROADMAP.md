@@ -69,3 +69,31 @@
 3. Enquiry endpoint (Stage 2) so WhatsApp is a choice, not the only door.
 4. PWA offline shell + Lighthouse in CI.
 5. Dependabot majors (Vite 8, actions v7) as standalone PRs.
+## v1.9.0 — everything from the owner plan, built on the static platform
+- [x] ✅ Six divisions public (`/divisions` + home band); all 14 services mapped to plan divisions
+- [x] ✅ Own page per service (`/services/catalogue/<id>`): purpose, audience, includes, duration, price, practitioner, delivery, booking/cancellation, FAQs, consent — validated by `check:catalogue`
+- [x] ✅ Culture Library structure live (`/culture`, searchable; `check:culture`); zero entries until sourced/reviewed
+- [x] ✅ Learning hub (`/learn`), practitioner verification (`/practitioners`), structured booking enquiry (`/booking`), private space (`/account`), trust (`/trust`), operations overview (`/admin`)
+- [x] ✅ Booking/cancellation/refund + POPIA sections on terms, privacy and pricing pages
+- [x] ✅ Architecture + DB schema + API contract + admin manual blueprinted (`docs/ARCHITECTURE.md`, `architecture/`, `docs/ADMIN.md`)
+- [ ] ⏳ Owner approvals still gate publication: prices, named practitioners + verified qualifications, delivery modes, booking terms
+- [ ] ⏳ Server phases (accounts, payments, practitioner platform, admin panel): providers/credentials needed — see `docs/ARCHITECTURE.md`
+
+## v1.10.0 — Supabase cloud, 499 pathways, pop-outs, 3D hero
+- [x] ✅ Supabase project `azan` live: schema + RLS migration, auth configured (email, redirects)
+- [x] ✅ 499 pathways in the database and on the site (14 signature + 485 problem×format pathways with pictures); `check:expanded` guards the matrix
+- [x] ✅ Rich pop-out cards for every pathway (meaning, audience, includes, facts, booking CTA)
+- [x] ✅ 48 cultural practice/problem guides seeded in Supabase
+- [x] ✅ Cloud account in `/account`: sign-up/sign-in, private journal sync, bookings saved to Supabase
+- [x] ✅ Real-time 3D hero (rotating sphere + orbit rings, pointer parallax, reduced-motion safe)
+- [ ] ⏳ Set `VITE_SUPABASE_URL` + publishable key in Vercel (Production/Preview) and GitHub variables (Pages), then redeploy
+- [ ] ⏳ Payments, email notifications, Turnstile, R2 media: providers still to connect (blueprinted)
+
+## v1.11.0 — live Supabase reads, favourites, cloud bookings, Three.js hero
+- [x] ✅ Pathway library + guides load live from Supabase when configured (bundled fallback unchanged)
+- [x] ✅ Favourites: save any pathway (local + cloud sync via new `favourites` table), Favourites-only filter, account panel
+- [x] ✅ Account loads your cloud booking enquiries; practitioner page shows live published count
+- [x] ✅ Culture guides are pictured pop-outs with steps + reflection prompts
+- [x] ✅ Real Three.js hero (CDN, deferred) over the canvas fallback; CSP fixed for jsDelivr + `*.supabase.co` in vercel.json/nginx/_headers
+- [ ] ⏳ Owner: add the 2 GitHub repo variables for Pages; merge PR #23 when ready
+

@@ -2,7 +2,7 @@
   "path": "/privacy",
   "eyebrow": "PRIVACY",
   "title": "Your story should be handled with care",
-  "intro": "A plain-language privacy note for visitors who contact Ancestral Path.",
+  "intro": "A plain-language privacy note for visitors who contact AZAN.",
   "imageKey": "lineage",
   "sections": [
     {
@@ -16,6 +16,22 @@
     {
       "heading": "Your choice",
       "body": "You can ask us to stop a conversation at any time."
+    },
+    {
+      "heading": "Information kept on this device",
+      "body": "Your dream journal stays on your device unless you explicitly switch on cloud sync with separate consent — Azan never uploads your journal by itself. Booking enquiries are sent only when you submit them. You can export or delete device data any time in Your private space, and delete cloud copies from your account dashboard."
+    },
+    {
+      "heading": "POPIA-aware handling",
+      "body": "South African POPIA principles guide how enquiry information is handled: only the minimum information needed, used only for your enquiry, and safely kept. You may ask us to stop a conversation, or to correct or delete information you have sent us, at any time on WhatsApp. Operator details will be published here once confirmed."
+    },
+    {
+      "heading": "Future accounts & payments",
+      "body": "If customer accounts or payments launch, this note will be updated before any new information is collected, and sensitive details will be processed only by the approved providers shown then."
+    },
+    {
+      "heading": "Optional cloud account (Supabase)",
+      "body": "If you create an account, your email address is held by Supabase Auth and your private journal and booking enquiries are stored in the Azan Supabase database (EU-West-1), protected so only your signed-in account can read them. Cloud sync happens only after you tick the separate journal consent box and sign in — without that consent, everything stays on your own device, even with an account. You may ask us to delete your account and cloud data at any time via WhatsApp."
     }
   ],
   "links": [
@@ -26,6 +42,14 @@
     {
       "path": "/terms",
       "label": "Read terms"
+    },
+    {
+      "path": "/account",
+      "label": "Your private space"
+    },
+    {
+      "path": "/trust",
+      "label": "Trust & safety"
     }
   ]
 }

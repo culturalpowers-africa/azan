@@ -16,6 +16,10 @@
     {
       "heading": "Notice updates",
       "body": "Contact us to ask about the next available gathering."
+    },
+    {
+      "heading": "Workshops & learning",
+      "body": "Gatherings sit inside the wider learning platform: when a workshop is confirmed, its audience, duration, location or online format, price (if any) and registration steps will be published here first."
     }
   ],
   "links": [
@@ -26,6 +30,10 @@
     {
       "path": "/resources",
       "label": "Browse resources"
+    },
+    {
+      "path": "/learn",
+      "label": "Explore learning paths"
     }
   ]
 }

@@ -16,6 +16,10 @@
     {
       "heading": "Confirm together",
       "body": "Availability and fit are discussed directly over WhatsApp."
+    },
+    {
+      "heading": "Structured booking enquiry",
+      "body": "For a fuller first step, use the booking enquiry page: choose a service, a practitioner preference, delivery, date, time and time zone. It prepares one WhatsApp message with everything Azan needs to confirm availability, price and terms with you."
     }
   ],
   "links": [
@@ -26,6 +30,10 @@
     {
       "path": "/faq",
       "label": "Read common questions"
+    },
+    {
+      "path": "/booking",
+      "label": "Open booking enquiry"
     }
   ]
 }

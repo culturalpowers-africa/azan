@@ -84,3 +84,20 @@ community → Phase 6 African expansion (countries, languages, verified contribu
 ## First priority (this pass)
 Turn the existing 14 services into a complete, **approved** catalogue — fields
 first, publication only when the owner approves each field (`docs/SERVICE-CATALOGUE.md`).
+
+## Implementation status — v1.9.0 (15 Dec 2026)
+| Plan section | Status |
+|---|---|
+| §1 Six divisions | ✅ Live: /divisions + home band; services mapped by planDivision |
+| §2 Service catalogue (14) | ✅ Live pages /services/catalogue/<id> with every §2 field; price/practitioner/delivery shown as confirmed-on-enquiry until owner-approved |
+| §3 Cultural knowledge system | ✅ Structure live: /culture searchable research areas (31 peoples, 5 regions), zero entries published until sourced + reviewed (docs/CULTURE-LIBRARY.md) |
+| §4 Public website | ✅ Homepage, services, culture library, journal/articles, events, contact; practitioner verification page live, profiles pending verification |
+| §4 Customer accounts | ◐ On-device now: private journal, enquiry history, consent, settings (/account); server accounts = Phase 3 blueprint |
+| §4 Administration | ◐ Operations overview (/admin) + docs/ADMIN.md; panel arrives with the API |
+| §4 Learning platform | ◐ /learn hub live (paths, articles, materials); courses/workshops/interviews in development, none sold yet |
+| §5 Booking infrastructure | ◐ Structured booking enquiry live (/booking → WhatsApp, local history); payments/refunds/reminders = Phase 3 blueprint (architecture/) |
+| §6 Technology architecture | ✅ Current stack live; target stack blueprinted (docs/ARCHITECTURE.md, architecture/schema.sql, architecture/api-contract.md) |
+| §7 Business model | ✅ Transparent on /pricing + terms: disclosed prices before payment, no guaranteed outcomes |
+| §8 Trust, safety & representation | ✅ /trust page + privacy POPIA sections + per-service consent/boundaries |
+| §9 Roadmap | Phases 1–2 surfaces live; Phases 3–6 blueprinted, gated on confirmed requirements (accounts, payments, practitioners, learning, expansion) |
+| §10 Ecosystem | Public site, library structure, services, guidance, private space, practitioner standards, learning, community events, ops overview — server accounts/payments/admin panel pending providers |

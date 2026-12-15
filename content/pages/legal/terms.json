@@ -16,6 +16,26 @@
     {
       "heading": "Respectful contact",
       "body": "We do not support harassment, coercion, hate, or fear-based demands for payment."
+    },
+    {
+      "heading": "Booking enquiries",
+      "body": "A booking enquiry is not a booking. A session is confirmed only when Azan agrees the service, practitioner, delivery, date and time, price and terms with you — normally in writing on WhatsApp. You then receive a confirmation and session instructions."
+    },
+    {
+      "heading": "Prices & payment",
+      "body": "The price for a service is confirmed with you before any booking or payment. No payment is taken on this website yet. When secure payments launch, the amount, exactly what it covers and the refund terms will be shown and agreed before you pay."
+    },
+    {
+      "heading": "Cancellation & rescheduling",
+      "body": "If your plans change, tell us on WhatsApp as early as you can so the time can be offered to someone else. Any cancellation fee or refund term is agreed with you in writing before payment and applied fairly, in line with South African consumer-protection law."
+    },
+    {
+      "heading": "Your information",
+      "body": "WhatsApp enquiries are handled on WhatsApp. Your private dream journal stays on your device unless you switch on cloud sync with separate consent; with sync on, entries are visible only to your signed-in account and you may delete them any time. See the privacy note for details."
+    },
+    {
+      "heading": "Cloud accounts & bookings",
+      "body": "Booking enquiries sent from the booking page are also saved as enquiries (not confirmed bookings) in the Azan database. If you are signed in, the enquiry is linked to your private account so you can see it in Your private space. Prices, practitioners and terms are still confirmed with you personally before anything is booked or charged."
     }
   ],
   "links": [
@@ -26,6 +46,18 @@
     {
       "path": "/contact",
       "label": "Ask a question"
+    },
+    {
+      "path": "/booking",
+      "label": "Make a booking enquiry"
+    },
+    {
+      "path": "/trust",
+      "label": "Trust & safety"
+    },
+    {
+      "path": "/privacy",
+      "label": "Privacy note"
     }
   ]
 }
