@@ -57,6 +57,10 @@ assert.match(js, /bindMagnetic/, 'magnetic CTAs should be wired for desktop');
 assert.match(js, /route-enter/, 'route transitions should be wired');
 assert.ok(existsSync('.github/workflows/pr-and-production.yml'), 'PR test-all + production deploy workflow should exist');
 assert.ok(existsSync('scripts/validate-images.mjs'), 'image validation script should exist');
+assert.match(js, /division:/, 'catalogue services should carry platform division tags');
+assert.ok(existsSync('docs/AZAN-PLATFORM-PLAN.md'), 'adopted platform plan should be committed');
+assert.ok(existsSync('docs/SERVICE-CATALOGUE.md'), 'Phase 1 catalogue worksheet should be committed');
+assert.ok(existsSync('docs/CULTURE-LIBRARY.md'), 'Phase 2 culture library structure should be committed');
 assert.match(js, /catalog-media/, 'every catalogue pathway should render a meaningful picture');
 for (const serviceImage of ['service-marriage.jpg', 'service-gathering.jpg', 'service-communication.jpg', 'service-newlove.jpg', 'service-reflection.jpg', 'service-future.jpg', 'service-release.jpg', 'service-lineage.jpg', 'service-business.jpg', 'service-dreams-night.jpg']) {
   assert.ok(existsSync(`images/${serviceImage}`), `${serviceImage} should be bundled`);
