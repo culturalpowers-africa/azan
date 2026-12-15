@@ -16,6 +16,7 @@ shared or committed.
 | `profiles` / `consents` | Account profile + POPIA consent records | Owner only (RLS) |
 | `journal_entries` | Private cloud dream journal | Owner only (RLS) |
 | `bookings` | Booking enquiries (status starts at `enquiry`) | Insert by anyone; read/update owner only |
+| `favourites` | Saved pathways per account (added v1.11) | Owner only (RLS) |
 | `payments` | Empty — no provider connected, no payment UI anywhere | Service role only |
 | `media_assets`, `audit_log` | Asset register + future audit trail | Service role / public register |
 
@@ -62,3 +63,11 @@ VITE_SUPABASE_ANON_KEY=<publishable key from Supabase dashboard → Settings →
   and consents. Booking rows keep `customer_id` null on delete.
 - Region is EU-West-1 (closest Supabase region to South Africa). Revisit when
   volumes grow; document any change in the privacy note first.
+
+## Live site reads (v1.11)
+- The Guidance pathway library loads published `services` rows live from
+  Supabase when env keys are configured (bundled matrix stays as fallback).
+- Culture guides load from `guides` (with steps/prompts) into pop-outs.
+- CSP in `vercel.json` / `nginx.conf` / `public/_headers` allows
+  `connect-src https://*.supabase.co` and the Three.js CDN script
+  (`cdn.jsdelivr.net`); without this, browsers block the cloud calls.

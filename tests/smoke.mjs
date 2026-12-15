@@ -99,6 +99,16 @@ assert.match(js, /data-expanded-popout/, 'expanded pathway cards should open pop
 assert.match(js, /bookingServiceOptions/, 'booking should offer the full pathway library');
 assert.match(js, /VITE_SUPABASE_URL/, 'Supabase cloud integration should be env-driven');
 assert.match(js, /bindSupabaseAccount/, 'cloud account panel should be wired');
+assert.match(js, /bindHeroThree/, 'Three.js hero layer should be wired');
+assert.match(js, /data-favourite/, 'favourite pathways should be wired');
+assert.match(js, /toggleFavourite/, 'favourite toggling should sync to Supabase when signed in');
+assert.match(js, /openGuideModal/, 'culture guides should open as pop-outs');
+assert.match(js, /data-cloud-bookings/, 'cloud booking history should be wired');
+assert.match(js, /rest\/v1\/services/, 'the pathway library should load live rows from Supabase');
+assert.match(home, /data-hero-three/, 'home should carry the Three.js hero canvas');
+assert.match(home, /three@0\.152\.2/, 'home should load Three.js from the CDN');
+assert.match(readFileSync('vercel.json', 'utf8'), /cdn\.jsdelivr\.net/, 'CSP should allow the Three.js CDN script');
+assert.match(readFileSync('vercel.json', 'utf8'), /supabase\.co/, 'CSP should allow Supabase connections from the browser');
 assert.match(js, /data-guides-grid/, 'culture page should surface the Supabase guides');
 assert.match(js, /bindSupabaseGuides/, 'Supabase guides loader should be wired');
 assert.match(js, /syncDreamToCloud/, 'dream journal should sync to the private cloud journal');

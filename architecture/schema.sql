@@ -210,3 +210,12 @@ alter table journal_entries enable row level security;
 alter table guides enable row level security;
 -- Owner-only policies for journal/profiles and public-read for guides/services
 -- are documented in docs/SUPABASE.md (they match the live migration).
+
+-- v1.11 live addition: favourites (migration add_favourites_table)
+create table if not exists favourites (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  service_slug text not null,
+  created_at timestamptz not null default now(),
+  unique (user_id, service_slug)
+);

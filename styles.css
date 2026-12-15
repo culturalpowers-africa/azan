@@ -872,3 +872,9 @@ html[data-theme="light"] .catalog-card .catalog-icon { background-color: var(--p
   .expanded-tools { grid-template-columns: minmax(0, 1fr); }
   .expanded-media { height: 120px; }
 }
+
+/* ============ v1.11 — Three.js hero layer, guide media, favourites ============ */
+.hero-three { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.guide-media { display: block; height: 110px; border-radius: 10px; background-size: cover; background-position: center; margin-bottom: .4rem; }
+button[data-favourite].is-favourite { color: var(--gold-soft); }
+.expanded-favs.is-active { background: var(--gold); color: #141210; }

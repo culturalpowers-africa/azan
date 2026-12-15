@@ -52,3 +52,9 @@ private journal sync wired into the site (env-driven, on-device fallback).
 Still blueprinted: dedicated TypeScript API, R2 media, Turnstile, email
 notifications, payments. The hero 3D sphere is a lightweight canvas renderer
 (no library weight) so phones stay fast.
+
+## v1.11.0 update (15 Dec 2026)
+- Site now reads services + guides live from Supabase (PostgREST, RLS) with bundled fallback.
+- New `favourites` table (owner-only) syncs saved pathways; account page loads cloud bookings.
+- Hero gains a real Three.js layer (CDN `three@0.152.2`, deferred) — rotating sphere, wireframe and torus knot with pointer parallax — over the existing lightweight canvas fallback. CSP updated in `vercel.json`, `nginx.conf`, `public/_headers` (`script-src` jsDelivr, `connect-src https://*.supabase.co`) — this also unblocks cloud calls on header-served deployments.
+- Practitioner page shows a live published-profile count from Supabase.

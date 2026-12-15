@@ -89,3 +89,11 @@
 - [ ] ⏳ Set `VITE_SUPABASE_URL` + publishable key in Vercel (Production/Preview) and GitHub variables (Pages), then redeploy
 - [ ] ⏳ Payments, email notifications, Turnstile, R2 media: providers still to connect (blueprinted)
 
+## v1.11.0 — live Supabase reads, favourites, cloud bookings, Three.js hero
+- [x] ✅ Pathway library + guides load live from Supabase when configured (bundled fallback unchanged)
+- [x] ✅ Favourites: save any pathway (local + cloud sync via new `favourites` table), Favourites-only filter, account panel
+- [x] ✅ Account loads your cloud booking enquiries; practitioner page shows live published count
+- [x] ✅ Culture guides are pictured pop-outs with steps + reflection prompts
+- [x] ✅ Real Three.js hero (CDN, deferred) over the canvas fallback; CSP fixed for jsDelivr + `*.supabase.co` in vercel.json/nginx/_headers
+- [ ] ⏳ Owner: add the 2 GitHub repo variables for Pages; merge PR #23 when ready
+
