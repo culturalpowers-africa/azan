@@ -24,8 +24,8 @@ for (const [, slug, image] of problemsBlock.matchAll(/slug: '([^']+)', title: '[
 for (const marker of ['expandedCard', 'data-expanded-search', 'data-expanded-popout', 'openPathwayModal', 'bookingServiceOptions', 'TOTAL_PATHWAYS']) {
   if (!mainJs.includes(marker)) throw new Error(`Missing expanded library feature: ${marker}`);
 }
-for (const marker of ['VITE_SUPABASE_URL', 'bindSupabaseAccount', 'syncDreamToCloud', 'journal_entries', 'spherePoints', 'bindHeroThree', 'data-favourite', 'openGuideModal', 'data-cloud-bookings-btn', 'bindPractitionerLive', 'rest/v1/services']) {
+for (const marker of ['VITE_SUPABASE_URL', 'bindSupabaseAccount', 'syncDreamToCloud', 'journal_entries', 'spherePoints', 'bindHeroThree', 'data-favourite', 'openGuideModal', 'data-cloud-bookings-btn', 'bindPractitionerLive', 'rest/v1/services', 'refreshSupabaseSession', 'signOutSupabase', 'journalCloudConsent', 'zonedTimeToUtcIso', 'bindAdminDashboard', 'bindAccountDashboard', 'data-cloud-consent', 'definedServices', 'practitioner_availability']) {
   if (!mainJs.includes(marker)) throw new Error(`Missing Supabase/3D feature: ${marker}`);
 }
 if (!existsSync('docs/SUPABASE.md')) throw new Error('docs/SUPABASE.md must document the live Supabase setup');
-console.log(`Expanded catalogue valid: ${problems} problems × ${formats} formats + ${extras} specialist + 14 signature = ${total} pathways — every picture resolves.`);
+console.log(`Expanded catalogue valid: ${problems} problems × ${formats} formats + ${extras} specialist + 14 signature = ${total} pathways (discovery layer over the 80 individually defined services) — every picture resolves.`);

@@ -58,3 +58,26 @@ notifications, payments. The hero 3D sphere is a lightweight canvas renderer
 - New `favourites` table (owner-only) syncs saved pathways; account page loads cloud bookings.
 - Hero gains a real Three.js layer (CDN `three@0.152.2`, deferred) — rotating sphere, wireframe and torus knot with pointer parallax — over the existing lightweight canvas fallback. CSP updated in `vercel.json`, `nginx.conf`, `public/_headers` (`script-src` jsDelivr, `connect-src https://*.supabase.co`) — this also unblocks cloud calls on header-served deployments.
 - Practitioner page shows a live published-profile count from Supabase.
+
+## v1.12.0 addendum — operations built
+- Role-protected `/admin` dashboard (Supabase `user_roles` + RLS): booking
+  lifecycle management with double-booking guard, practitioner verification
+  pipeline, 80-service availability control, support queue, review
+  moderation, customer roles, finance (provider-blocked), audit trail.
+- Practitioner space (in `/account`): applications → verification →
+  assigned consultations, private session notes, customer summaries,
+  availability windows.
+- Customer dashboard: profile + separate marketing consent, cloud booking
+  cancel/reschedule requests, consultation summaries, reviews, support /
+  privacy / deletion requests.
+- Auth hardening: proactive refresh (rotation-aware, single-flight), 401
+  retry-once, real logout, recovery-link handling, expired-session UX.
+- Journal privacy: explicit opt-in, stable `client_id` upserts, delete
+  sync both ways, merge-on-load without duplicates.
+- Booking accuracy: preferred date/time + IANA time zone persisted; agreed
+  start stored as UTC `starts_at`; past-date validation; consent recorded.
+- Catalogue honesty: 80 individually defined services (own pages, statuses)
+  sit above the 499-pathway discovery matrix; doubles are labelled as
+  pathways, not independent services.
+- Still blocked on owner/provider: payments + prices, transactional email
+  SMTP, SMS, analytics, legal review, storage buckets, error tracking.

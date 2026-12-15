@@ -71,3 +71,40 @@ VITE_SUPABASE_ANON_KEY=<publishable key from Supabase dashboard → Settings →
 - CSP in `vercel.json` / `nginx.conf` / `public/_headers` allows
   `connect-src https://*.supabase.co` and the Three.js CDN script
   (`cdn.jsdelivr.net`); without this, browsers block the cloud calls.
+
+## v1.12.0 operations layer (live)
+Migration `v112_operations_roles_and_services` (also version-controlled at
+`supabase/migrations/20261215_v112_operations.sql`) added:
+
+- `user_roles` — staff roles: customer, practitioner, support,
+  content_editor, booking_admin, finance_admin, practitioner_manager,
+  business_manager, super_admin. `handle_new_user` trigger creates the
+  profile + `customer` role automatically on sign-up. RLS + `has_any_role()`
+  gate every admin table. **Make yourself admin:** create your account on
+  /account (confirm email), then either run in the SQL editor
+  `update public.user_roles set role='super_admin' where user_id =
+  (select id from auth.users where email='YOU');` or have an existing
+  super/business admin change it in `/admin`. Never grant roles client-side.
+- Booking lifecycle: `enquiry → pending → awaiting_confirmation → confirmed →
+  rescheduled/cancel_requested → completed/cancelled/no_show/refund_pending/
+  refunded`. Enquiries are never confirmed bookings. `preferred_date`,
+  `preferred_time`, `practitioner_preference`, `consent_granted` persist the
+  customer's exact ask (with time zone); `starts_at` holds the agreed start.
+  A partial unique index blocks double-confirming one practitioner at one
+  start time, and a trigger stops customers/practitioners editing fields
+  they may not (assignment, price, ownership).
+- Journal: `client_id` + unique (user_id, client_id) upsert — re-syncs never
+  duplicate; deleting on-device deletes the cloud copy. Cloud sync is
+  **opt-in** (`azan-journal-cloud-consent`, off by default).
+- `support_requests` (support/feedback/complaint/privacy/deletion/
+  safeguarding), `reviews` (pending → moderated), `session_notes` (private,
+  practitioner/admin only), `consultation_summaries` (customer-visible),
+  `practitioner_availability`, payments compensation/fee/receipt columns,
+  `audit_log` policies (actors insert own; admins read).
+- `services.record_type` distinguishes the **80 defined services** from the
+  499-pathway discovery layer; `availability_status`, `catalogue_group`,
+  preparation/receives/limitations/faqs/method/consent/follow-up fields.
+- Auth: refresh-token rotation on; frontend refreshes before expiry, retries
+  once on 401, calls `/auth/v1/logout` on sign-out, handles recovery links.
+  Redirect allow-list includes `https://azan.co.za/**` (add the domain in
+  Vercel when connected).

@@ -2,7 +2,7 @@
   "path": "/privacy",
   "eyebrow": "PRIVACY",
   "title": "Your story should be handled with care",
-  "intro": "A plain-language privacy note for visitors who contact Ancestral Path.",
+  "intro": "A plain-language privacy note for visitors who contact AZAN.",
   "imageKey": "lineage",
   "sections": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "heading": "Information kept on this device",
-      "body": "Your dream journal, the booking enquiries you prepare, and your consent preference are stored only in your own browser on this device. You can export or delete them any time in Your private space. Nothing is uploaded by this website."
+      "body": "Your dream journal stays on your device unless you explicitly switch on cloud sync with separate consent — Azan never uploads your journal by itself. Booking enquiries are sent only when you submit them. You can export or delete device data any time in Your private space, and delete cloud copies from your account dashboard."
     },
     {
       "heading": "POPIA-aware handling",
@@ -31,7 +31,7 @@
     },
     {
       "heading": "Optional cloud account (Supabase)",
-      "body": "If you create an account, your email address is held by Supabase Auth and your private journal and booking enquiries are stored in the Azan Supabase database (EU-West-1), protected so only your signed-in account can read them. Cloud sync is always your choice — without an account everything stays on your own device. You may ask us to delete your account and cloud data at any time via WhatsApp."
+      "body": "If you create an account, your email address is held by Supabase Auth and your private journal and booking enquiries are stored in the Azan Supabase database (EU-West-1), protected so only your signed-in account can read them. Cloud sync happens only after you tick the separate journal consent box and sign in — without that consent, everything stays on your own device, even with an account. You may ask us to delete your account and cloud data at any time via WhatsApp."
     }
   ],
   "links": [

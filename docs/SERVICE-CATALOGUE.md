@@ -1,3 +1,13 @@
+> **v1.12.0 update:** the catalogue now comprises **80 individually defined
+> services** — the 14 signature services below plus 66 additional defined
+> services in `data/services-additional.mjs`, organised as 8 services × 10
+> categories (Dreams; Ancestors; Clarity; Protection; Love; Family;
+> Prosperity; Cleansing & transitions; Cultural learning; Ongoing & group).
+> Each has its own page (`/services/catalogue/<id>`), preparation, receives,
+> limitations, FAQs and an availability status (available / coming soon /
+> in development). The 499 pathways remain the discovery layer by problem ×
+> format — they are routes into services, not 499 separate services.
+
 # Service catalogue — Phase 1 worksheet (14 services)
 > **v1.9.0 update:** every field below is now rendered on each service's own live page (`/services/catalogue/<id>`). Unapproved items display honestly as “Confirmed before booking / on enquiry” — they become approved values only when the owner signs the checklist below.
 

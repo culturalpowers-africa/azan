@@ -44,7 +44,7 @@ jobs:
           echo "CSS bytes: $css"
           echo "JS bytes: $js"
           test "$css" -lt 150000
-          test "$js" -lt 250000
+          test "$js" -lt 300000
 
   deploy-production:
     # Runs ONLY after tests pass on a push to main (i.e. after a green PR merges).

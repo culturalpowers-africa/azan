@@ -16,6 +16,7 @@ import releaseImage from './images/service-release.jpg';
 import lineageImage from './images/service-lineage.jpg';
 import businessImage from './images/service-business.jpg';
 import dreamsNightImage from './images/service-dreams-night.jpg';
+import { ADDITIONAL_SERVICES, SIGNATURE_GROUPS, SERVICE_GROUPS } from './data/services-additional.mjs';
 
 const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/$/, '');
 const hasBasePrefix = (path) => BASE_PREFIX && BASE_PREFIX !== '/' && (path === BASE_PREFIX || path.startsWith(`${BASE_PREFIX}/`));
@@ -137,6 +138,50 @@ const serviceCatalog = [
   { id: 'future-direction', category: 'Purpose', division: 'Purpose', icon: svgIcon(ICONS['arrow']), image: 'future', title: 'Future direction', summary: 'Turn a broad question about your future into one honest, manageable next step.', planDivision: 'Purpose & Personal Development', audience: 'For broad future questions, big transitions, or feeling unsure what comes next.', includes: ['Turning a broad question into one honest next step', 'Reflection on priorities, timing and readiness', 'A manageable plan for the next season — not a fixed fate'], duration: 'Confirmed on enquiry', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'Will you predict my future?', faqA: 'No. We make the next step clearer; your choices and actions shape what follows.', }
 ];
 
+
+// ── 80 defined services: 14 signature (above) + 66 additional (data file) ──
+// Every defined service carries the full professional definition: purpose,
+// audience, inclusions, preparation, what the customer receives, method,
+// limitations, consent, follow-up, cancellation terms and feedback process.
+const STANDARD_LIMITATIONS = [
+  'Reflective guidance only — no fixed predictions and no guaranteed outcomes',
+  'Never a replacement for medical, mental-health, legal or financial professionals',
+  'Never a promise to control another person or guarantee love, wealth, pregnancy, employment or healing'
+];
+const STANDARD_CANCELLATION = 'Send a booking enquiry first — nothing is booked or charged until availability, practitioner, delivery, price and cancellation terms are agreed with you in writing. If plans change, tell us on WhatsApp as early as you can. Any payment-related refund terms are agreed in writing before any payment exists.';
+const STANDARD_FEEDBACK = 'After your consultation we invite honest feedback. Feedback is published only with your permission, never edited into a claim, and complaints can be raised at any time via the support form in your account or on WhatsApp.';
+const enrichDefinedService = (service) => ({
+  price: 'Confirmed before booking',
+  practitioner: 'Assigned and verified before confirmation',
+  delivery: 'Confirmed on enquiry',
+  booking: 'Agreed in writing before any payment',
+  method: 'A private, reflective conversation shaped around your question, in your own spiritual language and cultural context.',
+  consent: 'You choose what to share and may pause or stop at any time. Sessions are never recorded without your specific written consent.',
+  followup: 'You receive session notes afterwards and may book a follow-up consultation. Follow-up is always your choice — never a condition of safety or blessing.',
+  cancellation: STANDARD_CANCELLATION,
+  feedback: STANDARD_FEEDBACK,
+  practitionerRequirements: 'Verified by AZAN before assignment: identity, stated qualifications/experience and service knowledge checked; bound by the practitioner code of conduct (no fear-based selling, no promised outcomes).',
+  preparation: 'Bring your question and anything that feels relevant — a dream, a name, a story or simply the feeling you want to explore. Share only what feels comfortable.',
+  limitations: STANDARD_LIMITATIONS,
+  availabilityStatus: 'available',
+  ...service,
+  group: service.group || SIGNATURE_GROUPS[service.id] || 'Spiritual clarity & personal direction',
+  availabilityStatus: service.availabilityStatus || 'available',
+  receives: service.receives && service.receives.length ? service.receives : (service.includes || []),
+  icon: service.icon || svgIcon(ICONS[{ Reflection: 'moon', Relationships: 'heart', Purpose: 'compass', Grounding: 'shield', 'Ancestral work': 'spark', Learning: 'spark' }[service.category] || 'spark'])
+});
+const definedServices = [
+  ...serviceCatalog.map(enrichDefinedService),
+  ...ADDITIONAL_SERVICES.map(enrichDefinedService)
+];
+const definedServiceStatusLabel = (status) => ({ available: 'Enquiry open', coming_soon: 'Coming soon', in_development: 'In development', unavailable: 'Unavailable' }[status] || 'Enquiry open');
+const definedToPathway = (service) => ({
+  slug: service.id, title: service.title, division: service.planDivision || service.division, category: service.category,
+  image: service.image, problem: service.group, format: definedServiceStatusLabel(service.availabilityStatus),
+  summary: service.summary, audience: service.audience, includes: service.includes, duration: service.duration,
+  preparation: service.preparation, receives: service.receives, limitations: service.limitations, availabilityStatus: service.availabilityStatus
+});
+
 const EXPANDED_PROBLEMS = [
   { slug: 'marriage-distance', title: 'Marriage distance and silence', division: 'Relationships & Family', category: 'Relationships', image: 'marriage' },
   { slug: 'money-stress-couple', title: 'Money stress inside a marriage', division: 'Relationships & Family', category: 'Relationships', image: 'communication' },
@@ -218,7 +263,7 @@ const TOTAL_PATHWAYS = serviceCatalog.length + expandedServices.length;
 
 const expandedCard = (entry) => `<article class="expanded-card"><button type="button" class="expanded-media" data-expanded-popout="${entry.slug}" style="background-image:url('${assets[entry.image] || assets.ancestors}')" aria-label="Open pop-out details for ${entry.title}"><span>${entry.format}</span></button><div class="expanded-body"><p class="eyebrow">${entry.division.toUpperCase()}</p><h3>${entry.title}</h3><p>${entry.summary}</p><div class="expanded-actions"><button class="text-button" type="button" data-expanded-popout="${entry.slug}">Pop-out details <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save</button><a class="text-button" href="/booking?service=${entry.slug}">Book <span aria-hidden="true">→</span></a></div></div></article>`;
 
-const bookingServiceOptions = () => `<optgroup label="Signature services">${serviceCatalog.map((service) => `<option value="${service.id}">${service.title}</option>`).join('')}</optgroup>${[...new Set(expandedServices.map((entry) => entry.division))].map((division) => `<optgroup label="${division}">${expandedServices.filter((entry) => entry.division === division).map((entry) => `<option value="${entry.slug}">${entry.title}</option>`).join('')}</optgroup>`).join('')}<option value="other">Not sure — help me choose</option>`;
+const bookingServiceOptions = () => `${SERVICE_GROUPS.map((group) => `<optgroup label="${group}">${definedServices.filter((service) => service.group === group).map((service) => `<option value="${service.id}">${service.title} — ${definedServiceStatusLabel(service.availabilityStatus)}</option>`).join('')}</optgroup>`).join('')}${[...new Set(expandedServices.map((entry) => entry.division))].map((division) => `<optgroup label="${division} pathways">${expandedServices.filter((entry) => entry.division === division && !definedServices.some((service) => service.id === entry.slug)).map((entry) => `<option value="${entry.slug}">${entry.title}</option>`).join('')}</optgroup>`).join('')}<option value="other">Not sure — help me choose</option>`;
 
 const coreToPathway = (service) => ({
   slug: service.id, title: service.title, division: service.planDivision || service.division, category: service.category,
@@ -229,7 +274,7 @@ const coreToPathway = (service) => ({
 const openPathwayModal = (entry) => {
   if (!modal || !modalContent || !entry) return;
   modalTrigger = document.activeElement;
-  modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul><div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello Ancestral Path, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
+  modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul>${entry.receives && entry.receives.length && entry.receives.join('|') !== entry.includes.join('|') ? `<h3>What you receive</h3><ul>${entry.receives.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}${entry.preparation ? `<h3>Preparation</h3><p>${entry.preparation}</p>` : ''}${entry.limitations && entry.limitations.length ? `<h3>Limitations</h3><ul>${entry.limitations.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}<div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello AZAN, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
   updateFavouritesButtons();
   if (!modal.open) modal.showModal();
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
@@ -247,7 +292,9 @@ const openGuideModal = (guide) => {
   modal.querySelector('.modal-close')?.focus();
 };
 
-const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Quick view <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello Ancestral Path, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
+const definedDirectoryMarkup = () => `<section class="defined-directory" aria-labelledby="defined-services-title"><div class="route-intro"><p class="eyebrow">THE 80 DEFINED SERVICES</p><h2 id="defined-services-title">80 services,<br /><em>properly defined.</em></h2><p>Every AZAN service below has its own definition: purpose, audience, what happens, preparation, what you receive, limitations and FAQs. "Enquiry open" means a verified practitioner is assigned before anything is confirmed. Pathways further down help you discover by problem — they are discovery routes into these services, not separate promises.</p></div>${SERVICE_GROUPS.map((group, gi) => `<div class="defined-group"><h3><span>${String(gi + 1).padStart(2, '0')}</span> ${group} <small>· ${definedServices.filter((service) => service.group === group).length} services</small></h3><div class="defined-grid">${definedServices.filter((service) => service.group === group).map((service) => `<article class="defined-card"><span class="defined-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}')"></span><div><p class="eyebrow">${group.toUpperCase()}</p><h4>${service.title}</h4><p>${service.summary}</p><p class="status-chip status-${service.availabilityStatus}">${definedServiceStatusLabel(service.availabilityStatus)}</p><div class="defined-actions"><a class="text-button" href="/services/catalogue/${service.id}">Full service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Pop-out <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button></div></div></article>`).join('')}</div></div>`).join('')}</section>`;
+
+const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Quick view <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello AZAN, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
 
 const carePromises = [
   { title: 'Respect before interpretation', body: 'We listen to your language, family context, beliefs, and boundaries before offering reflection.' },
@@ -260,27 +307,27 @@ const carePromises = [
 const carePromisesMarkup = () => `<section class="care-promises" aria-labelledby="care-promises-title"><div><p class="eyebrow">OUR REAL PROMISES</p><h2 id="care-promises-title">Culture held with care.<br /><em>Clarity held with you.</em></h2><p class="care-promises-intro">A traditional practice can be meaningful without making claims it cannot keep. These are the standards we can promise in every conversation.</p></div><div class="promise-grid">${carePromises.map((promise, index) => `<article class="promise-card"><span>0${index + 1}</span><h3>${promise.title}</h3><p>${promise.body}</p></article>`).join('')}</div></section>`;
 
 const routeMeta = {
-  '/': { title: 'Ancestral Path — Home', description: 'Reflective spiritual guidance, cultural learning, and practical care from Ancestral Path.' },
-  '/guidance': { title: 'Ancestral Path — Guidance', description: 'Explore grounded, reflective guidance for dreams, relationships, protection, prosperity, and ancestral connection.' },
-  '/dreams': { title: 'Ancestral Path — Dream Interpretation', description: 'Explore dreams through memory, emotion, symbols, and practical reflection.' },
-  '/approach': { title: 'Ancestral Path — Our Approach', description: 'Learn how Ancestral Path keeps spiritual reflection respectful, grounded, and centered on your agency.' },
-  '/contact': { title: 'Ancestral Path — Contact', description: 'Begin a private conversation with Ancestral Path and choose the contact path that works for you.' },
-  '/services/dreams': { title: 'Ancestral Path — Dream Interpretation Service', description: 'A grounded dream interpretation conversation for recurring dreams, symbols, feelings, and reflection.' },
-  '/services/love': { title: 'Ancestral Path — Love & Relationship Guidance', description: 'Reflective support for relationship uncertainty, communication, boundaries, and your next honest step.' },
-  '/services/protection': { title: 'Ancestral Path — Protection & Clearing', description: 'Grounded spiritual support for heavy feelings, home-care, daily rhythm, and practical wellbeing.' },
-  '/services/prosperity': { title: 'Ancestral Path — Prosperity & Purpose', description: 'Reflective support for business decisions, career transitions, purpose, and practical momentum.' },
-  '/services/ancestors': { title: 'Ancestral Path — Ancestral Connection', description: 'A respectful conversation about family memory, lineage, belonging, grief, and present-day choices.' },
-  '/divisions': { title: 'Ancestral Path — Six Divisions', description: 'Explore the six Azan platform divisions: heritage, ancestral reflection, spiritual guidance, relationships, purpose, and learning.' },
-  '/culture': { title: 'Ancestral Path — African Cultural Knowledge Library', description: 'A searchable research structure for African cultures by region and people. Entries publish only when sourced and culturally reviewed.' },
-  '/learn': { title: 'Ancestral Path — Learning', description: 'Learning paths, courses in development, workshops, interviews, articles and materials for heritage and personal reflection.' },
-  '/practitioners': { title: 'Ancestral Path — Practitioners', description: 'How Azan verifies practitioners before any profile, qualification or service assignment is published.' },
-  '/booking': { title: 'Ancestral Path — Booking Enquiry', description: 'Start a booking enquiry: choose a service, practitioner preference, delivery, date and time zone. Nothing is charged until details are agreed.' },
-  '/account': { title: 'Ancestral Path — Your Private Space', description: 'Your private journal, enquiry history, consent preferences and settings on this device. No password and no payment are taken here.' },
-  '/trust': { title: 'Ancestral Path — Trust, Safety & Representation', description: 'How Azan protects visitors: verified practitioners, permission for cultural material, no fear-based selling, POPIA-aware privacy.' },
-  '/admin': { title: 'Ancestral Path — Operations Overview', description: 'How Azan content, services, enquiries and deploys are managed: GitHub pull requests, tests, then deployment after merge.' }
+  '/': { title: 'AZAN — Home', description: 'Reflective spiritual guidance, cultural learning, and practical care from AZAN.' },
+  '/guidance': { title: 'AZAN — Guidance', description: 'Explore grounded, reflective guidance for dreams, relationships, protection, prosperity, and ancestral connection.' },
+  '/dreams': { title: 'AZAN — Dream Interpretation', description: 'Explore dreams through memory, emotion, symbols, and practical reflection.' },
+  '/approach': { title: 'AZAN — Our Approach', description: 'Learn how AZAN keeps spiritual reflection respectful, grounded, and centered on your agency.' },
+  '/contact': { title: 'AZAN — Contact', description: 'Begin a private conversation with AZAN and choose the contact path that works for you.' },
+  '/services/dreams': { title: 'AZAN — Dream Interpretation Service', description: 'A grounded dream interpretation conversation for recurring dreams, symbols, feelings, and reflection.' },
+  '/services/love': { title: 'AZAN — Love & Relationship Guidance', description: 'Reflective support for relationship uncertainty, communication, boundaries, and your next honest step.' },
+  '/services/protection': { title: 'AZAN — Protection & Clearing', description: 'Grounded spiritual support for heavy feelings, home-care, daily rhythm, and practical wellbeing.' },
+  '/services/prosperity': { title: 'AZAN — Prosperity & Purpose', description: 'Reflective support for business decisions, career transitions, purpose, and practical momentum.' },
+  '/services/ancestors': { title: 'AZAN — Ancestral Connection', description: 'A respectful conversation about family memory, lineage, belonging, grief, and present-day choices.' },
+  '/divisions': { title: 'AZAN — Six Divisions', description: 'Explore the six Azan platform divisions: heritage, ancestral reflection, spiritual guidance, relationships, purpose, and learning.' },
+  '/culture': { title: 'AZAN — African Cultural Knowledge Library', description: 'A searchable research structure for African cultures by region and people. Entries publish only when sourced and culturally reviewed.' },
+  '/learn': { title: 'AZAN — Learning', description: 'Learning paths, courses in development, workshops, interviews, articles and materials for heritage and personal reflection.' },
+  '/practitioners': { title: 'AZAN — Practitioners', description: 'How Azan verifies practitioners before any profile, qualification or service assignment is published.' },
+  '/booking': { title: 'AZAN — Booking Enquiry', description: 'Start a booking enquiry: choose a service, practitioner preference, delivery, date and time zone. Nothing is charged until details are agreed.' },
+  '/account': { title: 'AZAN — Your Private Space', description: 'Your private journal, enquiry history, consent preferences and settings on this device. No password and no payment are taken here.' },
+  '/trust': { title: 'AZAN — Trust, Safety & Representation', description: 'How Azan protects visitors: verified practitioners, permission for cultural material, no fear-based selling, POPIA-aware privacy.' },
+  '/admin': { title: 'AZAN — Operations Overview', description: 'How Azan content, services, enquiries and deploys are managed: GitHub pull requests, tests, then deployment after merge.' }
 };
-contentPages.forEach((page) => { routeMeta[page.path] = { title: `Ancestral Path — ${page.title}`, description: page.intro }; });
-serviceCatalog.forEach((service) => { routeMeta[`/services/catalogue/${service.id}`] = { title: `Ancestral Path — ${service.title}`, description: service.summary }; });
+contentPages.forEach((page) => { routeMeta[page.path] = { title: `AZAN — ${page.title}`, description: page.intro }; });
+serviceCatalog.forEach((service) => { routeMeta[`/services/catalogue/${service.id}`] = { title: `AZAN — ${service.title}`, description: service.summary }; });
 
 const serviceCard = (key, service) => `
   <article class="route-service-card">
@@ -308,42 +355,51 @@ const whatsappEnquiry = (text) => `https://wa.me/27732552543?text=${encodeURICom
 
 const catalogueDetailPage = (service) => {
   const image = assets[service.image] || assets.ancestors;
+  const open = service.availabilityStatus === 'available';
   const faqs = [
-    { q: service.faqQ, a: service.faqA },
+    ...(service.faqQ ? [{ q: service.faqQ, a: service.faqA }] : []),
     { q: 'How much does this session cost?', a: 'The price is confirmed with you before any booking or payment. No payment is taken on this website yet, and you will never be charged without agreeing the price first.' },
-    { q: 'Who will I speak with, and how will the session happen?', a: 'A verified practitioner is assigned and the delivery mode — online or in-person — is confirmed with you during your enquiry. Practitioner profiles publish only after verification.' },
-    { q: 'What are the booking and cancellation terms?', a: 'Send a booking enquiry first — nothing is booked or charged until availability, price, practitioner, delivery and terms are agreed with you in writing. If plans change, tell us on WhatsApp as early as you can so the time can be offered to someone else.' },
+    { q: 'Who will I speak with, and how will the session happen?', a: 'A verified practitioner is assigned and the delivery mode — online or in-person — is confirmed with you during your enquiry. Practitioner profiles publish only after verification, with their consent.' },
+    { q: 'What are the booking and cancellation terms?', a: service.cancellation },
+    { q: 'What happens after the session?', a: service.followup },
     { q: 'What are the boundaries of this service?', a: 'This is reflective guidance only: no fixed predictions, no guaranteed outcomes, never a promise to control another person, and never a replacement for medical, mental-health or legal care.' }
   ];
   const facts = [
+    ['Status', `${definedServiceStatusLabel(service.availabilityStatus)}${open ? ' — enquiry open; a verified practitioner is assigned before confirmation' : ' — defined and in preparation; register interest and we will confirm timing honestly'}`],
     ['Duration', service.duration],
     ['Price', `${service.price} — confirmed with you before booking. No payment is taken on this website yet.`],
     ['Practitioner responsible', service.practitioner],
     ['Delivery', `${service.delivery} — online or in-person options are confirmed during your enquiry.`],
     ['Booking & cancellation', `${service.booking}. No booking is confirmed and nothing is charged until the details are agreed with you.`],
+    ['Service category', service.group],
     ['Platform division', service.planDivision || service.division]
   ];
+  const listBlock = (eyebrow, title, items) => items && items.length ? `<p class="eyebrow">${eyebrow}</p><h2>${title}</h2><div class="detail-notes">${items.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div>` : '';
   return `<section class="route-page service-detail-page">
     <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${image}')">
-      <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${(service.planDivision || service.division).toUpperCase()}</p><h1>${service.title}</h1><p>${service.summary}</p><a class="gold-button inline-button" href="/booking?service=${service.id}">Start a booking enquiry <span>↗</span></a></div>
+      <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${(service.group || '').toUpperCase()} · ${(service.planDivision || service.division || '').toUpperCase()}</p><h1>${service.title}</h1><p>${service.summary}</p><p class="status-chip status-${service.availabilityStatus}">${definedServiceStatusLabel(service.availabilityStatus)}</p><a class="gold-button inline-button" href="/booking?service=${service.id}">${open ? 'Book this service' : 'Register interest'} <span aria-hidden="true">↗</span></a><button class="outline-button" type="button" data-catalog-popout="${service.id}">Quick pop-out <span aria-hidden="true">＋</span></button></div>
     </div>
     <div class="detail-layout"><div class="detail-main">
       <p class="eyebrow">WHO THIS IS FOR</p><h2>${service.audience}</h2>
-      <p class="eyebrow">WHAT THE SESSION INCLUDES</p><h2>A considered conversation, shaped around your question.</h2>
-      <div class="detail-notes">${service.includes.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div>
+      ${listBlock('WHAT THE PRACTITIONER DOES', 'What happens during the consultation.', service.includes)}
+      ${listBlock('WHAT YOU RECEIVE', 'What you take away from the session.', service.receives)}
+      <p class="eyebrow">HOW IT WORKS</p><h2>Method, preparation and pace.</h2>
+      <p>${service.method}</p>
+      <div class="detail-notes"><div class="detail-note"><span>01</span><p><strong>Preparation:</strong> ${service.preparation}</p></div><div class="detail-note"><span>02</span><p><strong>Consent:</strong> ${service.consent}</p></div><div class="detail-note"><span>03</span><p><strong>Follow-up:</strong> ${service.followup}</p></div></div>
+      ${listBlock('LIMITATIONS & SAFETY BOUNDARIES', 'What this service does not do.', service.limitations)}
       <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><h2>Clear answers before you begin.</h2>
       <div class="faq-list">${faqs.map((faq) => `<details><summary>${faq.q}<span>＋</span></summary><p>${faq.a}</p></details>`).join('')}</div>
-      <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. You may pause or stop at any time. Reflective guidance does not replace professional care, and no outcome is ever guaranteed.</p></div>
-    </div><aside class="detail-aside"><span class="aside-label">Session facts</span>${facts.map(([label, value]) => `<span class="aside-label">${label}</span><strong>${value}</strong><span class="aside-rule"></span>`).join('')}<span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/booking?service=${service.id}">Start a booking enquiry <span>→</span></a><a class="text-button" href="${whatsappEnquiry(`Hello Ancestral Path, I would like to enquire about ${service.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a><a class="text-button" href="/practitioners">How practitioners are verified <span>→</span></a></aside></div>
+      <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. You may pause or stop at any time. Reflective guidance does not replace professional care, and no outcome is ever guaranteed. ${service.feedback}</p></div>
+    </div><aside class="detail-aside"><span class="aside-label">Session facts</span>${facts.map(([label, value]) => `<span class="aside-label">${label}</span><strong>${value}</strong><span class="aside-rule"></span>`).join('')}<span class="aside-label">Held with care</span><p>Private, respectful, and bound by the AZAN practitioner code of conduct: no fear-based selling, no promised outcomes, no pressure to return.</p><a class="gold-button inline-button" href="/booking?service=${service.id}">${open ? 'Begin booking enquiry' : 'Register interest'} <span aria-hidden="true">→</span></a></aside></div>
   </section>`;
 };
 
 const platformDivisions = [
   { name: 'African Heritage & Culture', blurb: 'Cultural education, traditions, storytelling, heritage preservation and community knowledge.', href: '/culture', status: 'Culture Library — research structure live', imageKey: 'gathering' },
-  { name: 'Ancestral Heritage & Reflection', blurb: 'Family heritage exploration, remembrance, ancestral history and reflective guidance.', href: '/services/catalogue/ancestral-connection', status: 'Service live in catalogue', imageKey: 'lineage' },
-  { name: 'Spiritual Reflection & Personal Guidance', blurb: 'Dream interpretation, personal reflection, life direction and spiritual confidence.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'dreamsnight' },
-  { name: 'Relationships & Family', blurb: 'Love, marriage, family relationships, conflict resolution and household peace.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'marriage' },
-  { name: 'Purpose & Personal Development', blurb: 'Business reflection, opportunity planning, confidence, personal growth and life transitions.', href: '/guidance', status: 'Services live in catalogue', imageKey: 'business' },
+  { name: 'Ancestral Heritage & Reflection', blurb: 'Family heritage exploration, remembrance, ancestral history and reflective guidance.', href: '/services/catalogue/ancestral-connection', status: 'Service live in the 80-service catalogue', imageKey: 'lineage' },
+  { name: 'Spiritual Reflection & Personal Guidance', blurb: 'Dream interpretation, personal reflection, life direction and spiritual confidence.', href: '/guidance', status: 'Services live in the 80-service catalogue', imageKey: 'dreamsnight' },
+  { name: 'Relationships & Family', blurb: 'Love, marriage, family relationships, conflict resolution and household peace.', href: '/guidance', status: 'Services live in the 80-service catalogue', imageKey: 'marriage' },
+  { name: 'Purpose & Personal Development', blurb: 'Business reflection, opportunity planning, confidence, personal growth and life transitions.', href: '/guidance', status: 'Services live in the 80-service catalogue', imageKey: 'business' },
   { name: 'African Learning & Community', blurb: 'Workshops, cultural courses, educational resources, interviews and community programmes.', href: '/learn', status: 'Learning hub live — courses in development', imageKey: 'community' }
 ];
 
@@ -370,7 +426,7 @@ const culturePage = () => `<section class="route-page editorial-route">
   <div class="culture-empty" data-culture-empty hidden>No research areas match that search. Try a region or people name.</div>
   <div class="route-intro" style="margin-top:2.5rem"><p class="eyebrow">PRACTICE & PROBLEM GUIDES</p><h2>Guides for real<br /><em>family questions.</em></h2><p>24 cultural practices and 24 everyday problems — reflective guides to adapt with your family elders and your own traditions, loaded live from the Azan Supabase library.</p></div>
   <div class="culture-grid" data-guides-grid><article class="culture-card"><h2>Loading guides…</h2><p>The practice and problem library is read from Supabase. The research areas above show the launch plan meanwhile.</p></article></div>
-  <div class="route-callout warm-callout"><p class="eyebrow">COMMUNITY KNOWLEDGE</p><h2>Permission comes before publishing.</h2><p>Community-owned material publishes only with permission. If you are a cultural contributor or reviewer for Southern or East African communities, start a conversation with us on WhatsApp.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello Ancestral Path, I would like to talk about contributing to or reviewing content for the African Cultural Knowledge Library.')}" target="_blank" rel="noreferrer">Talk about contributing ↗</a></div>
+  <div class="route-callout warm-callout"><p class="eyebrow">COMMUNITY KNOWLEDGE</p><h2>Permission comes before publishing.</h2><p>Community-owned material publishes only with permission. If you are a cultural contributor or reviewer for Southern or East African communities, start a conversation with us on WhatsApp.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello AZAN, I would like to talk about contributing to or reviewing content for the African Cultural Knowledge Library.')}" target="_blank" rel="noreferrer">Talk about contributing ↗</a></div>
 </section>`;
 
 const learningPaths = [
@@ -405,7 +461,7 @@ const practitionersPage = () => `<section class="route-page editorial-route">
     <div class="detail-note"><span>02</span><p>Verified qualifications and experience, in their own accurate words</p></div>
     <div class="detail-note"><span>03</span><p>Services offered, languages, and online or in-person delivery</p></div>
     <div class="detail-note"><span>04</span><p>How to enquire, and the consent and boundary standards they work to</p></div>
-  </div></div><aside class="detail-aside"><span class="aside-label">Current status</span><strong>Verification in progress</strong><p data-practitioner-live>Checking live practitioner records…</p><span class="aside-rule"></span><p>No individual profiles are published yet. When you enquire, a suitable practitioner is matched privately and confirmed with you before anything is booked.</p><a class="outline-button" href="/booking">Make a booking enquiry <span>→</span></a><a class="text-button" href="/trust">Read our trust standards <span>→</span></a></aside></div>
+  </div></div><aside class="detail-aside"><span class="aside-label">Current status</span><strong>Verification in progress</strong><p data-practitioner-live>Checking live practitioner records…</p><div data-practitioner-live-list><p>Published verified profiles will appear here once a practitioner consents to publish.</p></div><span class="aside-rule"></span><p>No individual profiles are published yet. When you enquire, a suitable practitioner is matched privately and confirmed with you before anything is booked.</p><a class="outline-button" href="/booking">Make a booking enquiry <span>→</span></a><a class="text-button" href="/trust">Read our trust standards <span>→</span></a></aside></div>
 </section>`;
 
 const bookingPage = () => `<section class="route-page editorial-route">
@@ -419,15 +475,17 @@ const bookingPage = () => `<section class="route-page editorial-route">
     <label for="booking-service">Service</label>
     <div class="select-wrap"><select id="booking-service" name="service" required>${bookingServiceOptions()}</select><span aria-hidden="true">⌄</span></div>
     <label for="booking-practitioner">Practitioner preference</label>
-    <div class="select-wrap"><select id="booking-practitioner" name="practitioner"><option>No preference — please assign the best fit</option><option>I have a preference to discuss</option></select><span aria-hidden="true">⌄</span></div>
+    <div class="select-wrap"><select id="booking-practitioner" name="practitioner"><option value="">No preference — please assign the best fit</option></select><span aria-hidden="true">⌄</span></div><p class="form-notice" data-booking-practitioner-note>Verified practitioners appear here once published. Until then, we assign the best fit after verification.</p>
     <label for="booking-delivery">Delivery preference</label>
     <div class="select-wrap"><select id="booking-delivery" name="delivery"><option>Please confirm options with me</option><option>Online</option><option>In-person</option><option>Either works</option></select><span aria-hidden="true">⌄</span></div>
     <label for="booking-date">Preferred date <small>(optional)</small></label>
     <input id="booking-date" name="date" type="date" />
-    <label for="booking-time">Preferred time</label>
-    <div class="select-wrap"><select id="booking-time" name="time"><option>No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-time">Preferred time of day</label>
+    <div class="select-wrap"><select id="booking-time" name="time"><option value="">No preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Weekend</option></select><span aria-hidden="true">⌄</span></div>
+    <label for="booking-clocktime">Specific time <small>(optional — your local time)</small></label>
+    <input id="booking-clocktime" name="clocktime" type="time" />
     <label for="booking-timezone">Time zone</label>
-    <div class="select-wrap"><select id="booking-timezone" name="timezone"><option>Africa/Johannesburg (SAST)</option><option>Other — I will tell you</option></select><span aria-hidden="true">⌄</span></div>
+    <div class="select-wrap"><select id="booking-timezone" name="timezone"><option value="Africa/Johannesburg">Africa/Johannesburg (SAST)</option></select><span aria-hidden="true">⌄</span></div><p class="form-notice">Your device time zone is used automatically so the agreed time is unambiguous.</p>
     <label for="booking-name">Your name <small>(optional)</small></label>
     <input id="booking-name" name="name" type="text" autocomplete="name" placeholder="So we can greet you properly..." />
     <label for="booking-message">A little about your question <small>(optional)</small></label>
@@ -437,13 +495,13 @@ const bookingPage = () => `<section class="route-page editorial-route">
     <p class="form-notice">Nothing is confirmed or charged until availability, practitioner, delivery, price and cancellation terms are agreed with you. Please do not send medical records, passwords, or information you would not want processed by Meta.</p>
     <p class="form-status" data-form-status role="status" aria-live="polite"></p>
   </form>
-  <aside class="campaign-panel booking-aside"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">WHAT HAPPENS NEXT</p><h2>Confirmed in writing, before payment.</h2><p>We reply on WhatsApp to confirm fit, practitioner, delivery, price and terms. Only then is a session booked, with a confirmation and session instructions. Reminders and rescheduling happen on the same private thread.</p><p class="eyebrow">CANCELLATION</p><p>If plans change, tell us as early as you can on WhatsApp. Any fee or refund term is agreed with you in writing before payment — never invented afterwards.</p><a class="text-button" href="/terms">Read the full terms <span>→</span></a></div></aside></div>
+  <aside class="campaign-panel booking-aside"><div class="campaign-visual" aria-hidden="true"><span>AZAN</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">WHAT HAPPENS NEXT</p><h2>Confirmed in writing, before payment.</h2><p>We reply on WhatsApp to confirm fit, practitioner, delivery, price and terms. Only then is a session booked, with a confirmation and session instructions. Reminders and rescheduling happen on the same private thread.</p><p class="eyebrow">CANCELLATION</p><p>If plans change, tell us as early as you can on WhatsApp. Any fee or refund term is agreed with you in writing before payment — never invented afterwards.</p><a class="text-button" href="/terms">Read the full terms <span>→</span></a></div></aside></div>
 </section>`;
 
 const accountPage = () => `<section class="route-page editorial-route" data-account-tools>
   <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">YOUR PRIVATE SPACE</p><h1>Your space,<br /><em>on this device.</em></h1><p>Your private journal, enquiry history and preferences are kept in this browser on this device — and, if you choose, synced to your own secure Supabase account below. No one else can see your cloud journal or bookings (Row Level Security).</p></div>
   <div class="account-grid">
-    <article class="account-panel" data-supabase-account><p class="eyebrow">SECURE CLOUD ACCOUNT · SUPABASE</p><h2>Your private cloud space</h2><p data-auth-state>Loading your account…</p><form class="auth-form" data-auth-form hidden><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required /><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" /><div class="account-actions"><button class="gold-button" type="button" data-auth-action="signup"><span>Create account</span></button><button class="outline-button" type="button" data-auth-action="signin"><span>Sign in</span></button></div></form><div class="account-actions"><button class="outline-button" type="button" data-auth-signout hidden>Sign out</button><button class="text-button" type="button" data-cloud-sync>Sync my journal to cloud</button><button class="text-button" type="button" data-cloud-load>Load my cloud journal</button><button class="text-button" type="button" data-cloud-bookings-btn>Load my cloud bookings</button></div><ul class="account-list" data-cloud-journal></ul><ul class="account-list" data-cloud-bookings></ul><p class="form-status" data-auth-status role="status" aria-live="polite"></p><p>Protected by Row Level Security: your journal and bookings are visible only to your signed-in account. Without signing in, everything stays on this device.</p></article>
+    <article class="account-panel" data-supabase-account><p class="eyebrow">SECURE CLOUD ACCOUNT · SUPABASE</p><h2>Your private cloud space</h2><p data-auth-state>Loading your account…</p><form class="auth-form" data-auth-form hidden><label for="auth-email">Email</label><input id="auth-email" name="email" type="email" autocomplete="email" required /><label for="auth-password">Password</label><input id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="6" /><div class="account-actions"><button class="gold-button" type="button" data-auth-action="signup"><span>Create account</span></button><button class="outline-button" type="button" data-auth-action="signin"><span>Sign in</span></button><button class="text-button" type="button" data-auth-action="recover">Forgot password?</button><button class="text-button" type="button" data-auth-action="setpassword" hidden>Set new password</button></div></form><div class="account-actions"><button class="outline-button" type="button" data-auth-signout hidden>Sign out</button><button class="text-button" type="button" data-cloud-sync>Sync my journal to cloud</button><button class="text-button" type="button" data-cloud-load>Load my cloud journal</button><button class="text-button" type="button" data-cloud-bookings-btn>Load my cloud bookings</button><button class="text-button" type="button" data-cloud-journal-delete>Delete my cloud journal</button></div><label class="consent-check"><input type="checkbox" data-cloud-consent /> Optional: allow my dream journal to sync to my private cloud account. Off by default — dreams stay on this device until you tick this.</label><div class="account-actions"><label for="reschedule-date">Reschedule to</label><input id="reschedule-date" data-reschedule-date type="date" /><label for="reschedule-time">at</label><input id="reschedule-time" data-reschedule-time type="time" /></div><p>To reschedule, pick a new date/time above, then use Reschedule on the booking below. To cancel, use Cancel on the booking.</p><ul class="account-list" data-cloud-journal></ul><ul class="account-list" data-cloud-bookings></ul><p class="form-status" data-auth-status role="status" aria-live="polite"></p><p>Protected by Row Level Security: your journal and bookings are visible only to your signed-in account. Without signing in, everything stays on this device.</p></article>
     <article class="account-panel"><p class="eyebrow">PRIVATE JOURNAL</p><h2>Dream journal</h2><p data-account-dream-count>No dreams saved yet.</p><p>Write, export or delete your journal. Nothing is sent anywhere unless you choose to share it.</p><div class="account-actions"><a class="gold-button inline-button" href="/dreams">Open journal <span>↗</span></a><button class="outline-button" type="button" data-account-export>Export my journal</button><button class="text-button" type="button" data-account-clear-dreams>Delete journal on this device</button></div></article>
     <article class="account-panel"><p class="eyebrow">ENQUIRY HISTORY</p><h2>Booking enquiries you prepared</h2><ul class="account-list" data-account-enquiries><li class="account-empty">No enquiries prepared on this device yet.</li></ul><p>These are enquiries you prepared here — a booking exists only once Azan confirms it with you on WhatsApp.</p><div class="account-actions"><a class="outline-button" href="/booking">Start a booking enquiry <span>→</span></a><button class="text-button" type="button" data-account-clear-enquiries>Clear this history</button></div></article>
     <article class="account-panel"><p class="eyebrow">CONSENT & PREFERENCES</p><h2>Your boundaries, remembered here</h2><label class="consent-check"><input type="checkbox" data-account-consent /> I understand Azan offers reflective guidance with no guaranteed outcomes, and I will share only what I choose.</label><p>Saved only on this device. Read the <a href="/privacy">privacy note</a> and <a href="/terms">terms</a>.</p></article>
@@ -451,6 +509,10 @@ const accountPage = () => `<section class="route-page editorial-route" data-acco
     <article class="account-panel"><p class="eyebrow">SETTINGS</p><h2>Device settings</h2><p>Theme follows your phone automatically. You can return to that any time, and your journal stays private either way.</p><div class="account-actions"><button class="outline-button" type="button" data-account-theme>Follow my device theme</button><a class="text-button" href="/accessibility">Accessibility <span>→</span></a></div></article>
     <article class="account-panel"><p class="eyebrow">SAVED PATHWAYS</p><h2>Your favourites</h2><ul class="account-list" data-account-favourites><li class="account-empty">No saved pathways yet — tap Save on any pathway card.</li></ul><p>Saved on this device, and synced to your cloud account when you sign in.</p></article>
     <article class="account-panel"><p class="eyebrow">SESSION HISTORY</p><h2>Conversations</h2><p>Confirmed sessions are arranged privately on WhatsApp today. The account platform will keep your booking history, reminders and session notes in one secure place.</p><a class="text-button" href="/booking">Prepare an enquiry <span>→</span></a></article>
+  <article class="account-panel"><p class="eyebrow">PROFILE & PREFERENCES</p><h2>Your details, your choices</h2><p>Essential booking messages always reach you. Marketing messages are separate and only ever sent if you opt in here.</p><form data-profile-form><label for="profile-name">Display name</label><input id="profile-name" name="display_name" type="text" autocomplete="name" /><label for="profile-phone">Phone / WhatsApp <small>(optional)</small></label><input id="profile-phone" name="phone" type="tel" autocomplete="tel" /><label class="consent-check"><input type="checkbox" name="marketing" /> Send me occasional AZAN news, learning and workshop invitations. Unsubscribe any time.</label><button class="gold-button inline-button" type="submit"><span>Save profile</span></button><p class="form-status" data-profile-status role="status" aria-live="polite"></p></form></article>
+    <article class="account-panel"><p class="eyebrow">SUPPORT & PRIVACY</p><h2>Requests & complaints</h2><p>Questions, complaints, privacy requests or account-deletion requests go to the AZAN support queue — private, never public.</p><form data-support-form><label for="support-kind">Type</label><div class="select-wrap"><select id="support-kind" name="kind"><option value="support">Support question</option><option value="feedback">Feedback</option><option value="complaint">Complaint</option><option value="privacy">Privacy request</option><option value="deletion">Delete my account & data</option><option value="safeguarding">Safeguarding concern</option></select><span aria-hidden="true">⌄</span></div><label for="support-subject">Subject</label><input id="support-subject" name="subject" type="text" required /><label for="support-message">Message</label><textarea id="support-message" name="message" rows="4" required></textarea><input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true" /><button class="gold-button inline-button" type="submit"><span>Send request</span></button><p class="form-status" data-support-status role="status" aria-live="polite"></p></form><h3>Your consultation summaries</h3><ul class="account-list" data-summaries-list><li class="account-empty">Sign in to see summaries your practitioner agreed to share with you.</li></ul></article>
+    <article class="account-panel"><p class="eyebrow">REVIEWS</p><h2>Share your experience</h2><p>Reviews publish only after moderation and with your permission. Honest feedback — good or critical — helps AZAN improve.</p><form data-review-form><label for="review-rating">Your rating</label><div class="select-wrap"><select id="review-rating" name="rating" required><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select><span aria-hidden="true">⌄</span></div><label for="review-service">Service <small>(optional)</small></label><input id="review-service" name="service_slug" type="text" placeholder="e.g. Dream interpretation" /><label for="review-comment">Your review</label><textarea id="review-comment" name="comment" rows="3" required></textarea><button class="outline-button" type="submit">Submit for moderation</button><p class="form-status" data-review-status role="status" aria-live="polite"></p></form></article>
+    <article class="account-panel" data-practitioner-space><p class="eyebrow">PRACTITIONER SPACE</p><h2>For verified practitioners</h2><div data-practitioner-space-body><p>Sign in to apply to practise with AZAN or manage assigned consultations. Verification includes identity, qualifications/experience, service knowledge and agreement to the code of conduct.</p></div></article>
   </div>
   <p class="form-status" data-account-status role="status" aria-live="polite"></p>
 </section>`;
@@ -469,36 +531,49 @@ const trustPage = () => {
   return `<section class="route-page editorial-route">
   <div class="route-intro"><a class="back-link" href="/approach">← Our approach</a><p class="eyebrow">TRUST, SAFETY & REPRESENTATION</p><h1>Trust is the<br /><em>foundation.</em></h1><p>These standards sit underneath every service, page and conversation — not as marketing, but as the rules Azan works by.</p></div>
   <div class="trust-grid">${items.map((item, index) => `<article class="trust-card"><span>0${index + 1}</span><h2>${item[0]}</h2><p>${item[1]}</p></article>`).join('')}</div>
-  <div class="route-callout"><p class="eyebrow">CORRECTIONS & CONCERNS</p><h2>If something is wrong, tell us.</h2><p>Spotted an error, a cultural concern, or a privacy issue? Message us on WhatsApp and it will be reviewed and corrected openly.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello Ancestral Path, I would like to raise a correction or concern about something on the website.')}" target="_blank" rel="noreferrer">Raise a correction ↗</a><a class="outline-button" href="/privacy">Privacy note <span>→</span></a><a class="outline-button" href="/terms">Terms <span>→</span></a></div>
+  <div class="route-callout"><p class="eyebrow">CORRECTIONS & CONCERNS</p><h2>If something is wrong, tell us.</h2><p>Spotted an error, a cultural concern, or a privacy issue? Message us on WhatsApp and it will be reviewed and corrected openly.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello AZAN, I would like to raise a correction or concern about something on the website.')}" target="_blank" rel="noreferrer">Raise a correction ↗</a><a class="outline-button" href="/privacy">Privacy note <span>→</span></a><a class="outline-button" href="/terms">Terms <span>→</span></a></div>
 </section>`;
 };
 
 const adminPage = () => `<section class="route-page editorial-route">
-  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">OPERATIONS OVERVIEW</p><h1>How Azan<br /><em>is managed.</em></h1><p>A transparent look at the machinery: content is edited in GitHub, every pull request is tested automatically, and production deploys only after a green merge. No visitor data is collected by this page.</p></div>
-  <div class="admin-stats">
-    <div><strong>${serviceCatalog.length}</strong><span>catalogue services</span></div>
-    <div><strong>${cultureAreas.reduce((total, area) => total + area.peoples.length, 0)}</strong><span>culture research areas</span></div>
-    <div><strong>${Object.keys(routeMeta).length}</strong><span>live routes</span></div>
-    <div><strong>14</strong><span>service pictures validated</span></div>
+  <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">AZAN OPERATIONS · PROTECTED</p><h1>Run AZAN<br /><em>from here.</em></h1><p>A role-protected management dashboard: bookings and confirmations, practitioner verification, the 80-service catalogue, support queue, review moderation, customer roles, finance (when payments connect) and the audit trail. Access is enforced by Supabase Row Level Security and staff roles — financial records, private session notes and security settings stay behind separate permissions.</p></div>
+  <div data-admin-root>
+    <p class="form-status" data-admin-state role="status" aria-live="polite">Checking your access…</p>
+    <div data-admin-app hidden>
+      <div class="admin-stats" data-admin-stats></div>
+      <h2 class="admin-heading">Bookings & consultations</h2>
+      <p>Enquiries arrive as <em>enquiry</em> — never confirmed. Confirm only after practitioner, exact start time (with time zone), delivery, price and terms are agreed with the customer. Double-booking the same practitioner at the same time is blocked.</p>
+      <div data-admin-bookings><p class="account-empty">Loading bookings…</p></div>
+      <h2 class="admin-heading">Practitioner verification</h2>
+      <p>Verify identity, qualifications/experience and service knowledge before publishing. A profile goes public only when status is <em>published</em> AND the practitioner consented to publish.</p>
+      <div data-admin-practitioners><p class="account-empty">Loading practitioners…</p></div>
+      <h2 class="admin-heading">Services — the 80 defined catalogue</h2>
+      <div data-admin-services><p class="account-empty">Loading services…</p></div>
+      <h2 class="admin-heading">Support queue</h2>
+      <div data-admin-support><p class="account-empty">Loading support requests…</p></div>
+      <h2 class="admin-heading">Reviews awaiting moderation</h2>
+      <div data-admin-reviews><p class="account-empty">Loading reviews…</p></div>
+      <h2 class="admin-heading">Customers & roles</h2>
+      <p>Roles: customer, practitioner, support, content_editor, booking_admin, finance_admin, practitioner_manager, business_manager, super_admin. Only super/business admins change roles.</p>
+      <div data-admin-customers><p class="account-empty">Loading customers…</p></div>
+      <h2 class="admin-heading">Payments & finance</h2>
+      <div data-admin-payments><p class="account-empty">Loading finance…</p></div>
+      <h2 class="admin-heading">Audit trail</h2>
+      <div data-admin-audit><p class="account-empty">Loading audit trail…</p></div>
+      <div class="admin-systems" role="table" aria-label="AZAN systems and integrations">
+        <div role="row"><strong>Code, content & deploys</strong><span>GitHub pull requests → automated checks → owner merge → Vercel/Pages deploy</span></div>
+        <div role="row"><strong>Database & accounts</strong><span>Supabase (PostgreSQL + Auth + RLS) — see docs/SUPABASE.md</span></div>
+        <div role="row"><strong>Customer messaging</strong><span>WhatsApp today; transactional email via Supabase Auth templates</span></div>
+        <div role="row"><strong>Payments</strong><span>Not connected — provider + approved prices required first (see docs/ADMIN.md)</span></div>
+      </div>
+    </div>
   </div>
-  <div class="three-column-notes">
-    <div><span>01</span><h3>Content & services</h3><p>Services, pages and pictures are edited in the repository and checked by automated validation (content, pictures, catalogue fields, culture governance).</p></div>
-    <div><span>02</span><h3>Pull request → tests</h3><p>Every change is built on a pull request. All test workflows must pass — routes, links, bundles, security scans — before anyone merges.</p></div>
-    <div><span>03</span><h3>Merge → deploy</h3><p>After a green merge, GitHub Pages and Vercel deploy automatically. The site owner merges; deployment never happens straight from a feature branch.</p></div>
-  </div>
-  <div class="admin-systems" role="table" aria-label="Azan management systems">
-    <div role="row"><strong>Code, content & services</strong><span>GitHub repository — pull requests, reviews, full history</span></div>
-    <div role="row"><strong>Hosting & performance</strong><span>Vercel + GitHub Pages — analytics and uptime monitoring</span></div>
-    <div role="row"><strong>Enquiries & bookings</strong><span>WhatsApp today — booking platform blueprint in docs/ARCHITECTURE.md</span></div>
-    <div role="row"><strong>Payments & reports</strong><span>Manual until a payment provider is connected — no payment is taken on the website yet</span></div>
-  </div>
-  <div class="route-callout warm-callout"><p class="eyebrow">FOR THE OWNER</p><h2>Operate from GitHub & WhatsApp.</h2><p>The full operating manual is in <code>docs/ADMIN.md</code> in the repository.</p><a class="gold-button inline-button" href="https://github.com/culturalpowers-africa/azan" target="_blank" rel="noreferrer">Open the repository ↗</a></div>
 </section>`;
 
 const guidancePage = () => `<section class="route-page services-hub"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">PRIVATE SPIRITUAL GUIDANCE</p><h1>Choose the question<br /><em>that is calling you.</em></h1><p>Browse the full catalogue and choose a conversation that keeps your cultural context and agency at the centre. Start with a signature service, or search all ${TOTAL_PATHWAYS} pathways by problem, practice and division.</p></div>
-<div class="admin-stats"><div><strong>${TOTAL_PATHWAYS}</strong><span>pathways in the full catalogue</span></div><div><strong>${serviceCatalog.length}</strong><span>signature services with full pages</span></div><div><strong>6</strong><span>platform divisions</span></div><div><strong>${cultureAreas.reduce((total, area) => total + area.peoples.length, 0)}</strong><span>culture research areas</span></div></div>
-<div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 signature cultural service pathways · tap Quick view for a pop-out, or open the full service page</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>ANCESTRAL<br />PATH</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/booking">Start a booking enquiry <span aria-hidden="true">↗</span></a></div></aside></div>
-<section class="expanded-library" aria-labelledby="expanded-library-title"><div class="route-intro"><p class="eyebrow">FULL PATHWAY LIBRARY</p><h2 id="expanded-library-title">Every problem has<br /><em>a pathway.</em></h2><p>Family problems, dreams, grief, work pressure, cultural identity and more — organised by the real-life problem, the cultural practice that supports it, and the session format. Tap any picture for a rich pop-out with meaning, inclusions and booking.</p></div>
+<div class="admin-stats"><div><strong>${TOTAL_PATHWAYS}</strong><span>pathways in the full catalogue</span></div><div><strong>${definedServices.length}</strong><span>defined services with full pages</span></div><div><strong>6</strong><span>platform divisions</span></div><div><strong>${cultureAreas.reduce((total, area) => total + area.peoples.length, 0)}</strong><span>culture research areas</span></div></div>
+<div class="services-hub-layout"><div class="catalog-panel"><div class="catalog-toolbar" role="group" aria-label="Filter pathways by category">${['All', ...new Set(serviceCatalog.map((item) => item.category))].map((category, index) => `<button class="filter-chip${index === 0 ? ' is-active' : ''}" type="button" data-catalog-filter="${category}" aria-pressed="${index === 0}">${category}<span>${category === 'All' ? serviceCatalog.length : serviceCatalog.filter((item) => item.category === category).length}</span></button>`).join('')}</div><p class="catalog-status" data-catalog-status role="status" aria-live="polite">14 signature cultural service pathways · tap Quick view for a pop-out, or open the full service page</p><div class="catalog-empty" data-catalog-empty hidden>No pathways in this category yet — try All pathways.</div><div class="catalog-grid">${serviceCatalog.map(serviceCatalogCard).join('')}</div></div><aside class="campaign-panel"><div class="campaign-visual" aria-hidden="true"><span>AZAN</span><b>✣</b><small>ROOTS · SPIRIT · FUTURE</small></div><div><p class="eyebrow">CAMPAIGN ARTWORK</p><h2>Start with the question you can say out loud.</h2><p>Bring only what feels comfortable. This is a reflective service, not a promise to control another person or guarantee an outcome.</p><a class="gold-button inline-button" href="/booking">Start a booking enquiry <span aria-hidden="true">↗</span></a></div></aside></div>
+${definedDirectoryMarkup()}<section class="expanded-library" aria-labelledby="expanded-library-title"><div class="route-intro"><p class="eyebrow">FULL PATHWAY LIBRARY</p><h2 id="expanded-library-title">Every problem has<br /><em>a pathway.</em></h2><p>Family problems, dreams, grief, work pressure, cultural identity and more — organised by the real-life problem, the cultural practice that supports it, and the session format. Tap any picture for a rich pop-out with meaning, inclusions and booking.</p></div>
 <div class="expanded-tools"><label for="expanded-search">Search pathways</label><input id="expanded-search" data-expanded-search type="search" placeholder="Try jealousy, in-law, dreams, grief, business..." aria-describedby="expanded-count" /><label for="expanded-division">Division</label><div class="select-wrap"><select id="expanded-division" data-expanded-division><option value="All">All divisions</option><option>African Heritage & Culture</option><option>Ancestral Heritage & Reflection</option><option>Spiritual Reflection & Personal Guidance</option><option>Relationships & Family</option><option>Purpose & Personal Development</option><option>African Learning & Community</option></select><span aria-hidden="true">⌄</span></div></div>
 <p class="catalog-status" data-expanded-count role="status" aria-live="polite"></p>
 <div class="expanded-grid" data-expanded-grid>${expandedServices.slice(0, 60).map(expandedCard).join('')}</div>
@@ -506,11 +581,11 @@ const guidancePage = () => `<section class="route-page services-hub"><div class=
 <button class="outline-button expanded-favs" type="button" data-expanded-favs aria-pressed="false">★ Favourites only</button> <button class="outline-button expanded-more" type="button" data-expanded-more>Show more pathways <span aria-hidden="true">↓</span></button></section>
 ${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
 
-const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved only on this device — nothing is sent anywhere unless you choose to share it in a conversation.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
+const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved on this device first. It is copied to your private cloud account only if you tick the optional box below and are signed in — and you can delete the cloud copy at any time from your account.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><label class="consent-check"><input type="checkbox" name="cloud-consent" data-dream-cloud-consent /> Optional: also save a private copy to my AZAN cloud account (only if signed in). Off by default.</label><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
 
 const approachPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">OUR APPROACH</p><h1>Warm guidance.<br /><em>Clear boundaries.</em></h1><p>Spiritual work can be beautiful without being vague. Our approach is reflective, culturally respectful, and connected to practical life.</p></div><div class="principles-route"><div class="principle-route"><span>01</span><h2>Listen first.</h2><p>Your lived experience sets the direction. We ask questions before we offer interpretation.</p></div><div class="principle-route"><span>02</span><h2>Stay grounded.</h2><p>Insight should help you make a clearer decision, not make you more afraid or dependent.</p></div><div class="principle-route"><span>03</span><h2>Respect your agency.</h2><p>You can pause, question, or say no. No service is more important than your wellbeing.</p></div></div><div class="route-callout warm-callout"><p class="eyebrow">A SIMPLE PROMISE</p><h2>No fear. No fixed fate. No pressure.</h2><p>Just a private space to reflect on what you are carrying and choose what to do with it next.</p><a class="gold-button inline-button" href="/contact">Talk with us <span>↗</span></a></div></section>`;
 
-const contactPage = () => `<section class="route-page contact-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">BEGIN YOUR CONVERSATION</p><h1>A simple hello<br /><em>is enough.</em></h1><p>Choose a topic, share only what feels comfortable, and prepare a private WhatsApp message in one step.</p></div><div class="contact-route-grid"><div class="contact-route-image" style="background-image:url('${assets.ancestors}')"></div><div class="contact-route-card"><form class="inquiry-form" data-inquiry-form><label for="client-name">Your name <small>(optional)</small></label><input id="client-name" name="name" type="text" autocomplete="name" placeholder="So we can greet you properly..." /><label for="topic">What would you like guidance on?</label><div class="select-wrap"><select id="topic" name="topic"><option value="dream interpretation">Dream interpretation</option><option value="love or relationships">Love or relationships</option><option value="protection and clearing">Protection and clearing</option><option value="prosperity and purpose">Prosperity and purpose</option><option value="ancestral connection">Ancestral connection</option></select><span>⌄</span></div><label for="message">A little about your question <small>(optional)</small></label><textarea id="message" name="message" rows="6" placeholder="Share only what feels comfortable..."></textarea><label for="client-time">Preferred contact time <small>(optional)</small></label><div class="select-wrap"><select id="client-time" name="time"><option value="">No preference</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="weekend">Weekend</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span data-submit-label>Prepare my WhatsApp message</span><span aria-hidden="true">↗</span></button><p class="form-notice">This opens WhatsApp in a new tab. Please do not send medical records, passwords, or information you would not want processed by Meta.</p><p class="form-status" data-form-status role="status" aria-live="polite"></p></form><div class="contact-route-number"><small>WhatsApp directly</small><a href="https://wa.me/27732552543" target="_blank" rel="noreferrer">+27 73 255 2543</a></div></div></div></section>`;
+const contactPage = () => `<section class="route-page contact-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">BEGIN YOUR CONVERSATION</p><h1>A simple hello<br /><em>is enough.</em></h1><p>Choose a topic, share only what feels comfortable, and prepare a private WhatsApp message in one step.</p></div><div class="contact-route-grid"><div class="contact-route-image" style="background-image:url('${assets.ancestors}')"></div><div class="contact-route-card"><form class="inquiry-form" data-inquiry-form><label for="client-name">Your name <small>(optional)</small></label><input id="client-name" name="name" type="text" autocomplete="name" placeholder="So we can greet you properly..." /><label for="topic">What would you like guidance on?</label><div class="select-wrap"><select id="topic" name="topic"><option value="dream interpretation">Dream interpretation</option><option value="love or relationships">Love or relationships</option><option value="protection and clearing">Protection and clearing</option><option value="prosperity and purpose">Prosperity and purpose</option><option value="ancestral connection">Ancestral connection</option></select><span>⌄</span></div><label for="message">A little about your question <small>(optional)</small></label><textarea id="message" name="message" rows="6" placeholder="Share only what feels comfortable..."></textarea><label for="client-time">Preferred contact time <small>(optional)</small></label><div class="select-wrap"><select id="client-time" name="time"><option value="">No preference</option><option value="morning">Morning</option><option value="afternoon">Afternoon</option><option value="evening">Evening</option><option value="weekend">Weekend</option></select><span aria-hidden="true">⌄</span></div><button class="gold-button" type="submit"><span data-submit-label>Prepare my WhatsApp message</span><span aria-hidden="true">↗</span></button><p class="form-notice">This opens WhatsApp in a new tab. Please do not send medical records, passwords, or information you would not want processed by Meta.</p><p class="form-status" data-form-status role="status" aria-live="polite"></p></form><form class="inquiry-form" data-support-form><h3>Support, feedback or a privacy request</h3><p class="form-notice">Prefer not to use WhatsApp? Send a private request to the AZAN support queue instead — complaints, privacy and account-deletion requests included.</p><label for="guest-support-email">Your email</label><input id="guest-support-email" name="email" type="email" autocomplete="email" required /><label for="guest-support-kind">Type</label><div class="select-wrap"><select id="guest-support-kind" name="kind"><option value="support">Support question</option><option value="feedback">Feedback</option><option value="complaint">Complaint</option><option value="privacy">Privacy request</option><option value="deletion">Delete my account & data</option><option value="safeguarding">Safeguarding concern</option></select><span aria-hidden="true">⌄</span></div><label for="guest-support-subject">Subject</label><input id="guest-support-subject" name="subject" type="text" required /><label for="guest-support-message">Message</label><textarea id="guest-support-message" name="message" rows="4" required></textarea><input type="text" name="website" tabindex="-1" autocomplete="off" hidden aria-hidden="true" /><button class="outline-button" type="submit">Send private request</button><p class="form-status" data-support-status role="status" aria-live="polite"></p></form><div class="contact-route-number"><small>WhatsApp directly</small><a href="https://wa.me/27732552543" target="_blank" rel="noreferrer">+27 73 255 2543</a></div></div></div></section>`;
 
 const imageForPage = (page) => assets[page.imageKey] || assets.ancestors;
 
@@ -535,7 +610,7 @@ const routeContent = (path) => {
   if (path === '/account') return accountPage();
   if (path === '/trust') return trustPage();
   if (path === '/admin') return adminPage();
-  const catalogueService = serviceCatalog.find((service) => path === `/services/catalogue/${service.id}`);
+  const catalogueService = definedServices.find((service) => path === `/services/catalogue/${service.id}`);
   if (catalogueService) return catalogueDetailPage(catalogueService);
   const serviceKey = Object.keys(services).find((key) => path === `/services/${key}`);
   if (serviceKey) return detailPage(serviceKey);
@@ -686,7 +761,7 @@ const bindPathFinder = () => {
     title.textContent = path.title;
     text.textContent = path.text;
     serviceLink.setAttribute('href', routeHref(path.service));
-    whatsappLink.setAttribute('href', `https://wa.me/27732552543?text=${encodeURIComponent(`Hello Ancestral Path, I would like guidance with ${path.topic}. Please let me know how to begin.`)}`);
+    whatsappLink.setAttribute('href', `https://wa.me/27732552543?text=${encodeURIComponent(`Hello AZAN, I would like guidance with ${path.topic}. Please let me know how to begin.`)}`);
     result.hidden = false;
   }));
 };
@@ -699,27 +774,38 @@ const bindDreamJournal = () => {
   if (!form) return;
   const list = form.querySelector('[data-dream-list]');
   const status = form.querySelector('[data-dream-status]');
+  const consentBox = form.querySelector('[data-dream-cloud-consent]');
+  if (consentBox) consentBox.checked = journalCloudConsent();
   const render = () => {
     const dreams = loadDreams();
-    list.innerHTML = dreams.map((dream, index) => `<li class="dream-item"><div><span class="dream-meta">${escapeHtml(dream.mood)} · ${escapeHtml(new Date(dream.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><p>${escapeHtml(dream.text)}</p></div><button type="button" class="dream-delete" data-dream-delete="${index}" aria-label="Delete this dream entry">Delete</button></li>`).join('');
-    if (status) status.textContent = dreams.length ? `${dreams.length} ${dreams.length === 1 ? 'dream' : 'dreams'} kept on this device.` : '';
-    list.querySelectorAll('[data-dream-delete]').forEach((button) => button.addEventListener('click', () => {
+    list.innerHTML = dreams.map((dream, index) => `<li class="dream-item"><div><span class="dream-meta">${escapeHtml(dream.mood)} · ${escapeHtml(new Date(dream.date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}${dream.client_id ? ' · cloud copy saved' : ''}</span><p>${escapeHtml(dream.text)}</p></div><button type="button" class="dream-delete" data-dream-delete="${index}" aria-label="Delete this dream entry">Delete</button></li>`).join('');
+    if (status) status.textContent = dreams.length ? `${dreams.length} ${dreams.length === 1 ? 'dream' : 'dreams'} kept on this device.${journalCloudConsent() ? ' Cloud sync is on — new dreams also save to your private account.' : ' Cloud sync is off — dreams stay on this device.'}` : '';
+    list.querySelectorAll('[data-dream-delete]').forEach((button) => button.addEventListener('click', async () => {
       const dreamsNow = loadDreams();
-      dreamsNow.splice(Number(button.dataset.dreamDelete), 1);
+      const [removed] = dreamsNow.splice(Number(button.dataset.dreamDelete), 1);
       try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreamsNow)); } catch {}
+      if (removed?.client_id) await deleteDreamFromCloud(removed.client_id);
       render();
     }));
   };
-  form.addEventListener('submit', (event) => {
+  form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const textValue = String(data.get('dream') || '').trim();
     if (!textValue) return;
-    const dreams = [{ text: textValue, mood: String(data.get('mood') || 'Curious'), date: new Date().toISOString() }, ...loadDreams()].slice(0, 50);
+    const cloudWanted = consentBox ? consentBox.checked : journalCloudConsent();
+    setJournalCloudConsent(cloudWanted);
+    const entry = { client_id: newClientId(), text: textValue, mood: String(data.get('mood') || 'Curious'), date: new Date().toISOString() };
+    const dreams = [entry, ...loadDreams()].slice(0, 50);
     try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreams)); } catch { if (status) status.textContent = 'Storage is unavailable on this device, so the dream could not be kept.'; return; }
-    syncDreamToCloud(dreams[0]);
     form.reset();
+    if (consentBox) consentBox.checked = cloudWanted;
     render();
+    if (cloudWanted) {
+      const saved = await syncDreamToCloud(entry);
+      if (status) status.textContent = saved ? 'Saved on this device and in your private cloud journal.' : 'Saved on this device. Cloud save needs sign-in — sign in on the account page with this box ticked to sync.';
+      render();
+    }
   });
   render();
 };
@@ -730,6 +816,17 @@ const saveEnquiry = (entry) => {
   try { localStorage.setItem(ENQUIRY_KEY, JSON.stringify([{ ...entry, date: new Date().toISOString() }, ...loadEnquiries()].slice(0, 20))); } catch {}
 };
 
+const zonedTimeToUtcIso = (dateStr, timeStr, timeZone) => {
+  try {
+    const [y, mo, d] = dateStr.split('-').map(Number);
+    const [hh, mm] = (timeStr || '09:00').split(':').map(Number);
+    const guess = Date.UTC(y, mo - 1, d, hh || 0, mm || 0);
+    const parts = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).formatToParts(new Date(guess));
+    const map = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+    const asUtc = Date.UTC(Number(map.year), Number(map.month) - 1, Number(map.day), Number(map.hour) % 24, Number(map.minute), Number(map.second));
+    return new Date(guess + (guess - asUtc)).toISOString();
+  } catch { return null; }
+};
 const bindBookingForm = () => {
   const form = document.querySelector('[data-booking-form]');
   if (!form || form.dataset.bound) return;
@@ -737,36 +834,89 @@ const bindBookingForm = () => {
   const requested = new URLSearchParams(window.location.search).get('service');
   const select = form.querySelector('select[name="service"]');
   if (requested && select && [...select.options].some((option) => option.value === requested)) select.value = requested;
+  const tzSelect = form.querySelector('select[name="timezone"]');
+  const detectedTz = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Africa/Johannesburg'; } catch { return 'Africa/Johannesburg'; } })();
+  if (tzSelect) {
+    if (![...tzSelect.options].some((option) => option.value === detectedTz)) {
+      const option = document.createElement('option'); option.value = detectedTz; option.textContent = `${detectedTz} (your device)`; tzSelect.appendChild(option);
+    }
+    tzSelect.value = detectedTz;
+  }
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     const data = new FormData(form);
     const get = (key) => String(data.get(key) || '').trim();
+    const status = form.querySelector('[data-form-status]');
+    const setStatus = (text) => { if (status) status.textContent = text; };
     const serviceTitle = select?.selectedOptions?.[0]?.textContent?.trim() || get('service') || 'Guidance';
+    const dateValue = get('date');
+    const clockValue = get('clocktime');
+    const timeZone = get('timezone') || detectedTz;
+    if (dateValue) {
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      if (new Date(`${dateValue}T00:00:00`).getTime() < today.getTime()) { setStatus('That date is in the past — please choose a future date, or leave the date open and we will suggest times.'); return; }
+    }
+    const startsAt = dateValue && clockValue ? zonedTimeToUtcIso(dateValue, clockValue, timeZone) : null;
+    const practitionerSelect = form.querySelector('select[name="practitioner"]');
+    const practitionerValue = practitionerSelect?.value || '';
+    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(practitionerValue);
+    const practitionerPreference = isUuid ? null : (practitionerSelect?.selectedOptions?.[0]?.textContent?.trim() || get('practitioner') || null);
     const lines = [
-      'Hello Ancestral Path, I would like to make a booking enquiry.',
+      'Hello AZAN, I would like to make a booking enquiry.',
       `Service: ${serviceTitle}`,
-      get('practitioner') ? `Practitioner preference: ${get('practitioner')}` : '',
+      practitionerPreference ? `Practitioner preference: ${practitionerPreference}` : (isUuid ? `Practitioner preference: ${practitionerSelect?.selectedOptions?.[0]?.textContent?.trim()}` : ''),
       get('delivery') ? `Delivery preference: ${get('delivery')}` : '',
-      get('date') ? `Preferred date: ${get('date')}` : '',
-      get('time') ? `Preferred time: ${get('time')}` : '',
-      get('timezone') ? `Time zone: ${get('timezone')}` : '',
+      dateValue ? `Preferred date: ${dateValue}` : '',
+      clockValue ? `Preferred time: ${clockValue} (${timeZone})` : (get('time') ? `Preferred time: ${get('time')} (${timeZone})` : ''),
       get('name') ? `My name is ${get('name')}.` : '',
       get('message') ? `About my question: ${get('message')}` : '',
       'I understand this is an enquiry, not a confirmed booking, and no payment is taken on the website. Please confirm availability, practitioner, delivery, price and terms with me.'
     ].filter(Boolean);
     let cloudSaved = false;
     if (supabaseConfigured) {
-      const sessionNow = loadSupabaseSession();
+      const sessionNow = await ensureFreshSession();
       try {
-        await supabaseRequest('/rest/v1/bookings', { method: 'POST', accessToken: sessionNow?.access_token, body: { service_slug: select?.value || serviceTitle, customer_id: sessionNow?.user?.id || null, guest_name: get('name') || null, delivery_mode: get('delivery') === 'Online' ? 'online' : get('delivery') === 'In-person' ? 'in-person' : null, starts_at: get('date') ? new Date(`${get('date')}T09:00:00`).toISOString() : null, time_zone: get('timezone') || 'Africa/Johannesburg', notes: lines.join('\n\n'), status: 'enquiry' } });
+        await supabaseRequest('/rest/v1/bookings', {
+          method: 'POST', accessToken: sessionNow?.access_token,
+          body: {
+            service_slug: select?.value || serviceTitle,
+            customer_id: sessionNow?.user?.id || null,
+            guest_name: get('name') || null,
+            delivery_mode: get('delivery') === 'Online' ? 'online' : get('delivery') === 'In-person' ? 'in-person' : null,
+            practitioner_id: isUuid ? practitionerValue : null,
+            practitioner_preference: practitionerPreference,
+            starts_at: startsAt,
+            preferred_date: dateValue || null,
+            preferred_time: clockValue || get('time') || null,
+            time_zone: timeZone,
+            consent_granted: true,
+            notes: lines.join('\n\n'),
+            status: 'enquiry'
+          }
+        });
         cloudSaved = true;
+        if (sessionNow?.user?.id) {
+          try { await supabaseRequest('/rest/v1/consents', { method: 'POST', accessToken: sessionNow.access_token, body: { customer_id: sessionNow.user.id, purpose: 'booking_enquiry', granted: true } }); } catch {}
+        }
       } catch {}
     }
     saveEnquiry({ service: serviceTitle, status: cloudSaved ? 'Booking enquiry saved to your cloud account + WhatsApp ready' : 'Booking enquiry prepared — not yet confirmed' });
-    const status = form.querySelector('[data-form-status]');
-    if (status) status.textContent = `Your booking enquiry is ready in WhatsApp — and saved in Your private space${cloudSaved ? ' and your private cloud account' : ''} on this device. Nothing is confirmed or charged until Azan agrees the details with you.`;
+    setStatus(`Your booking enquiry is ready in WhatsApp${cloudSaved ? ' and saved in your private cloud account' : ''} and on this device. This is an enquiry, not a confirmed booking — nothing is confirmed or charged until AZAN agrees availability, practitioner, delivery, price and terms with you.`);
     window.open('https://wa.me/27732552543?text=' + encodeURIComponent(lines.join('\n\n')), '_blank', 'noopener,noreferrer');
   });
+};
+const bindBookingPractitioners = () => {
+  const select = document.querySelector('select[name="practitioner"]');
+  if (!select || select.dataset.liveBound || !supabaseConfigured) return;
+  select.dataset.liveBound = 'true';
+  supabaseRequest('/rest/v1/practitioners?select=id,display_name&profile_status=eq.published&public_consent=eq.true&order=display_name')
+    .then((rows) => {
+      if (!Array.isArray(rows) || !rows.length) return;
+      rows.forEach((row) => { const option = document.createElement('option'); option.value = row.id; option.textContent = row.display_name || 'Verified practitioner'; select.appendChild(option); });
+      const note = document.querySelector('[data-booking-practitioner-note]');
+      if (note) note.textContent = 'Verified practitioners with published profiles are listed. You may also leave “No preference”.';
+    })
+    .catch(() => {});
 };
 
 const bindCultureSearch = () => {
@@ -820,9 +970,11 @@ const bindAccountTools = () => {
     setStatus('Your private journal has been downloaded from this device.');
   });
   root.querySelector('[data-account-clear-dreams]')?.addEventListener('click', () => {
+    const removedDreams = loadDreams();
     try { localStorage.removeItem(DREAM_KEY); } catch {}
+    removedDreams.forEach((dream) => { if (dream.client_id) deleteDreamFromCloud(dream.client_id); });
     render();
-    setStatus('Dream journal deleted from this device.');
+    setStatus('Dream journal deleted from this device. Cloud copies (where sync was on) were deleted too. Use “Delete my cloud journal” in the account panel to be certain.');
   });
   root.querySelector('[data-account-clear-enquiries]')?.addEventListener('click', () => {
     try { localStorage.removeItem(ENQUIRY_KEY); } catch {}
@@ -853,38 +1005,113 @@ const supabaseConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
 const SUPABASE_SESSION_KEY = 'azan-supabase-session';
 const loadSupabaseSession = () => { try { return JSON.parse(localStorage.getItem(SUPABASE_SESSION_KEY) || 'null'); } catch { return null; } };
 const saveSupabaseSession = (session) => { try { session ? localStorage.setItem(SUPABASE_SESSION_KEY, JSON.stringify(session)) : localStorage.removeItem(SUPABASE_SESSION_KEY); } catch {} };
-const supabaseRequest = async (path, { method = 'GET', body, accessToken } = {}) => {
+let refreshInFlight = null;
+const refreshSupabaseSession = () => {
+  if (refreshInFlight) return refreshInFlight;
+  refreshInFlight = (async () => {
+    const session = loadSupabaseSession();
+    if (!supabaseConfigured || !session?.refresh_token) return null;
+    try {
+      const response = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=refresh_token`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: session.refresh_token })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok || !data.access_token) throw new Error('Session refresh failed');
+      const next = {
+        access_token: data.access_token,
+        refresh_token: data.refresh_token || session.refresh_token,
+        expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+        user: { id: data.user?.id || session.user?.id, email: data.user?.email || session.user?.email }
+      };
+      saveSupabaseSession(next);
+      return next;
+    } catch {
+      saveSupabaseSession(null);
+      window.dispatchEvent(new CustomEvent('azan-session-expired'));
+      return null;
+    } finally { refreshInFlight = null; }
+  })();
+  return refreshInFlight;
+};
+const ensureFreshSession = async () => {
+  const session = loadSupabaseSession();
+  if (!session?.refresh_token) return session;
+  const expiresMs = session.expires_at ? session.expires_at * 1000 : 0;
+  if (expiresMs && expiresMs > Date.now() + 60000) return session;
+  return (await refreshSupabaseSession()) || loadSupabaseSession();
+};
+const signOutSupabase = async () => {
+  const session = loadSupabaseSession();
+  if (supabaseConfigured && session?.access_token) {
+    try {
+      await fetch(`${SUPABASE_URL}/auth/v1/logout`, {
+        method: 'POST',
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${session.access_token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({})
+      });
+    } catch {}
+  }
+  saveSupabaseSession(null);
+};
+const supabaseRequest = async (path, { method = 'GET', body, accessToken, prefer, _retried } = {}) => {
+  let token = accessToken;
+  if (path.startsWith('/rest')) {
+    const fresh = accessToken ? await ensureFreshSession() : null;
+    token = fresh?.access_token || token || SUPABASE_ANON_KEY;
+  }
   const response = await fetch(`${SUPABASE_URL}${path}`, {
     method,
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${accessToken || SUPABASE_ANON_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json', Prefer: prefer || 'return=minimal' },
     body: body ? JSON.stringify(body) : undefined
   });
+  if (response.status === 401 && !_retried && path.startsWith('/rest') && loadSupabaseSession()?.refresh_token) {
+    const refreshed = await refreshSupabaseSession();
+    if (refreshed?.access_token) return supabaseRequest(path, { method, body, prefer, _retried: true });
+  }
   if (!response.ok) throw new Error(`Supabase request failed (${response.status})`);
   if (response.status === 204) return null;
   const text = await response.text();
   return text ? JSON.parse(text) : null;
 };
-const supabaseAuth = async (endpoint, body) => {
+const supabaseAuth = async (endpoint, body, method = 'POST') => {
+  const session = loadSupabaseSession();
   const response = await fetch(`${SUPABASE_URL}/auth/v1/${endpoint}`, {
-    method: 'POST',
-    headers: { apikey: SUPABASE_ANON_KEY, 'Content-Type': 'application/json' },
+    method,
+    headers: { apikey: SUPABASE_ANON_KEY, ...(session?.access_token ? { Authorization: `Bearer ${session.access_token}` } : {}), 'Content-Type': 'application/json' },
     body: JSON.stringify(body)
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error_description || data.msg || data.message || `Authentication failed (${response.status})`);
   return data;
 };
+// Dream journal cloud sync is OPT-IN only. A dream reaches Supabase only when
+// the user ticked the explicit cloud-consent box and is signed in. Entries
+// carry a stable client_id and upsert, so re-syncing never creates duplicates.
+const JOURNAL_CONSENT_KEY = 'azan-journal-cloud-consent';
+const journalCloudConsent = () => { try { return localStorage.getItem(JOURNAL_CONSENT_KEY) === 'true'; } catch { return false; } };
+const setJournalCloudConsent = (value) => { try { localStorage.setItem(JOURNAL_CONSENT_KEY, String(Boolean(value))); } catch {} };
+const newClientId = () => (window.crypto?.randomUUID ? window.crypto.randomUUID() : `dream-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
 const syncDreamToCloud = async (dream) => {
-  const session = loadSupabaseSession();
-  if (!supabaseConfigured || !session?.user?.id || !dream) return;
+  if (!supabaseConfigured || !dream || !journalCloudConsent()) return false;
+  const session = await ensureFreshSession();
+  if (!session?.user?.id) return false;
+  if (!dream.client_id) dream.client_id = newClientId();
   try {
-    await supabaseRequest('/rest/v1/journal_entries', {
-      method: 'POST', accessToken: session.access_token,
-      body: { user_id: session.user.id, kind: 'dream', mood: dream.mood || 'Curious', body: dream.text, entry_date: dream.date || new Date().toISOString() }
+    await supabaseRequest('/rest/v1/journal_entries?on_conflict=user_id,client_id', {
+      method: 'POST', accessToken: session.access_token, prefer: 'resolution=merge-duplicates,return=minimal',
+      body: { user_id: session.user.id, client_id: dream.client_id, kind: 'dream', mood: dream.mood || 'Curious', body: dream.text, entry_date: dream.date || new Date().toISOString() }
     });
-  } catch {}
+    return true;
+  } catch { return false; }
 };
-
+const deleteDreamFromCloud = async (clientId) => {
+  if (!supabaseConfigured || !clientId || !journalCloudConsent()) return;
+  const session = await ensureFreshSession();
+  if (!session?.user?.id) return;
+  try { await supabaseRequest(`/rest/v1/journal_entries?user_id=eq.${session.user.id}&client_id=eq.${encodeURIComponent(clientId)}`, { method: 'DELETE', accessToken: session.access_token }); } catch {}
+};
 
 let supabaseGuides = [];
 const FAVOURITE_KEY = 'azan-favourites';
@@ -1024,12 +1251,13 @@ const bindSupabaseAccount = () => {
   });
   const finishAuth = (data, fallback) => {
     if (data.access_token && data.user) {
-      saveSupabaseSession({ access_token: data.access_token, refresh_token: data.refresh_token, user: { id: data.user.id, email: data.user.email } });
+      saveSupabaseSession({ access_token: data.access_token, refresh_token: data.refresh_token, expires_at: data.expires_at || Math.floor(Date.now() / 1000) + (data.expires_in || 3600), user: { id: data.user.id, email: data.user.email } });
       setStatus('Welcome to your private Azan space. You can now sync your journal to the cloud.');
     } else {
       setStatus(fallback);
     }
     renderState();
+    bindAccountDashboard();
   };
   root.querySelector('[data-auth-action="signup"]')?.addEventListener('click', async () => {
     if (!supabaseConfigured) return;
@@ -1049,51 +1277,568 @@ const bindSupabaseAccount = () => {
       finishAuth(data, 'Signed in.');
     } catch (error) { setStatus(error.message); }
   });
-  signOutButton?.addEventListener('click', () => {
-    saveSupabaseSession(null);
-    setStatus('Signed out. Your on-device journal stays on this device.');
+  signOutButton?.addEventListener('click', async () => {
+    await signOutSupabase();
+    setStatus('Signed out securely. Your on-device journal stays on this device; cloud copies remain in your account until you delete them.');
     renderState();
+    bindAccountDashboard();
   });
   root.querySelector('[data-cloud-sync]')?.addEventListener('click', async () => {
-    const session = loadSupabaseSession();
+    const consentBox = root.querySelector('[data-cloud-consent]');
+    if (consentBox?.checked) setJournalCloudConsent(true);
+    if (!journalCloudConsent()) { setStatus('Cloud journal sync is off. Tick the optional “allow my dream journal to sync” box first — dreams never leave this device without your tick.'); return; }
+    const session = await ensureFreshSession();
     if (!session?.user?.id) { setStatus('Sign in first, then sync your journal.'); return; }
     const dreams = loadDreams();
     if (!dreams.length) { setStatus('No local dreams to sync yet — write one in the dream journal first.'); return; }
+    let changed = false;
+    dreams.forEach((dream) => { if (!dream.client_id) { dream.client_id = newClientId(); changed = true; } });
+    if (changed) { try { localStorage.setItem(DREAM_KEY, JSON.stringify(dreams)); } catch {} }
     let saved = 0;
-    for (const dream of dreams) {
-      try {
-        await supabaseRequest('/rest/v1/journal_entries', {
-          method: 'POST', accessToken: session.access_token,
-          body: { user_id: session.user.id, kind: 'dream', mood: dream.mood || 'Curious', body: dream.text, entry_date: dream.date || new Date().toISOString() }
-        });
-        saved += 1;
-      } catch {}
-    }
-    setStatus(`Synced ${saved} of ${dreams.length} dreams to your private cloud journal.`);
+    for (const dream of dreams) { if (await syncDreamToCloud(dream)) saved += 1; }
+    setStatus(`Synced ${saved} of ${dreams.length} dreams to your private cloud journal (no duplicates — re-syncing is safe). Deleting a dream on this device also deletes its cloud copy.`);
   });
   root.querySelector('[data-cloud-load]')?.addEventListener('click', async () => {
-    const session = loadSupabaseSession();
+    const session = await ensureFreshSession();
     const list = root.querySelector('[data-cloud-journal]');
     if (!session?.user?.id) { setStatus('Sign in first to load your cloud journal.'); return; }
     try {
-      const rows = await supabaseRequest(`/rest/v1/journal_entries?user_id=eq.${session.user.id}&order=entry_date.desc&limit=20`, { accessToken: session.access_token });
-      if (list) list.innerHTML = (rows || []).length
-        ? rows.map((row) => `<li><strong>${escapeHtml(row.mood || 'Dream')}</strong><span>${escapeHtml(new Date(row.entry_date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><p>${escapeHtml(row.body)}</p></li>`).join('')
-        : '<li class="account-empty">No cloud journal entries yet. Sync your local journal to copy them up.</li>';
-      setStatus('Cloud journal loaded — visible only to you.');
+      const rows = await supabaseRequest(`/rest/v1/journal_entries?user_id=eq.${session.user.id}&order=entry_date.desc&limit=50`, { accessToken: session.access_token });
+      const safeRows = Array.isArray(rows) ? rows : [];
+      const local = loadDreams();
+      const known = new Set(local.map((dream) => dream.client_id).filter(Boolean));
+      const merged = [...safeRows.filter((row) => row.client_id && !known.has(row.client_id)).map((row) => ({ client_id: row.client_id, text: row.body, mood: row.mood || 'Curious', date: row.entry_date })), ...local].slice(0, 50);
+      try { localStorage.setItem(DREAM_KEY, JSON.stringify(merged)); } catch {}
+      if (list) list.innerHTML = safeRows.length
+        ? safeRows.map((row) => `<li><strong>${escapeHtml(row.mood || 'Dream')}</strong><span>${escapeHtml(new Date(row.entry_date).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span><p>${escapeHtml(row.body)}</p></li>`).join('')
+        : '<li class="account-empty">No cloud journal entries yet. Tick the cloud-sync box and sync to copy this device’s dreams up.</li>';
+      setStatus(`Cloud journal loaded (${safeRows.length} entries) and merged into this device without duplicates. Visible only to you.`);
     } catch { setStatus('Could not load your cloud journal right now. Your on-device journal is unaffected.'); }
   });
-  root.querySelector('[data-cloud-bookings-btn]')?.addEventListener('click', async () => {
-    const session = loadSupabaseSession();
+  const renderCloudBookings = async () => {
+    const session = await ensureFreshSession();
     const list = root.querySelector('[data-cloud-bookings]');
-    if (!session?.user?.id) { setStatus('Sign in first to see your cloud booking enquiries.'); return; }
+    if (!session?.user?.id || !list) return;
     try {
       const rows = await supabaseRequest(`/rest/v1/bookings?customer_id=eq.${session.user.id}&order=created_at.desc&limit=20`, { accessToken: session.access_token });
-      if (list) list.innerHTML = (rows || []).length ? rows.map((row) => `<li><strong>${escapeHtml(row.service_slug || 'Guidance')}</strong><span>${escapeHtml(row.status)} · ${escapeHtml(new Date(row.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}</span></li>`).join('') : '<li class="account-empty">No cloud bookings yet. Enquiries you send while signed in will appear here.</li>';
-      setStatus('Cloud bookings loaded — visible only to you.');
+      list.innerHTML = (rows || []).length ? rows.map((row) => {
+        const when = row.starts_at ? new Date(row.starts_at).toLocaleString('en-ZA', { dateStyle: 'medium', timeStyle: 'short', timeZone: row.time_zone || undefined }) : (row.preferred_date ? `${escapeHtml(row.preferred_date)}${row.preferred_time ? ` · ${escapeHtml(row.preferred_time)}` : ''} (preferred)` : 'Date to agree');
+        const canChange = !['completed', 'cancelled', 'refunded', 'no_show'].includes(row.status);
+        return `<li><strong>${escapeHtml(row.service_slug || 'Guidance')}</strong><span>${escapeHtml(row.status.replaceAll('_', ' '))} · ${escapeHtml(when)}</span>${canChange ? `<span class="account-actions"><button class="text-button" type="button" data-booking-reschedule="${row.id}">Reschedule</button><button class="text-button" type="button" data-booking-cancel="${row.id}">Cancel</button></span>` : ''}</li>`;
+      }).join('') : '<li class="account-empty">No cloud bookings yet. Send a booking enquiry while signed in and it will appear here.</li>';
     } catch { setStatus('Could not load cloud bookings right now. Your WhatsApp thread remains the record.'); }
+  };
+  root.querySelector('[data-cloud-bookings-btn]')?.addEventListener('click', async () => {
+    const session = await ensureFreshSession();
+    if (!session?.user?.id) { setStatus('Sign in first to see your cloud booking enquiries.'); return; }
+    await renderCloudBookings();
+    setStatus('Cloud bookings loaded — visible only to you. Enquiries are not confirmed bookings until AZAN agrees details with you.');
   });
+  root.querySelector('[data-cloud-bookings]')?.addEventListener('click', async (event) => {
+    const session = await ensureFreshSession();
+    if (!session?.user?.id) return;
+    const cancelId = event.target.closest('[data-booking-cancel]')?.dataset.bookingCancel;
+    const rescheduleId = event.target.closest('[data-booking-reschedule]')?.dataset.bookingReschedule;
+    try {
+      if (cancelId) {
+        await supabaseRequest(`/rest/v1/bookings?id=eq.${cancelId}&customer_id=eq.${session.user.id}`, { method: 'PATCH', accessToken: session.access_token, body: { status: 'cancel_requested', cancelled_at: new Date().toISOString() } });
+        setStatus('Cancellation requested — AZAN will confirm with you. Nothing is charged for enquiries.');
+      } else if (rescheduleId) {
+        const dateValue = root.querySelector('[data-reschedule-date]')?.value || '';
+        const timeValue = root.querySelector('[data-reschedule-time]')?.value || '';
+        if (!dateValue) { setStatus('Pick a new date above first, then tap Reschedule on the booking.'); return; }
+        await supabaseRequest(`/rest/v1/bookings?id=eq.${rescheduleId}&customer_id=eq.${session.user.id}`, { method: 'PATCH', accessToken: session.access_token, body: { preferred_date: dateValue, preferred_time: timeValue || null, reschedule_requested_at: new Date().toISOString() } });
+        setStatus('Reschedule requested — AZAN will confirm the new time with you.');
+      } else return;
+      await renderCloudBookings();
+    } catch { setStatus('That change could not be saved right now. Please use WhatsApp so we can help directly.'); }
+  });
+  const consentBox = root.querySelector('[data-cloud-consent]');
+  if (consentBox) {
+    consentBox.checked = journalCloudConsent();
+    consentBox.addEventListener('change', () => {
+      setJournalCloudConsent(consentBox.checked);
+      setStatus(consentBox.checked ? 'Cloud journal sync is ON: new dreams will also save to your private account while signed in. Turn this off any time.' : 'Cloud journal sync is OFF: dreams stay on this device. Existing cloud copies remain until you delete them below.');
+    });
+  }
+  root.querySelector('[data-cloud-journal-delete]')?.addEventListener('click', async () => {
+    const session = await ensureFreshSession();
+    if (!session?.user?.id) { setStatus('Sign in first to delete your cloud journal.'); return; }
+    if (!window.confirm('Delete ALL your cloud journal entries? This cannot be undone. Your on-device journal stays.')) return;
+    try {
+      await supabaseRequest(`/rest/v1/journal_entries?user_id=eq.${session.user.id}`, { method: 'DELETE', accessToken: session.access_token });
+      setJournalCloudConsent(false);
+      if (consentBox) consentBox.checked = false;
+      const list = root.querySelector('[data-cloud-journal]');
+      if (list) list.innerHTML = '<li class="account-empty">Cloud journal deleted.</li>';
+      setStatus('Your cloud journal has been deleted. On-device dreams were not touched.');
+    } catch { setStatus('Cloud journal could not be deleted right now — please try again or contact support.'); }
+  });
+  window.addEventListener('azan-session-expired', () => {
+    if (!root.isConnected) return;
+    renderState();
+    setStatus('Your session expired and you were signed out securely. Sign in again to continue — your on-device journal is unaffected.');
+  });
+  root.querySelector('[data-auth-action="recover"]')?.addEventListener('click', async () => {
+    const { email } = credentials();
+    if (!email) { setStatus('Enter your email above, then tap “Forgot password?” again.'); return; }
+    try {
+      await supabaseAuth('recover', { email, options: { emailRedirectTo: `${window.location.origin}${routeHref('/account')}` } });
+      setStatus('Password reset email sent. Open the link in that email, then choose a new password here.');
+    } catch (error) { setStatus(error.message); }
+  });
+  root.querySelector('[data-auth-action="setpassword"]')?.addEventListener('click', async () => {
+    const { password } = credentials();
+    if (password.length < 6) { setStatus('Enter a new password of at least 6 characters above.'); return; }
+    try {
+      await supabaseAuth('user', { password }, 'PUT');
+      root.querySelector('[data-auth-action="setpassword"]').hidden = true;
+      setStatus('Password updated. Welcome back.');
+      renderState();
+    } catch (error) { setStatus(error.message); }
+  });
+  (async () => {
+    const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+    if (!hash.get('access_token') || !hash.get('refresh_token')) return;
+    saveSupabaseSession({ access_token: hash.get('access_token'), refresh_token: hash.get('refresh_token'), expires_at: Number(hash.get('expires_at')) || undefined, user: { id: '', email: '' } });
+    try {
+      const userResponse = await fetch(`${SUPABASE_URL}/auth/v1/user`, { headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${hash.get('access_token')}` } });
+      const user = await userResponse.json().catch(() => ({}));
+      if (user?.id) saveSupabaseSession({ access_token: hash.get('access_token'), refresh_token: hash.get('refresh_token'), expires_at: Number(hash.get('expires_at')) || undefined, user: { id: user.id, email: user.email } });
+    } catch {}
+    window.history.replaceState({}, '', window.location.pathname + window.location.search);
+    if (hash.get('type') === 'recovery') {
+      const setPasswordButton = root.querySelector('[data-auth-action="setpassword"]');
+      if (setPasswordButton) setPasswordButton.hidden = false;
+      setStatus('Reset link accepted. Enter a new password above, then tap “Set new password”.');
+    }
+    renderState();
+    bindAccountDashboard();
+  })();
   renderState();
+};
+
+
+/* ── Account dashboard: profile & preferences, support, reviews,
+   consultation summaries and the practitioner space. ── */
+const submitSupportRequest = async (form) => {
+  const data = new FormData(form);
+  const statusEl = form.querySelector('[data-support-status]');
+  const setStatus = (text) => { if (statusEl) statusEl.textContent = text; };
+  if (String(data.get('website') || '').trim()) return; // honeypot
+  const kind = String(data.get('kind') || 'support');
+  const subject = String(data.get('subject') || '').trim();
+  const message = String(data.get('message') || '').trim();
+  if (!subject || !message) { setStatus('Please add a subject and message.'); return; }
+  if (!supabaseConfigured) { setStatus('Private requests connect in the cloud deployment. For now, please use WhatsApp: +27 73 255 2543.'); return; }
+  const session = await ensureFreshSession().catch(() => null);
+  const email = session?.user?.email || String(data.get('email') || '').trim();
+  if (!session?.user?.id && !email) { setStatus('Please add your email so support can reply.'); return; }
+  try {
+    await supabaseRequest('/rest/v1/support_requests', {
+      method: 'POST', accessToken: session?.access_token || SUPABASE_ANON_KEY,
+      body: { user_id: session?.user?.id || null, contact_email: email || null, kind, subject, message, status: 'open' }
+    });
+    if (kind === 'deletion' && session?.user?.id) {
+      try { await supabaseRequest(`/rest/v1/profiles?id=eq.${session.user.id}`, { method: 'PATCH', accessToken: session.access_token, body: { deletion_requested_at: new Date().toISOString() } }); } catch {}
+    }
+    form.reset();
+    setStatus(kind === 'deletion' ? 'Deletion request received. AZAN will verify your identity, then delete your account data and confirm when done.' : 'Request sent privately to the AZAN support queue. We aim to acknowledge within one business day.');
+  } catch { setStatus('That request could not be sent right now. Please use WhatsApp (+27 73 255 2543) so we can help directly.'); }
+};
+const bindSupportForm = () => {
+  document.querySelectorAll('[data-support-form]').forEach((form) => {
+    if (form.dataset.supportBound) return;
+    form.dataset.supportBound = 'true';
+    form.addEventListener('submit', (event) => { event.preventDefault(); submitSupportRequest(form); });
+  });
+};
+const renderPractitionerSpace = async (root, session) => {
+  const body = root.querySelector('[data-practitioner-space-body]');
+  if (!body) return;
+  if (!session?.user?.id) {
+    body.innerHTML = '<p>Sign in to apply to practise with AZAN or manage assigned consultations. Verification includes identity, qualifications/experience, service knowledge and agreement to the code of conduct.</p>';
+    return;
+  }
+  let record = null;
+  try {
+    const rows = await supabaseRequest(`/rest/v1/practitioners?user_id=eq.${session.user.id}&limit=1`, { accessToken: session.access_token });
+    record = Array.isArray(rows) ? rows[0] : null;
+  } catch {}
+  if (!record) {
+    body.innerHTML = `<p>No practitioner application found for your account yet. Applications are reviewed by the practitioner manager: identity, qualifications/training, experience, tradition knowledge, references where appropriate, and agreement to AZAN's practitioner code of conduct. Nothing publishes without verification and your consent.</p>
+    <form data-practitioner-apply>
+      <label>Professional / public name <input name="display_name" type="text" required /></label>
+      <label>Tradition / area of practice <input name="tradition" type="text" placeholder="e.g. Dream reflection, ancestral remembrance" /></label>
+      <label>Experience (years) <input name="experience_years" type="number" min="0" max="70" /></label>
+      <label>Training & qualifications <textarea name="training" rows="2"></textarea></label>
+      <label>Languages spoken (comma-separated) <input name="languages" type="text" placeholder="English, isiZulu, Sesotho" /></label>
+      <label>Region / service area <input name="region" type="text" /></label>
+      <label>Biography <textarea name="bio" rows="3"></textarea></label>
+      <label class="consent-check"><input type="checkbox" name="conduct" required /> I agree to AZAN's practitioner code of conduct: no fear-based selling, no promised outcomes, no medical/psychological diagnosis, confidentiality, and safeguarding duties.</label>
+      <button class="gold-button inline-button" type="submit"><span>Submit application for verification</span></button>
+      <p class="form-status" data-practitioner-status role="status" aria-live="polite"></p>
+    </form>`;
+    body.querySelector('[data-practitioner-apply]')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const data = new FormData(event.currentTarget);
+      const statusEl = body.querySelector('[data-practitioner-status]');
+      const toList = (value) => String(value || '').split(',').map((item) => item.trim()).filter(Boolean);
+      try {
+        await supabaseRequest('/rest/v1/practitioners', {
+          method: 'POST', accessToken: session.access_token,
+          body: {
+            user_id: session.user.id, email: session.user.email,
+            display_name: String(data.get('display_name') || '').trim(),
+            tradition: String(data.get('tradition') || '').trim() || null,
+            experience_years: Number(data.get('experience_years')) || null,
+            training: String(data.get('training') || '').trim() || null,
+            languages: toList(data.get('languages')),
+            region: String(data.get('region') || '').trim() || null,
+            bio: String(data.get('bio') || '').trim() || null,
+            profile_status: 'verification_pending', public_consent: false
+          }
+        });
+        if (statusEl) statusEl.textContent = 'Application submitted for verification. AZAN will contact you about identity and experience checks.';
+        renderPractitionerSpace(root, session);
+      } catch { if (statusEl) statusEl.textContent = 'Application could not be saved right now — please try again or contact support.'; }
+    });
+    return;
+  }
+  let bookings = [];
+  let availability = [];
+  try { bookings = await supabaseRequest(`/rest/v1/bookings?practitioner_id=eq.${record.id}&order=created_at.desc&limit=20`, { accessToken: session.access_token }) || []; } catch {}
+  try { availability = await supabaseRequest(`/rest/v1/practitioner_availability?practitioner_id=eq.${record.id}&order=weekday,start_time`, { accessToken: session.access_token }) || []; } catch {}
+  const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  body.innerHTML = `<p><strong>${escapeHtml(record.display_name || 'Practitioner')}</strong> · status: <span class="status-chip">${escapeHtml(record.profile_status.replaceAll('_', ' '))}</span>${record.verification_notes ? `<br />Verification note: ${escapeHtml(record.verification_notes)}` : ''}</p>
+    <h3>Assigned consultations</h3>
+    ${bookings.length ? bookings.map((booking) => `<div class="admin-row" data-practitioner-booking="${booking.id}">
+      <strong>${escapeHtml(booking.service_slug || 'Guidance')}</strong><span>${escapeHtml(booking.status.replaceAll('_', ' '))} · ${escapeHtml(booking.starts_at ? new Date(booking.starts_at).toLocaleString('en-ZA') : (booking.preferred_date || 'date to agree'))}</span>
+      <label>Status <select name="status">${['awaiting_confirmation', 'confirmed', 'rescheduled', 'completed', 'no_show'].map((st) => `<option ${st === booking.status ? 'selected' : ''}>${st}</option>`).join('')}</select></label>
+      <button class="text-button" type="button" data-practitioner-booking-save>Save status</button>
+      <label>Private session notes <textarea name="notes" rows="2" placeholder="Private — visible only to you and AZAN practitioner management"></textarea></label>
+      <label class="consent-check"><input type="checkbox" name="safety" /> Flag a safety concern</label>
+      <button class="text-button" type="button" data-practitioner-note-save>Save private note</button>
+      <label>Customer summary (shared with the customer) <textarea name="summary" rows="2"></textarea></label>
+      <label>Follow-up date <input name="follow_up_at" type="datetime-local" /></label>
+      <button class="text-button" type="button" data-practitioner-summary-save>Save summary</button>
+      <p class="form-status" data-practitioner-row-status role="status" aria-live="polite"></p>
+    </div>`).join('') : '<p class="account-empty">No assigned consultations yet. AZAN admin assigns bookings after verification.</p>'}
+    <h3>Your availability</h3>
+    ${availability.length ? `<ul class="account-list">${availability.map((slot) => `<li><strong>${dayNames[slot.weekday]}</strong><span>${escapeHtml(slot.start_time)}–${escapeHtml(slot.end_time)} (${escapeHtml(slot.time_zone)})</span></li>`).join('')}</ul>` : '<p class="account-empty">No availability set yet — add your weekly windows below.</p>'}
+    <form data-availability-form>
+      <label>Day <select name="weekday">${dayNames.map((day, i) => `<option value="${i}">${day}</option>`).join('')}</select></label>
+      <label>Start <input name="start_time" type="time" required /></label>
+      <label>End <input name="end_time" type="time" required /></label>
+      <label>Time zone <input name="time_zone" type="text" value="Africa/Johannesburg" /></label>
+      <button class="outline-button" type="submit">Add availability</button>
+      <p class="form-status" data-availability-status role="status" aria-live="polite"></p>
+    </form>`;
+  body.querySelector('[data-availability-form]')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const statusEl = body.querySelector('[data-availability-status]');
+    try {
+      await supabaseRequest('/rest/v1/practitioner_availability', {
+        method: 'POST', accessToken: session.access_token,
+        body: { practitioner_id: record.id, weekday: Number(data.get('weekday')), start_time: String(data.get('start_time')), end_time: String(data.get('end_time')), time_zone: String(data.get('time_zone') || 'Africa/Johannesburg'), is_active: true }
+      });
+      renderPractitionerSpace(root, session);
+    } catch { if (statusEl) statusEl.textContent = 'Availability could not be saved — check the times and try again.'; }
+  });
+  body.querySelectorAll('[data-practitioner-booking]').forEach((row) => {
+    const bookingId = row.dataset.practitionerBooking;
+    const rowStatus = row.querySelector('[data-practitioner-row-status]');
+    row.querySelector('[data-practitioner-booking-save]')?.addEventListener('click', async () => {
+      const status = row.querySelector('[name="status"]').value;
+      try {
+        await supabaseRequest(`/rest/v1/bookings?id=eq.${bookingId}`, { method: 'PATCH', accessToken: session.access_token, body: { status, ...(status === 'completed' ? { completed_at: new Date().toISOString() } : {}) } });
+        if (rowStatus) rowStatus.textContent = `Status saved: ${status.replaceAll('_', ' ')}.`;
+      } catch { if (rowStatus) rowStatus.textContent = 'Could not save — AZAN admin may need to confirm this change.'; }
+    });
+    row.querySelector('[data-practitioner-note-save]')?.addEventListener('click', async () => {
+      const notes = row.querySelector('[name="notes"]').value.trim();
+      if (!notes) { if (rowStatus) rowStatus.textContent = 'Write the private note first.'; return; }
+      try {
+        await supabaseRequest('/rest/v1/session_notes', { method: 'POST', accessToken: session.access_token, body: { booking_id: bookingId, practitioner_id: record.id, author_id: session.user.id, private_notes: notes, safety_concern: row.querySelector('[name="safety"]').checked } });
+        row.querySelector('[name="notes"]').value = '';
+        if (rowStatus) rowStatus.textContent = 'Private note saved (strict access controls apply).';
+      } catch { if (rowStatus) rowStatus.textContent = 'Private note could not be saved right now.'; }
+    });
+    row.querySelector('[data-practitioner-summary-save]')?.addEventListener('click', async () => {
+      const summary = row.querySelector('[name="summary"]').value.trim();
+      const booking = bookings.find((item) => item.id === bookingId);
+      if (!summary || !booking?.customer_id) { if (rowStatus) rowStatus.textContent = 'Summary needs text and a linked customer account.'; return; }
+      try {
+        await supabaseRequest('/rest/v1/consultation_summaries', { method: 'POST', accessToken: session.access_token, body: { booking_id: bookingId, customer_id: booking.customer_id, practitioner_id: record.id, author_id: session.user.id, summary, follow_up_at: row.querySelector('[name="follow_up_at"]').value ? new Date(row.querySelector('[name="follow_up_at"]').value).toISOString() : null } });
+        row.querySelector('[name="summary"]').value = '';
+        if (rowStatus) rowStatus.textContent = 'Summary shared with the customer.';
+      } catch { if (rowStatus) rowStatus.textContent = 'Summary could not be saved right now.'; }
+    });
+  });
+};
+const bindAccountDashboard = () => {
+  const page = document.querySelector('[data-account-tools]');
+  if (!page) return;
+  const scope = page;
+  const load = async () => {
+    if (!supabaseConfigured) return;
+    const session = await ensureFreshSession().catch(() => null);
+    const profileForm = scope.querySelector('[data-profile-form]');
+    if (!session?.user?.id) {
+      const list = scope.querySelector('[data-summaries-list]');
+      if (list) list.innerHTML = '<li class="account-empty">Sign in to see summaries your practitioner agreed to share with you.</li>';
+      renderPractitionerSpace(scope, null);
+      return;
+    }
+    try {
+      const rows = await supabaseRequest(`/rest/v1/profiles?id=eq.${session.user.id}`, { accessToken: session.access_token });
+      const profile = Array.isArray(rows) ? rows[0] : null;
+      if (profile && profileForm && document.activeElement?.form !== profileForm) {
+        const nameInput = profileForm.querySelector('[name="display_name"]');
+        const phoneInput = profileForm.querySelector('[name="phone"]');
+        const marketingInput = profileForm.querySelector('[name="marketing"]');
+        if (nameInput) nameInput.value = profile.display_name || '';
+        if (phoneInput) phoneInput.value = profile.phone || '';
+        if (marketingInput) marketingInput.checked = Boolean(profile.marketing_consent);
+      }
+    } catch {}
+    try {
+      const summaries = await supabaseRequest(`/rest/v1/consultation_summaries?customer_id=eq.${session.user.id}&order=created_at.desc&limit=10`, { accessToken: session.access_token }) || [];
+      const list = scope.querySelector('[data-summaries-list]');
+      if (list) list.innerHTML = summaries.length
+        ? summaries.map((item) => `<li><strong>Consultation summary</strong><span>${escapeHtml(new Date(item.created_at).toLocaleDateString('en-ZA', { day: 'numeric', month: 'short', year: 'numeric' }))}${item.follow_up_at ? ` · Follow-up agreed: ${escapeHtml(new Date(item.follow_up_at).toLocaleDateString('en-ZA'))}` : ''}</span><p>${escapeHtml(item.summary)}</p></li>`).join('')
+        : '<li class="account-empty">No summaries yet. Summaries appear here after a completed consultation, only where agreed.</li>';
+    } catch {}
+    renderPractitionerSpace(scope, session);
+  };
+  if (!scope.dataset.dashboardBound) {
+    scope.dataset.dashboardBound = 'true';
+    bindSupportForm();
+    scope.querySelector('[data-profile-form]')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const statusEl = form.querySelector('[data-profile-status]');
+      const session = await ensureFreshSession().catch(() => null);
+      if (!session?.user?.id) { if (statusEl) statusEl.textContent = 'Sign in first to save your profile.'; return; }
+      const data = new FormData(form);
+      const marketing = form.querySelector('[name="marketing"]')?.checked || false;
+      try {
+        await supabaseRequest('/rest/v1/profiles?on_conflict=id', {
+          method: 'POST', accessToken: session.access_token, prefer: 'resolution=merge-duplicates,return=minimal',
+          body: { id: session.user.id, email: session.user.email, display_name: String(data.get('display_name') || '').trim() || null, phone: String(data.get('phone') || '').trim() || null, marketing_consent: marketing, updated_at: new Date().toISOString() }
+        });
+        try { await supabaseRequest('/rest/v1/consents', { method: 'POST', accessToken: session.access_token, body: { customer_id: session.user.id, purpose: 'marketing', granted: marketing, ...(marketing ? {} : { withdrawn_at: new Date().toISOString() }) } }); } catch {}
+        if (statusEl) statusEl.textContent = marketing ? 'Profile saved. Marketing messages are now opted in (essential booking messages always apply).' : 'Profile saved. Marketing messages are off.';
+      } catch { if (statusEl) statusEl.textContent = 'Profile could not be saved right now.'; }
+    });
+    scope.querySelector('[data-review-form]')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const statusEl = form.querySelector('[data-review-status]');
+      const session = await ensureFreshSession().catch(() => null);
+      if (!session?.user?.id) { if (statusEl) statusEl.textContent = 'Sign in to submit a review.'; return; }
+      const data = new FormData(form);
+      try {
+        await supabaseRequest('/rest/v1/reviews', {
+          method: 'POST', accessToken: session.access_token,
+          body: { user_id: session.user.id, rating: Number(data.get('rating')), comment: String(data.get('comment') || '').trim(), service_slug: String(data.get('service_slug') || '').trim() || null, status: 'pending' }
+        });
+        form.reset();
+        if (statusEl) statusEl.textContent = 'Thank you — your review is awaiting moderation and will publish only with your permission.';
+      } catch { if (statusEl) statusEl.textContent = 'Review could not be submitted right now.'; }
+    });
+  }
+  load();
+};
+const bindPractitionerDirectory = () => {
+  const list = document.querySelector('[data-practitioner-live-list]');
+  if (!list || list.dataset.bound) return;
+  list.dataset.bound = 'true';
+  if (!supabaseConfigured) return;
+  supabaseRequest('/rest/v1/practitioners?select=display_name,bio,tradition,languages,region,methods,delivery_modes,experience_years&profile_status=eq.published&public_consent=eq.true&order=display_name')
+    .then((rows) => {
+      if (!Array.isArray(rows) || !rows.length) {
+        list.innerHTML = '<p>No practitioner profiles are published yet. Practitioners appear here only after verification and with their consent to publish.</p>';
+        return;
+      }
+      list.innerHTML = rows.map((practitioner) => `<article class="defined-card"><div><p class="eyebrow">VERIFIED PRACTITIONER</p><h4>${escapeHtml(practitioner.display_name || '')}</h4>${practitioner.tradition ? `<p><strong>${escapeHtml(practitioner.tradition)}</strong></p>` : ''}${practitioner.bio ? `<p>${escapeHtml(practitioner.bio)}</p>` : ''}<p>${[practitioner.experience_years ? `${practitioner.experience_years} years’ experience` : '', (practitioner.languages || []).join(', '), practitioner.region || ''].filter(Boolean).map(escapeHtml).join(' · ')}</p><p class="form-notice">Services and availability are confirmed with you during booking enquiry.</p></div></article>`).join('');
+    })
+    .catch(() => { list.innerHTML = '<p>Live practitioner profiles could not be loaded right now.</p>'; });
+};
+
+/* ── Protected admin dashboard (role-gated by public.user_roles + RLS). ── */
+const ADMIN_STAFF_ROLES = ['super_admin', 'business_manager', 'booking_admin', 'finance_admin', 'practitioner_manager', 'support', 'content_editor'];
+const ADMIN_BOOKING_STATUSES = ['enquiry', 'pending', 'awaiting_confirmation', 'confirmed', 'rescheduled', 'cancel_requested', 'completed', 'cancelled', 'refund_pending', 'refunded', 'no_show'];
+const bindAdminDashboard = () => {
+  const root = document.querySelector('[data-admin-root]');
+  if (!root) return;
+  const stateEl = root.querySelector('[data-admin-state]');
+  const appEl = root.querySelector('[data-admin-app]');
+  const load = async () => {
+    if (!supabaseConfigured) { if (stateEl) stateEl.textContent = 'The protected admin dashboard connects where Supabase keys are configured. Operations continue via GitHub, WhatsApp and the Supabase dashboard meanwhile.'; return; }
+    const session = await ensureFreshSession().catch(() => null);
+    if (!session?.user?.id) { if (stateEl) stateEl.innerHTML = 'Sign in with a staff account on the <a href="/account">account page</a> to open the dashboard.'; return; }
+    let role = 'customer';
+    try {
+      const rows = await supabaseRequest(`/rest/v1/user_roles?user_id=eq.${session.user.id}`, { accessToken: session.access_token });
+      role = Array.isArray(rows) && rows[0] ? rows[0].role : 'customer';
+    } catch {}
+    if (!ADMIN_STAFF_ROLES.includes(role)) {
+      if (stateEl) stateEl.textContent = `Signed in as ${session.user.email} (role: ${role}). This area is for AZAN staff only. The owner grants roles in Supabase — see docs/SUPABASE.md (“Make yourself admin”).`;
+      return;
+    }
+    if (stateEl) stateEl.textContent = `Signed in as ${session.user.email} · role: ${role}. Financial records, private notes and security settings are role-restricted.`;
+    if (appEl) appEl.hidden = false;
+    const token = session.access_token;
+    const audit = async (action, entity, entityId, detail = {}) => {
+      try { await supabaseRequest('/rest/v1/audit_log', { method: 'POST', accessToken: token, body: { actor: session.user.id, action, entity, entity_id: String(entityId || ''), detail } }); } catch {}
+    };
+    const get = async (path) => { try { const rows = await supabaseRequest(path, { accessToken: token }); return Array.isArray(rows) ? rows : []; } catch { return []; } };
+    const [bookings, practitioners, support, reviewsPending, profiles, roles, payments, auditRows] = await Promise.all([
+      get('/rest/v1/bookings?order=created_at.desc&limit=100&select=id,service_slug,customer_id,guest_name,status,preferred_date,preferred_time,starts_at,time_zone,practitioner_id,delivery_mode,created_at'),
+      get('/rest/v1/practitioners?order=created_at.desc&limit=100&select=id,display_name,email,tradition,profile_status,public_consent,qualifications_verified,verification_notes,experience_years,languages,region'),
+      get('/rest/v1/support_requests?order=created_at.desc&limit=50'),
+      get('/rest/v1/reviews?status=eq.pending&order=created_at.desc&limit=50'),
+      get('/rest/v1/profiles?order=created_at.desc&limit=100&select=id,email,display_name,phone,marketing_consent,deletion_requested_at,created_at'),
+      get('/rest/v1/user_roles?limit=200'),
+      get('/rest/v1/payments?order=created_at.desc&limit=50'),
+      get('/rest/v1/audit_log?order=created_at.desc&limit=20')
+    ]);
+    const stats = root.querySelector('[data-admin-stats]');
+    if (stats) {
+      const openSupport = support.filter((row) => row.status === 'open').length;
+      const pendingPractitioners = practitioners.filter((row) => row.profile_status === 'verification_pending').length;
+      const upcoming = bookings.filter((row) => row.status === 'confirmed').length;
+      if (stats) stats.innerHTML = `<div><strong>${bookings.length}</strong><span>bookings / enquiries</span></div><div><strong>${upcoming}</strong><span>confirmed</span></div><div><strong>${pendingPractitioners}</strong><span>practitioners awaiting verification</span></div><div><strong>${openSupport}</strong><span>open support requests</span></div><div><strong>${reviewsPending.length}</strong><span>reviews awaiting moderation</span></div><div><strong>${payments.length}</strong><span>payment records</span></div>`;
+    }
+    const practitionerOptions = (selectedId) => `<option value="">Unassigned</option>${practitioners.map((practitioner) => `<option value="${practitioner.id}" ${practitioner.id === selectedId ? 'selected' : ''}>${escapeHtml(practitioner.display_name || practitioner.email || 'Practitioner')} (${escapeHtml(practitioner.profile_status)})</option>`).join('')}`;
+    const bookingsEl = root.querySelector('[data-admin-bookings]');
+    if (bookingsEl) bookingsEl.innerHTML = bookings.length ? bookings.map((booking) => `<div class="admin-row" data-admin-row="booking">
+      <strong>${escapeHtml(booking.service_slug || 'Guidance')}</strong><span>${escapeHtml(booking.guest_name || booking.customer_id || 'Guest')} · ${escapeHtml(booking.delivery_mode || 'delivery TBC')}<br />${escapeHtml(booking.starts_at ? new Date(booking.starts_at).toLocaleString('en-ZA') : `${booking.preferred_date || 'date open'} ${booking.preferred_time || ''}`.trim())} (${escapeHtml(booking.time_zone || 'Africa/Johannesburg')})</span>
+      <label>Status <select name="status">${ADMIN_BOOKING_STATUSES.map((st) => `<option ${st === booking.status ? 'selected' : ''}>${st}</option>`).join('')}</select></label>
+      <label>Practitioner <select name="practitioner_id">${practitionerOptions(booking.practitioner_id)}</select></label>
+      <label>Confirmed start <input name="starts_at" type="datetime-local" value="${booking.starts_at ? booking.starts_at.slice(0, 16) : ''}" /></label>
+      <button class="text-button" type="button" data-admin-save-booking="${booking.id}">Save</button>
+      <p class="form-status" data-admin-row-status role="status"></p></div>`).join('') : '<p class="account-empty">No bookings yet.</p>';
+    const practitionersEl = root.querySelector('[data-admin-practitioners]');
+    if (practitionersEl) practitionersEl.innerHTML = practitioners.length ? practitioners.map((practitioner) => `<div class="admin-row" data-admin-row="practitioner">
+      <strong>${escapeHtml(practitioner.display_name || 'Unnamed')}</strong><span>${escapeHtml(practitioner.email || '')} · ${escapeHtml(practitioner.tradition || '—')}<br />${escapeHtml(practitioner.verification_notes || 'No verification notes yet.')}</span>
+      <label>Verification <select name="profile_status">${['verification_pending', 'verified_unpublished', 'published', 'suspended'].map((st) => `<option ${st === practitioner.profile_status ? 'selected' : ''}>${st}</option>`).join('')}</select></label>
+      <label class="consent-check"><input type="checkbox" name="qualifications_verified" ${practitioner.qualifications_verified ? 'checked' : ''} /> Qualifications verified</label>
+      <label class="consent-check"><input type="checkbox" name="public_consent" ${practitioner.public_consent ? 'checked' : ''} /> Consent to publish profile</label>
+      <label>Verification notes <input name="verification_notes" type="text" value="${escapeHtml(practitioner.verification_notes || '')}" /></label>
+      <button class="text-button" type="button" data-admin-save-practitioner="${practitioner.id}">Save</button>
+      <p class="form-status" data-admin-row-status role="status"></p></div>`).join('') : '<p class="account-empty">No practitioner applications yet.</p>';
+    const servicesEl = root.querySelector('[data-admin-services]');
+    if (servicesEl) servicesEl.innerHTML = definedServices.map((service) => `<div class="admin-row" data-admin-row="service">
+      <strong>${escapeHtml(service.title)}</strong><span>${escapeHtml(service.group)}</span>
+      <label>Availability <select name="availability_status">${['available', 'coming_soon', 'in_development', 'unavailable'].map((st) => `<option ${st === service.availabilityStatus ? 'selected' : ''}>${st}</option>`).join('')}</select></label>
+      <button class="text-button" type="button" data-admin-save-service="${service.id}">Save</button>
+      <p class="form-status" data-admin-row-status role="status"></p></div>`).join('');
+    const supportEl = root.querySelector('[data-admin-support]');
+    if (supportEl) supportEl.innerHTML = support.length ? support.map((ticket) => `<div class="admin-row" data-admin-row="support">
+      <strong>${escapeHtml(ticket.kind)} — ${escapeHtml(ticket.subject)}</strong><span>${escapeHtml(ticket.contact_email || ticket.user_id || 'Guest')} · ${escapeHtml(new Date(ticket.created_at).toLocaleDateString('en-ZA'))}<br />${escapeHtml(ticket.message)}</span>
+      <label>Status <select name="status">${['open', 'in_progress', 'resolved', 'closed'].map((st) => `<option ${st === ticket.status ? 'selected' : ''}>${st}</option>`).join('')}</select></label>
+      <button class="text-button" type="button" data-admin-save-support="${ticket.id}">Save</button>
+      <p class="form-status" data-admin-row-status role="status"></p></div>`).join('') : '<p class="account-empty">No support requests yet.</p>';
+    const reviewsEl = root.querySelector('[data-admin-reviews]');
+    if (reviewsEl) reviewsEl.innerHTML = reviewsPending.length ? reviewsPending.map((review) => `<div class="admin-row"><strong>${'★'.repeat(review.rating)} — ${escapeHtml(review.service_slug || 'AZAN')}</strong><span>${escapeHtml(review.comment)}</span><button class="text-button" type="button" data-admin-review="${review.id}:approved">Approve & publish</button><button class="text-button" type="button" data-admin-review="${review.id}:rejected">Reject</button></div>`).join('') : '<p class="account-empty">No reviews awaiting moderation.</p>';
+    const customersEl = root.querySelector('[data-admin-customers]');
+    if (customersEl) {
+      const roleByUser = Object.fromEntries(roles.map((row) => [row.user_id, row.role]));
+      const canManageRoles = ['super_admin', 'business_manager'].includes(role);
+      customersEl.innerHTML = profiles.length ? profiles.map((profile) => `<div class="admin-row" data-admin-row="customer">
+        <strong>${escapeHtml(profile.display_name || profile.email || profile.id)}</strong><span>${escapeHtml(profile.email || '')}${profile.deletion_requested_at ? ' · DELETION REQUESTED' : ''} · marketing ${profile.marketing_consent ? 'opted in' : 'off'}</span>
+        <label>Role <select name="role" ${canManageRoles ? '' : 'disabled'}>${['customer', 'practitioner', 'support', 'content_editor', 'booking_admin', 'finance_admin', 'practitioner_manager', 'business_manager', 'super_admin'].map((r) => `<option ${r === (roleByUser[profile.id] || 'customer') ? 'selected' : ''}>${r}</option>`).join('')}</select></label>
+        ${canManageRoles ? `<button class="text-button" type="button" data-admin-save-role="${profile.id}">Save role</button>` : '<span>Only super/business admins change roles.</span>'}
+        <p class="form-status" data-admin-row-status role="status"></p></div>`).join('') : '<p class="account-empty">No customer accounts yet.</p>';
+    }
+    const paymentsEl = root.querySelector('[data-admin-payments]');
+    if (paymentsEl) {
+      const financeAllowed = ['super_admin', 'business_manager', 'finance_admin'].includes(role);
+      paymentsEl.innerHTML = `<p class="form-notice">No payment provider is connected and no prices are set — AZAN takes no payments on this website yet. When a South African provider is integrated, transactions, refunds, receipts, practitioner compensation and platform fees will appear here under finance-only access.</p>`
+        + (financeAllowed ? (payments.length ? payments.map((payment) => `<div class="admin-row"><strong>${escapeHtml(payment.provider || 'Provider')} · ${escapeHtml(payment.status)}</strong><span>${escapeHtml(payment.currency || '')} ${payment.amount_cents != null ? (payment.amount_cents / 100).toFixed(2) : '—'} · compensation ${payment.practitioner_compensation_cents != null ? (payment.practitioner_compensation_cents / 100).toFixed(2) : '—'} · fee ${payment.platform_fee_cents != null ? (payment.platform_fee_cents / 100).toFixed(2) : '—'}</span></div>`).join('') : '<p class="account-empty">No payment records yet.</p>') : '<p class="account-empty">Financial records are restricted to finance roles.</p>');
+    }
+    const auditEl = root.querySelector('[data-admin-audit]');
+    if (auditEl) auditEl.innerHTML = auditRows.length ? `<ul class="account-list">${auditRows.map((row) => `<li><strong>${escapeHtml(row.action)}</strong><span>${escapeHtml(row.entity)} ${escapeHtml(row.entity_id || '')} · ${escapeHtml(new Date(row.created_at).toLocaleString('en-ZA'))}</span></li>`).join('')}</ul>` : '<p class="account-empty">No admin actions audited yet.</p>';
+    root._adminAudit = audit;
+    root._adminToken = token;
+  };
+  if (!root.dataset.bound) {
+    root.dataset.bound = 'true';
+    root.addEventListener('click', async (event) => {
+      const audit = root._adminAudit || (async () => {});
+      const token = root._adminToken;
+      const rowStatus = (element) => element.closest('[data-admin-row]')?.querySelector('[data-admin-row-status]');
+      const bookingSave = event.target.closest('[data-admin-save-booking]');
+      const practitionerSave = event.target.closest('[data-admin-save-practitioner]');
+      const serviceSave = event.target.closest('[data-admin-save-service]');
+      const supportSave = event.target.closest('[data-admin-save-support]');
+      const roleSave = event.target.closest('[data-admin-save-role]');
+      const reviewButton = event.target.closest('[data-admin-review]');
+      try {
+        if (bookingSave) {
+          const row = bookingSave.closest('[data-admin-row]');
+          const status = row.querySelector('[name="status"]').value;
+          const practitionerId = row.querySelector('[name="practitioner_id"]').value || null;
+          const startsValue = row.querySelector('[name="starts_at"]').value;
+          const startsAt = startsValue ? new Date(startsValue).toISOString() : null;
+          if (status === 'confirmed' && practitionerId && startsAt) {
+            const conflicts = await supabaseRequest(`/rest/v1/bookings?status=eq.confirmed&practitioner_id=eq.${practitionerId}&starts_at=eq.${encodeURIComponent(startsAt)}&id=neq.${bookingSave.dataset.adminSaveBooking}`, { accessToken: token });
+            if (Array.isArray(conflicts) && conflicts.length) { const el = rowStatus(bookingSave); if (el) el.textContent = 'Blocked: this practitioner already has a confirmed booking at that exact time (double-booking prevention).'; return; }
+          }
+          const body = { status, practitioner_id: practitionerId, starts_at: startsAt, ...(status === 'confirmed' ? { confirmed_at: new Date().toISOString() } : {}), ...(status === 'completed' ? { completed_at: new Date().toISOString() } : {}), ...(status === 'cancelled' ? { cancelled_at: new Date().toISOString() } : {}) };
+          await supabaseRequest(`/rest/v1/bookings?id=eq.${bookingSave.dataset.adminSaveBooking}`, { method: 'PATCH', accessToken: token, body });
+          await audit('booking_status_update', 'booking', bookingSave.dataset.adminSaveBooking, body);
+          const el = rowStatus(bookingSave); if (el) el.textContent = 'Saved.';
+        } else if (practitionerSave) {
+          const row = practitionerSave.closest('[data-admin-row]');
+          const body = {
+            profile_status: row.querySelector('[name="profile_status"]').value,
+            qualifications_verified: row.querySelector('[name="qualifications_verified"]').checked,
+            public_consent: row.querySelector('[name="public_consent"]').checked,
+            verification_notes: row.querySelector('[name="verification_notes"]').value.trim() || null,
+            ...(row.querySelector('[name="profile_status"]').value === 'published' ? { approved_at: new Date().toISOString() } : {})
+          };
+          await supabaseRequest(`/rest/v1/practitioners?id=eq.${practitionerSave.dataset.adminSavePractitioner}`, { method: 'PATCH', accessToken: token, body });
+          await audit('practitioner_verification_update', 'practitioner', practitionerSave.dataset.adminSavePractitioner, body);
+          const el = rowStatus(practitionerSave); if (el) el.textContent = body.profile_status === 'published' && body.public_consent ? 'Saved — profile now publishable.' : 'Saved.';
+        } else if (serviceSave) {
+          const row = serviceSave.closest('[data-admin-row]');
+          const slug = serviceSave.dataset.adminSaveService;
+          const availabilityStatus = row.querySelector('[name="availability_status"]').value;
+          const service = definedServices.find((item) => item.id === slug);
+          const matched = await supabaseRequest(`/rest/v1/services?slug=eq.${slug}`, { method: 'PATCH', accessToken: token, prefer: 'return=representation', body: { availability_status: availabilityStatus } }).catch(() => []);
+          if (!Array.isArray(matched) || !matched.length) {
+            await supabaseRequest('/rest/v1/services', { method: 'POST', accessToken: token, body: { slug, title: service?.title || slug, division: service?.planDivision || service?.division || 'Spiritual Reflection & Personal Guidance', category: service?.category || 'Reflection', summary: service?.summary || '', record_type: 'defined_service', catalogue_group: service?.group || null, availability_status: availabilityStatus, status: 'published', image_key: service?.image || 'ancestors' } });
+          }
+          await audit('service_availability_update', 'service', slug, { availability_status: availabilityStatus });
+          const el = rowStatus(serviceSave); if (el) el.textContent = 'Saved.';
+        } else if (supportSave) {
+          const row = supportSave.closest('[data-admin-row]');
+          const status = row.querySelector('[name="status"]').value;
+          await supabaseRequest(`/rest/v1/support_requests?id=eq.${supportSave.dataset.adminSaveSupport}`, { method: 'PATCH', accessToken: token, body: { status, updated_at: new Date().toISOString() } });
+          await audit('support_status_update', 'support_request', supportSave.dataset.adminSaveSupport, { status });
+          const el = rowStatus(supportSave); if (el) el.textContent = 'Saved.';
+        } else if (roleSave) {
+          const session = await ensureFreshSession().catch(() => null);
+          const row = roleSave.closest('[data-admin-row]');
+          const role = row.querySelector('[name="role"]').value;
+          await supabaseRequest('/rest/v1/user_roles?on_conflict=user_id', { method: 'POST', accessToken: token, prefer: 'resolution=merge-duplicates,return=minimal', body: { user_id: roleSave.dataset.adminSaveRole, role, granted_by: session?.user?.id || null, granted_at: new Date().toISOString() } });
+          await audit('user_role_update', 'user', roleSave.dataset.adminSaveRole, { role });
+          const el = rowStatus(roleSave); if (el) el.textContent = 'Role saved.';
+        } else if (reviewButton) {
+          const [id, decision] = reviewButton.dataset.adminReview.split(':');
+          const session = await ensureFreshSession().catch(() => null);
+          await supabaseRequest(`/rest/v1/reviews?id=eq.${id}`, { method: 'PATCH', accessToken: token, body: { status: decision, moderated_by: session?.user?.id || null, moderated_at: new Date().toISOString() } });
+          await audit('review_moderation', 'review', id, { decision });
+          load();
+        }
+      } catch { const el = rowStatus(event.target) || root.querySelector('[data-admin-state]'); if (el) el.textContent = 'That change could not be saved — check the role permissions for this section in docs/SUPABASE.md.'; }
+    });
+  }
+  load();
 };
 
 /* Subtle 3D tilt — desktop fine-pointer only, never under reduced motion. */
@@ -1305,7 +2050,7 @@ const bindInquiryForms = () => {
       const message = String(data.get('message') || '').trim();
       const clientName = String(data.get('name') || '').trim();
       const preferredTime = String(data.get('time') || '').trim();
-      const text = [`Hello Ancestral Path, I would like guidance on ${topic}.`, clientName ? `My name is ${clientName}.` : '', message ? `Here is a little about my question: ${message}` : '', preferredTime ? `Preferred contact time: ${preferredTime}.` : '', 'Please let me know how to begin.'].filter(Boolean).join('\n\n');
+      const text = [`Hello AZAN, I would like guidance on ${topic}.`, clientName ? `My name is ${clientName}.` : '', message ? `Here is a little about my question: ${message}` : '', preferredTime ? `Preferred contact time: ${preferredTime}.` : '', 'Please let me know how to begin.'].filter(Boolean).join('\n\n');
       if (submitButton) { submitButton.disabled = true; submitButton.setAttribute('aria-busy', 'true'); const label = submitButton.querySelector('[data-submit-label]'); if (label) label.textContent = 'Opening WhatsApp…'; }
       saveEnquiry({ service: String(topic || 'Guidance'), status: 'Enquiry prepared — not yet confirmed' });
       const popup = window.open('https://wa.me/27732552543?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
@@ -1337,7 +2082,7 @@ const renderRoute = (path, push = false) => {
   const cleanPath = path.split('?')[0].replace(/\/$/, '') || '/';
   if (push) window.history.pushState({}, '', routeHref(path));
   if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); }
-  const metadata = routeMeta[cleanPath] || { title: 'Ancestral Path — Page not found', description: 'The page you requested could not be found.' };
+  const metadata = routeMeta[cleanPath] || { title: 'AZAN — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.href.split('?')[0]);
@@ -1353,7 +2098,7 @@ const renderRoute = (path, push = false) => {
   bindCultureSearch();
   bindAccountTools();
   bindExpandedLibrary();
-  bindSupabaseAccount();
+  bindSupabaseAccount(); bindAccountDashboard(); bindAdminDashboard(); bindSupportForm(); bindPractitionerDirectory(); bindBookingPractitioners();
   bindSupabaseGuides();
   bindPractitionerLive();
   bindFavourites();
@@ -1375,7 +2120,7 @@ document.addEventListener('click', (event) => {
   const guideTrigger = event.target.closest('[data-guide-popout]');
   if (guideTrigger) { event.preventDefault(); const guide = supabaseGuides.find((item) => item.slug === guideTrigger.dataset.guidePopout); if (guide) openGuideModal(guide); return; }
   const catalogTrigger = event.target.closest('[data-catalog-popout]');
-  if (catalogTrigger) { event.preventDefault(); const found = serviceCatalog.find((item) => item.id === catalogTrigger.dataset.catalogPopout); if (found) openPathwayModal(coreToPathway(found)); return; }
+  if (catalogTrigger) { event.preventDefault(); const found = definedServices.find((item) => item.id === catalogTrigger.dataset.catalogPopout); if (found) openPathwayModal(definedToPathway(found)); return; }
   const expandedTrigger = event.target.closest('[data-expanded-popout]');
   if (expandedTrigger) { event.preventDefault(); const foundExpanded = expandedServices.find((item) => item.slug === expandedTrigger.dataset.expandedPopout); if (foundExpanded) openPathwayModal(foundExpanded); return; }
   const serviceTrigger = event.target.closest('[data-service-popout]');
@@ -1402,7 +2147,7 @@ const bindHeroForm = () => document.querySelector('[data-hero-form]')?.addEventL
   event.preventDefault();
   const heroForm = event.currentTarget;
   const question = String(new FormData(heroForm).get('question') || '').trim();
-  const text = question ? `Hello Ancestral Path, I have a question about ${question}. Please let me know how to begin.` : 'Hello Ancestral Path, I would like to begin a guidance conversation.';
+  const text = question ? `Hello AZAN, I have a question about ${question}. Please let me know how to begin.` : 'Hello AZAN, I would like to begin a guidance conversation.';
   window.open('https://wa.me/27732552543?text=' + encodeURIComponent(text), '_blank', 'noopener,noreferrer');
 });
 
@@ -1432,7 +2177,7 @@ bindBookingForm();
 bindCultureSearch();
 bindAccountTools();
   bindExpandedLibrary();
-  bindSupabaseAccount();
+  bindSupabaseAccount(); bindAccountDashboard(); bindAdminDashboard(); bindSupportForm(); bindPractitionerDirectory(); bindBookingPractitioners();
   bindSupabaseGuides();
   bindPractitionerLive();
   bindFavourites();
