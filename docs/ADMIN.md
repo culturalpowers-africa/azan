@@ -73,3 +73,12 @@ live only in those providers — never in chat, commits, or the repo
   `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` (publishable). Redeploy after changing.
 - POPIA requests: delete the user in Auth → Users (cascades profile/journal/consents).
 - Sanity check (SQL editor): `select count(*) from services where status='published';` → 499.
+
+## Support standards (v1.13)
+- Acknowledge every support request within **1 business day** (template §7 in `docs/COMMUNICATION-TEMPLATES.md`).
+- **Safeguarding:** same-day escalation to the owner; safety first, always.
+- **Complaints:** acknowledge → investigate → outcome in writing → close. Log in-system actions (they hit the audit log automatically).
+- **Privacy/deletion requests:** owner fulfilment per `docs/RUNBOOKS.md` §6; confirm completion to the requester in writing.
+- Never paste session content into support replies beyond logistics; summaries live in the customer's account.
+- Tone: plain and warm, no promises (template rules in `docs/COMMUNICATION-TEMPLATES.md`).
+- Finance: monthly reconciliation per `docs/RUNBOOKS.md` §2 once the provider connects.

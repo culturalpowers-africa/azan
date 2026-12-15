@@ -108,3 +108,20 @@ Migration `v112_operations_roles_and_services` (also version-controlled at
   once on 401, calls `/auth/v1/logout` on sign-out, handles recovery links.
   Redirect allow-list includes `https://azan.co.za/**` (add the domain in
   Vercel when connected).
+
+## v1.13 additions (15 Dec 2026)
+- **Storage:** private bucket `practitioner-documents` (owner-folder RLS;
+  read/update/delete also for `super_admin`/`practitioner_manager` via
+  `has_any_role(array[...])`). Practitioner applications may upload ≤5 files
+  (PDF/JPG/PNG, ≤10 MB) before submit; paths land in
+  `practitioners.document_paths jsonb`.
+- **`culture_entries`:** added `sources text[]`, `corrections jsonb`,
+  `review_status` (`educational_overview` | `community_reviewed`); 8 Tier-1
+  sourced overviews seeded 2026-12-15 (governance: `docs/CULTURE-LIBRARY.md`).
+- **`learning_items`:** 12 rows (7 published articles; new articles power the
+  `/learn` live library grid).
+- **Finance view:** admin shows records, gross/compensation/fee totals and
+  counts by status (zeros until a provider connects).
+- **Evidence/runbooks:** `docs/SECURITY-REVIEW.md`, `docs/RUNBOOKS.md`,
+  `docs/COMMUNICATION-TEMPLATES.md`, `docs/PRACTITIONER-AGREEMENT.md` (draft),
+  `docs/PRACTITIONER-TRAINING.md`, `docs/CONTENT-CALENDAR.md`.

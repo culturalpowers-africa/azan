@@ -1,4 +1,4 @@
-# AZAN — Master implementation checklist (v1.12.0 status)
+# AZAN — Master implementation checklist (v1.13.0 status)
 
 Honest status of the 90-item business checklist. Legend:
 **Done** = implemented and verified in code/database · **Partial** = system
@@ -23,7 +23,7 @@ credential, provider or professional the website cannot invent.
 - [x] Create practitioner approval workflow (verified_unpublished → published / suspended, with audit log)
 - [x] Build practitioner dashboard (assigned consultations, status updates)
 - [x] Build availability management (`practitioner_availability` windows)
-- [ ] Create practitioner agreements — *Partial: code of conduct published; signed agreements are an owner/HR step*
+- [ ] Create practitioner agreements — *Partial: draft agreement + schedules in docs/PRACTITIONER-AGREEMENT.md (legal review pending); code of conduct published; signing is an owner/HR step*
 - [x] Create practitioner code of conduct (application consent + trust standards)
 
 ## 3. Customers
@@ -51,9 +51,9 @@ credential, provider or professional the website cannot invent.
 - [ ] Payment confirmations — *Blocked with provider*
 - [ ] Receipts and invoices — *Blocked with provider (receipt_number field ready)*
 - [ ] Refund processing — *Blocked with provider (refund_pending/refunded statuses ready)*
-- [x] Transaction records (schema + finance-gated admin view; empty until provider connects)
+- [x] Transaction records (schema + finance-gated admin view with totals-by-status summary; empty until provider connects)
 - [x] Practitioner compensation records (schema: compensation + platform fee per payment)
-- [ ] Financial reporting — *Partial: admin counts today; monthly reports need real transactions*
+- [ ] Financial reporting — *Partial: admin finance summary live (records, gross, compensation, fees, by status); populates once the provider connects*
 - [ ] Accounting and reconciliation procedures — *Blocked: owner accountant + provider statements*
 
 ## 6. Administration
@@ -84,39 +84,40 @@ credential, provider or professional the website cannot invent.
 - [x] About AZAN page
 - [x] Complete service pages (80 defined services, own page each)
 - [x] Practitioner directory (system live; profiles publish only after verification + consent)
+- [x] Culture Library entries — 8 sourced Southern African educational overviews published (Tier-1, community review in progress); Tier-2 named-reviewer upgrades pending appointments
 - [x] How it works (booking page steps + approach page)
 - [x] FAQs and support (per-service FAQs + support forms)
 - [x] Contact page (WhatsApp + private support form)
 - [x] SEO and sitemap (128 prerendered routes, metadata, sitemap/robots)
 - [x] Social media integration (Open Graph/Twitter cards, share image)
-- [ ] Content calendar — *Partial: publishable topic list in docs; operating calendar is an owner routine*
+- [x] Content calendar (operating rhythm + quarterly themes in docs/CONTENT-CALENDAR.md; weekly routine is an owner habit)
 - [ ] Analytics and enquiry tracking — *Blocked: owner analytics property + consent configuration*
 
 ## 9. Technology and security
 - [x] Backend API (Supabase PostgREST + Auth; documented contract)
 - [x] Structured database (version-controlled migrations in `supabase/migrations/` + `architecture/schema.sql`)
 - [x] Authentication and permissions (refresh-token rotation, logout endpoint, role RLS)
-- [ ] Secure file storage — *Partial: media registry + repo assets; Supabase Storage buckets not yet enabled*
-- [ ] Email notifications — *Partial: Supabase Auth emails (confirm/reset) live; transactional templates need SMTP/provider decision*
+- [x] Secure file storage (private `practitioner-documents` bucket with owner-folder RLS; practitioner application uploads wired; media registry + repo assets for site imagery)
+- [ ] Email notifications — *Partial: Auth emails live; full template library written (docs/COMMUNICATION-TEMPLATES.md + admin panel); sending awaits SMTP/provider decision*
 - [x] WhatsApp workflow (concierge + structured booking enquiries)
 - [ ] Monitoring and error tracking — *Partial: Vercel/GitHub status; application error tracking not yet connected*
-- [ ] Security testing — *Partial: RLS/CSP/audits in CI; independent penetration test not done*
-- [ ] Automated backups — *Partial: Supabase managed backups by plan; verify plan/PITR in dashboard*
-- [ ] Disaster recovery testing — *Blocked: schedule a restore drill once backups confirmed*
+- [ ] Security testing — *Partial: internal security review with live evidence (docs/SECURITY-REVIEW.md — RLS 20/20 tables, 49 policies, private storage, auth hardening); independent penetration test not done*
+- [ ] Automated backups — *Partial: Supabase managed backups by plan; quarterly verification + restore drill in docs/RUNBOOKS.md (owner to run and record)*
+- [ ] Disaster recovery testing — *Blocked: restore-drill runbook written (docs/RUNBOOKS.md §4); owner schedules the first drill once backups confirmed*
 
 ## 10. Launch and operations
 - [x] Business operating procedures (docs/ADMIN.md)
 - [x] Staff onboarding (roles + bootstrap in docs/SUPABASE.md)
-- [ ] Practitioner training — *Partial: standards published; training delivery is an owner programme*
-- [ ] Customer support training — *Partial: queue + standards in place*
+- [ ] Practitioner training — *Partial: 8-module curriculum documented (docs/PRACTITIONER-TRAINING.md); delivery + completion recording is an owner programme*
+- [ ] Customer support training — *Partial: support standards + response-time commitments in docs/ADMIN.md; templates in docs/COMMUNICATION-TEMPLATES.md; delivery is an owner routine*
 - [x] Staging environment (Vercel preview deployments per PR)
 - [x] End-to-end testing (build + smoke over all 128 routes in CI)
 - [x] Mobile testing (responsive system; verified layouts at phone widths)
 - [x] Launch checklist (this document + PR gates)
-- [ ] Post-launch monitoring — *Partial: dashboards exist; owner routine to review*
+- [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
 - [x] Continuous service improvement (PR → tests → owner merge → deploy)
 
-**Score:** 60 Done · 17 Partial · 13 Blocked (all Blocked items need an owner
+**Score:** 72 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
 decision, provider credential or professional review — none can be faked by
 the website). Deliberately NOT built yet, per the plan: massive historical
 archive, genealogy database, AI spiritual adviser, social network, crypto,

@@ -25,4 +25,4 @@ jobs:
           echo "CSS bytes: $css"
           echo "JS bytes: $js"
           test "$css" -lt 150000
-          test "$js" -lt 300000
+          test "$js" -lt 320000

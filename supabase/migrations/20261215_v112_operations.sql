@@ -202,3 +202,33 @@ create policy "finance manage payments" on public.payments for all to authentica
 -- Seed: 66 additional defined services (sort_order 1000-1065) plus the 14
 -- signature services tagged record_type='defined_service' with catalogue_group.
 -- ============================================================
+
+-- ============================================================
+-- SECTION 9 (applied live 15 Dec 2026, v1.13): storage + schema additions
+-- ============================================================
+alter table public.culture_entries add column if not exists sources text[] not null default '{}';
+alter table public.culture_entries add column if not exists corrections jsonb not null default '[]'::jsonb;
+alter table public.culture_entries add column if not exists review_status text not null default 'educational_overview';
+alter table public.practitioners add column if not exists document_paths jsonb not null default '[]'::jsonb;
+insert into storage.buckets (id,name,public) values ('practitioner-documents','practitioner-documents',false)
+  on conflict (id) do nothing;
+drop policy if exists "practitioner documents owner read" on storage.objects;
+drop policy if exists "practitioner documents owner insert" on storage.objects;
+drop policy if exists "practitioner documents owner update" on storage.objects;
+drop policy if exists "practitioner documents owner delete" on storage.objects;
+create policy "practitioner documents owner read" on storage.objects for select to authenticated
+  using (bucket_id = 'practitioner-documents' and ((storage.foldername(name))[1] = auth.uid()::text
+    or public.has_any_role(array['super_admin','practitioner_manager'])));
+create policy "practitioner documents owner insert" on storage.objects for insert to authenticated
+  with check (bucket_id = 'practitioner-documents' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "practitioner documents owner update" on storage.objects for update to authenticated
+  using (bucket_id = 'practitioner-documents' and ((storage.foldername(name))[1] = auth.uid()::text
+    or public.has_any_role(array['super_admin','practitioner_manager'])))
+  with check (bucket_id = 'practitioner-documents' and ((storage.foldername(name))[1] = auth.uid()::text
+    or public.has_any_role(array['super_admin','practitioner_manager'])));
+create policy "practitioner documents owner delete" on storage.objects for delete to authenticated
+  using (bucket_id = 'practitioner-documents' and ((storage.foldername(name))[1] = auth.uid()::text
+    or public.has_any_role(array['super_admin','practitioner_manager'])));
+-- Seed data (live): 6 learning_items articles (total 12); 8 culture_entries
+-- Tier-1 overviews (sources cited; see docs/CULTURE-LIBRARY.md). Site renders
+-- the in-repo cultureEntries array; DB rows are the admin-editable mirror.
