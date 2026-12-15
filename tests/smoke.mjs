@@ -99,6 +99,8 @@ assert.match(js, /data-expanded-popout/, 'expanded pathway cards should open pop
 assert.match(js, /bookingServiceOptions/, 'booking should offer the full pathway library');
 assert.match(js, /VITE_SUPABASE_URL/, 'Supabase cloud integration should be env-driven');
 assert.match(js, /bindSupabaseAccount/, 'cloud account panel should be wired');
+assert.match(js, /data-guides-grid/, 'culture page should surface the Supabase guides');
+assert.match(js, /bindSupabaseGuides/, 'Supabase guides loader should be wired');
 assert.match(js, /syncDreamToCloud/, 'dream journal should sync to the private cloud journal');
 assert.match(js, /spherePoints/, 'hero should render the real-time 3D sphere');
 assert.match(home, /data-count="499"/, 'home should show the 499 pathway count');

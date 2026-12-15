@@ -356,6 +356,8 @@ const culturePage = () => `<section class="route-page editorial-route">
   <div class="culture-subjects" aria-label="Research subjects"><span>Storytelling</span><span>Family heritage</span><span>Language</span><span>Home & daily life</span><span>Reflection practices</span><span>Community knowledge</span></div>
   <div class="culture-grid">${cultureAreas.map((area) => `<article class="culture-card" data-culture-card data-search="${`${area.region} ${area.phase} ${area.peoples.join(' ')} storytelling family heritage language home daily life reflection practices community knowledge`.toLowerCase()}"><p class="eyebrow">${area.phase.toUpperCase()}</p><h2>${area.region}</h2><p>Research area — no entries published yet. Entries publish only with sources and a named cultural reviewer.</p><div class="people-chips">${area.peoples.map((people) => `<span>${people}</span>`).join('')}</div><small>Research subjects: storytelling · family heritage · language · home & daily life · reflection practices · community knowledge. Entry languages are recorded from the community language name, per entry.</small><small>Every future entry will show: community · country & region · original language & alternative names · history · sources · contributor / reviewer · date reviewed · corrections history.</small></article>`).join('')}</div>
   <div class="culture-empty" data-culture-empty hidden>No research areas match that search. Try a region or people name.</div>
+  <div class="route-intro" style="margin-top:2.5rem"><p class="eyebrow">PRACTICE & PROBLEM GUIDES</p><h2>Guides for real<br /><em>family questions.</em></h2><p>24 cultural practices and 24 everyday problems — reflective guides to adapt with your family elders and your own traditions, loaded live from the Azan Supabase library.</p></div>
+  <div class="culture-grid" data-guides-grid><article class="culture-card"><h2>Loading guides…</h2><p>The practice and problem library is read from Supabase. The research areas above show the launch plan meanwhile.</p></article></div>
   <div class="route-callout warm-callout"><p class="eyebrow">COMMUNITY KNOWLEDGE</p><h2>Permission comes before publishing.</h2><p>Community-owned material publishes only with permission. If you are a cultural contributor or reviewer for Southern or East African communities, start a conversation with us on WhatsApp.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello Ancestral Path, I would like to talk about contributing to or reviewing content for the African Cultural Knowledge Library.')}" target="_blank" rel="noreferrer">Talk about contributing ↗</a></div>
 </section>`;
 
@@ -899,6 +901,24 @@ const bindExpandedLibrary = () => {
   render();
 };
 
+const bindSupabaseGuides = () => {
+  const grid = document.querySelector('[data-guides-grid]');
+  if (!grid || grid.dataset.bound) return;
+  grid.dataset.bound = 'true';
+  if (!supabaseConfigured) {
+    grid.innerHTML = '<article class="culture-card"><h2>48 guides stored in Supabase</h2><p>Cultural practices and problem guides live in the cloud library and appear here once the deployment cloud keys are set. The research areas above show the launch plan.</p></article>';
+    return;
+  }
+  supabaseRequest('/rest/v1/guides?select=slug,kind,title,division,summary,image_key,sensitivity&status=eq.published&order=kind,title')
+    .then((rows) => {
+      if (!rows?.length) throw new Error('No guides returned');
+      grid.innerHTML = rows.map((guide) => `<article class="culture-card"><p class="eyebrow">${guide.kind === 'practice' ? 'PRACTICE' : 'PROBLEM'} · ${escapeHtml(guide.division.toUpperCase())}</p><h2>${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p><small>${guide.sensitivity === 'context-required' ? 'Adapt with your family elders and your own traditions.' : 'Reflective guide — adapt with your family elders and your own traditions.'}</small></article>`).join('');
+    })
+    .catch(() => {
+      grid.innerHTML = '<article class="culture-card"><h2>Guides are being connected</h2><p>48 practice and problem guides are stored in Supabase and will appear here once the cloud library loads.</p></article>';
+    });
+};
+
 const bindSupabaseAccount = () => {
   const root = document.querySelector('[data-supabase-account]');
   if (!root || root.dataset.bound) return;
@@ -1207,6 +1227,7 @@ const renderRoute = (path, push = false) => {
   bindAccountTools();
   bindExpandedLibrary();
   bindSupabaseAccount();
+  bindSupabaseGuides();
   bindTilt();
   bindHeroParallax();
   prepareMotionTargets();
@@ -1277,6 +1298,7 @@ bindCultureSearch();
 bindAccountTools();
   bindExpandedLibrary();
   bindSupabaseAccount();
+  bindSupabaseGuides();
 bindTilt();
 bindHeroParallax();
 normalizeInternalLinks();
