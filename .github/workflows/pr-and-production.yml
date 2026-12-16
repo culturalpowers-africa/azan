@@ -55,6 +55,7 @@ jobs:
           test -f dist/services/index.html
           test -f dist/404.html
           grep -q '/azan/assets/' dist/index.html
+          node tests/runtime.mjs --base
           npm run build
 
   deploy-production:

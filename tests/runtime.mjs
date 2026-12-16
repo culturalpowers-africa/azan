@@ -38,8 +38,10 @@ const makeFetch = () => async (url) => {
 };
 
 let shellHtml = '';
+let URL_BASE = ''; // '/azan' during the GitHub Pages base-path pass
 let bundle = '';
 const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 15)); };
+const stripUrlBase = (p) => (URL_BASE && p.startsWith(URL_BASE) ? p.slice(URL_BASE.length) || '/' : p);
 
 function loadPage(path) {
   const errors = [];
@@ -50,7 +52,7 @@ function loadPage(path) {
     if (!/not implemented/i.test(m)) errors.push(`jsdom: ${m}`);
   });
   const dom = new JSDOM(shellHtml, {
-    url: `http://127.0.0.1:4173${path}`,
+    url: `http://127.0.0.1:4173${URL_BASE}${path}`,
     runScripts: 'outside-only',
     pretendToBeVisual: true,
     virtualConsole: vc,
@@ -137,7 +139,7 @@ async function widgetTests(mode) {
   { // Popstate back-to-home + logo home (the v1.14.2 regression) + tab bar + header nav
     const ctx = await fresh('/culture');
     const { window } = ctx; const doc = window.document;
-    window.history.pushState({}, '', '/');
+    window.history.pushState({}, '', `${URL_BASE}/`);
     window.dispatchEvent(new window.PopStateEvent('popstate'));
     await settle();
     if (doc.querySelector(ROUTE_404)) fail(where, 'browser Back to / rendered the 404 page');
@@ -269,6 +271,7 @@ async function widgetTests(mode) {
 }
 
 async function runPass(mode) {
+  URL_BASE = mode === 'base' ? '/azan' : '';
   shellHtml = readFileSync('dist/index.html', 'utf8');
   const bundleFile = readdirSync('dist/assets').find((f) => /^index-.*\.js$/.test(f));
   if (!bundleFile) { fail(mode, 'no built JS bundle in dist/assets'); return; }
@@ -284,7 +287,8 @@ async function runPass(mode) {
     window.document.querySelectorAll('a[href^="/"]').forEach((a) => {
       try {
         const u = new window.URL(a.getAttribute('href'), 'http://127.0.0.1:4173');
-        if (!discovered.has(u.pathname)) discovered.set(u.pathname, path);
+        const cleanPath = stripUrlBase(u.pathname);
+        if (!discovered.has(cleanPath)) discovered.set(cleanPath, path);
       } catch { /* ignore */ }
     });
     dom.window.close();
@@ -299,7 +303,7 @@ async function runPass(mode) {
     const { dom, window, errors } = loadPage(source);
     await settle();
     const anchor = [...window.document.querySelectorAll('a[href^="/"]')].find((a) => {
-      try { return new window.URL(a.getAttribute('href'), 'http://127.0.0.1:4173').pathname === target; } catch { return false; }
+      try { return stripUrlBase(new window.URL(a.getAttribute('href'), 'http://127.0.0.1:4173').pathname) === target; } catch { return false; }
     });
     if (!anchor) { note(`click-through ${target}: anchor not found on re-render of ${source}`); dom.window.close(); continue; }
     anchor.click();
@@ -313,15 +317,16 @@ async function runPass(mode) {
   await widgetTests(mode);
 }
 
-function build(live) {
+function build(live, base = false) {
   const env = { ...process.env };
   if (live) { env.VITE_SUPABASE_URL = 'https://runtime-test.supabase.co'; env.VITE_SUPABASE_ANON_KEY = 'runtime-test-anon-key'; }
   else { delete env.VITE_SUPABASE_URL; delete env.VITE_SUPABASE_ANON_KEY; delete env.VITE_SUPABASE_PUBLISHABLE_KEY; }
+  if (base) env.VITE_BASE_PATH = '/azan/'; else delete env.VITE_BASE_PATH;
   execFileSync(process.platform === 'win32' ? 'npm.cmd' : 'npm', ['run', 'build'], { stdio: 'pipe', env });
 }
 
 const args = process.argv.slice(2);
-const doOffline = args.includes('--all') || args.includes('--offline') || (!args.includes('--live') && !args.includes('--offline'));
+const doOffline = args.includes('--all') || args.includes('--offline') || (!args.includes('--live') && !args.includes('--offline') && !args.includes('--base'));
 const doLive = args.includes('--all') || args.includes('--live');
 const doBuild = args.includes('--build') || args.includes('--all');
 
@@ -329,6 +334,12 @@ if (doBuild && doOffline) { console.log('Building offline dist…'); build(false
 if (doOffline) { console.log('Runtime pass: offline (no cloud config)…'); await runPass('offline'); }
 if (doBuild && doLive) { console.log('Building live-mode dist (stubbed cloud)…'); build(true); }
 if (doLive) { console.log('Runtime pass: live mode (stubbed Supabase fixtures)…'); await runPass('live'); }
+const doBase = args.includes('--base');
+if (doBase) {
+  if (args.includes('--build')) { console.log('Building GitHub Pages base-path dist (/azan/)…'); build(false, true); }
+  console.log('Runtime pass: base-path build (/azan/)…');
+  await runPass('base');
+}
 if (args.includes('--all')) { console.log('Restoring plain dist…'); build(false); }
 
 notes.forEach((n) => console.log(`  note: ${n}`));

@@ -114,7 +114,7 @@ credential, provider or professional the website cannot invent.
 - [x] End-to-end testing (build + smoke over all 128 routes in CI)
 - [x] Mobile testing (responsive system; verified layouts at phone widths)
 - [x] Link integrity (CI link validator — every internal href resolves to a live route; router aliases + redirect stubs for legacy paths such as /services; Home navigation restores the home page — never the 404 section)
-- [x] Runtime browser tests (headless crawl — all 128 routes render, runtime links clicked through, widgets exercised, live-data mode; runs in CI on every PR)
+- [x] Runtime browser tests (headless crawl — all 128 routes render, runtime links clicked through, widgets exercised, live-data mode, GitHub Pages /azan/ build; runs in CI on every PR; scheduled live-production health checks Mon/Thu)
 - [x] Mobile app-style navigation (bottom tab bar — Home, Services, Book, Culture, Account — with 3D orb icons and safe-area support; icon menu sheet for all other pages)
 - [x] Launch checklist (this document + PR gates)
 - [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
