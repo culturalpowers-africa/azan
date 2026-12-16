@@ -104,8 +104,24 @@ if (![...routes].some((r) => r.startsWith('/services/catalogue/'))) errors.push(
 // --- 5. Home links must go to /, never #top (which re-renders the current page)
 if (indexHtml.includes('href="#top"') || mainJs.includes('href="#top"')) errors.push('href="#top" found — Home links must point to /');
 
+// --- Subdomain entry points: targets must be real, rendering routes ---
+const subBlock = mainJs.match(/const SUBDOMAIN_ROUTES = \{([^}]*)\}/)?.[1] || '';
+const subdomainRoutes = {};
+for (const m of subBlock.matchAll(/(\w+):\s*'([^']+)'/g)) subdomainRoutes[m[1]] = m[2];
+if (!Object.keys(subdomainRoutes).length) errors.push('SUBDOMAIN_ROUTES not found in main.js — subdomain entry points are not wired');
+for (const [sub, target] of Object.entries(subdomainRoutes)) {
+  if (!routes.has(target)) errors.push(`subdomain ${sub}.azan.co.za -> ${target}: target is not a real route`);
+  if (!handled.has(target)) errors.push(`subdomain ${sub}.azan.co.za -> ${target}: target does not render in the router`);
+}
+const usedSubs = new Set();
+for (const m of `${indexHtml}\n${mainJs}`.matchAll(/data-subdomain="([^"]+)"/g)) if (/^[a-z][a-z0-9-]*$/.test(m[1])) usedSubs.add(m[1]);
+for (const m of mainJs.matchAll(/\bsub: '([^']+)'/g)) usedSubs.add(m[1]);
+for (const s of usedSubs) if (!(s in subdomainRoutes)) errors.push(`data-subdomain="${s}" has no entry in SUBDOMAIN_ROUTES`);
+if (/href="https:\/\/[a-z]+\.azan\.co\.za\//.test(indexHtml)) errors.push('hardcoded subdomain href in index.html — use data-subdomain + live probe instead');
+
+
 if (errors.length) {
   console.error(`Link validation failed (${errors.length}):\n${errors.map((e) => ` - ${e}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`Links valid: ${checked} literal internal hrefs resolve; ${routes.size} routes all render (incl. / via homeMarkup); ${definedIds.size} defined services match their routes; ${Object.keys(aliases).length} legacy aliases registered.`);
+console.log(`Links valid: ${checked} literal internal hrefs resolve; ${routes.size} routes all render (incl. / via homeMarkup); ${definedIds.size} defined services match their routes; ${Object.keys(aliases).length} legacy aliases registered; ${Object.keys(subdomainRoutes).length} subdomains map to real routes.`);

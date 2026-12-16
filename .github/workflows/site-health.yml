@@ -34,6 +34,11 @@ jobs:
           for path in /services /services/catalogue /catalogue /home /favicon.ico /favicon.svg /apple-touch-icon.png /site.webmanifest /robots.txt /sitemap.xml; do
             check "$BASE$path"
           done
+          # Subdomain entry points: warn while DNS is pending, then require 200
+          for sub in account booking services culture learn admin; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-redirs 3 --max-time 15 "https://$sub.azan.co.za/")
+            if [ "$code" = "000" ]; then echo "WARN https://$sub.azan.co.za/ not resolving yet (DNS pending)"; elif [ "$code" != "200" ]; then echo "FAIL https://$sub.azan.co.za/ -> HTTP $code"; fails=$((fails+1)); else echo "ok https://$sub.azan.co.za/"; fi
+          done
           # Unknown paths must fall back to the app (200), never a platform 404
           check "$BASE/this-path-does-not-exist-azan-health-check"
           # Homepage must be the real AZAN shell

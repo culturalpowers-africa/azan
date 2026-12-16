@@ -129,16 +129,16 @@ const ICONS = {
 
 const MOBILE_TABS = [
   { href: '/', label: 'Home', icon: 'home', match: (path) => path === '/' || path === '' },
-  { href: '/guidance', label: 'Services', icon: 'grid', match: (path) => path.startsWith('/guidance') || path.startsWith('/services/') },
-  { href: '/booking', label: 'Book', icon: 'calendar', center: true, match: (path) => path.startsWith('/booking') },
-  { href: '/culture', label: 'Culture', icon: 'book', match: (path) => path.startsWith('/culture') },
-  { href: '/account', label: 'Account', icon: 'user', match: (path) => path.startsWith('/account') }
+  { href: '/guidance', label: 'Services', icon: 'grid', sub: 'services', match: (path) => path.startsWith('/guidance') || path.startsWith('/services/') },
+  { href: '/booking', label: 'Book', icon: 'calendar', center: true, sub: 'booking', match: (path) => path.startsWith('/booking') },
+  { href: '/culture', label: 'Culture', icon: 'book', sub: 'culture', match: (path) => path.startsWith('/culture') },
+  { href: '/account', label: 'Account', icon: 'user', sub: 'account', match: (path) => path.startsWith('/account') }
 ];
 
 const renderMobileTabBar = () => {
   const bar = document.querySelector('[data-mobile-tabbar]');
   if (!bar || bar.children.length) return;
-  bar.innerHTML = MOBILE_TABS.map((tab) => `<a class="tab-item${tab.center ? ' tab-center' : ''}" href="${tab.href}" data-tab="${tab.label}" aria-label="${tab.label}"><span class="tab-orb" aria-hidden="true">${svgIcon(ICONS[tab.icon])}</span><span class="tab-label">${tab.label}</span></a>`).join('');
+  bar.innerHTML = MOBILE_TABS.map((tab) => `<a class="tab-item${tab.center ? ' tab-center' : ''}" href="${tab.href}"${tab.sub ? ' data-subdomain="' + tab.sub + '"' : ''} data-tab="${tab.label}" aria-label="${tab.label}"><span class="tab-orb" aria-hidden="true">${svgIcon(ICONS[tab.icon])}</span><span class="tab-label">${tab.label}</span></a>`).join('');
 };
 
 const syncMobileTabBar = (path) => {
@@ -2197,6 +2197,46 @@ const closeModal = () => {
 
 const ROUTE_ALIASES = { '/services': '/guidance', '/services/catalogue': '/guidance', '/catalogue': '/guidance', '/home': '/' };
 
+const SUBDOMAIN_ROUTES = { account: '/account', booking: '/booking', services: '/guidance', culture: '/culture', learn: '/learn', admin: '/admin' };
+
+const subdomainLabel = (host = window.location.hostname) => {
+  const parts = host.split('.');
+  return parts.length > 2 ? parts[0] : '';
+};
+const subdomainRouteForHost = () => SUBDOMAIN_ROUTES[subdomainLabel()] || '';
+
+const SUBDOMAIN_PROBE_KEY = 'azan-subdomain-live';
+const probeSubdomain = async (sub, apex) => {
+  let cache = {};
+  try { cache = JSON.parse(sessionStorage.getItem(SUBDOMAIN_PROBE_KEY) || '{}'); } catch { cache = {}; }
+  if (sub in cache) return cache[sub];
+  let live = false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    await fetch(`https://${sub}.${apex}/`, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+    clearTimeout(timer);
+    live = true;
+  } catch { live = false; }
+  cache[sub] = live;
+  try { sessionStorage.setItem(SUBDOMAIN_PROBE_KEY, JSON.stringify(cache)); } catch { /* private mode */ }
+  return live;
+};
+
+// Nav links carry data-subdomain="<label>". They stay as fast in-app paths until
+// that subdomain verifiably answers, then flip to the pretty subdomain URL —
+// so the site can never link anyone to a subdomain that does not exist yet.
+const applySubdomainLinks = () => {
+  const host = window.location.hostname;
+  if (!host.endsWith('azan.co.za')) return;
+  const apex = host.replace(/^www\./, '');
+  const bySub = {};
+  document.querySelectorAll('[data-subdomain]').forEach((link) => { (bySub[link.dataset.subdomain] ||= []).push(link); });
+  Object.keys(bySub).forEach(async (sub) => {
+    if (await probeSubdomain(sub, apex)) bySub[sub].forEach((link) => link.setAttribute('href', `https://${sub}.${apex}/`));
+  });
+};
+
 const normalizePath = (path) => path.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase() || '/';
 
 const renderRoute = (path, push = false) => {
@@ -2213,7 +2253,9 @@ const renderRoute = (path, push = false) => {
   const metadata = routeMeta[cleanPath] || { title: 'AZAN — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.href.split('?')[0]);
+  const canonicalParts = window.location.hostname.split('.');
+  const canonicalHost = canonicalParts.length > 2 && window.location.hostname.endsWith('azan.co.za') ? `www.${canonicalParts.slice(1).join('.')}` : window.location.hostname;
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${window.location.protocol}//${canonicalHost}${window.location.pathname}`);
   normalizeInternalLinks();
   setActiveNav(cleanPath);
   bindInquiryForms();
@@ -2237,6 +2279,7 @@ const renderRoute = (path, push = false) => {
   const heading = main?.querySelector('h1');
   if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
   if (announcer) announcer.textContent = metadata.title;
+  applySubdomainLinks();
   closeMenu();
 };
 
@@ -2256,6 +2299,7 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link || link.target === '_blank' || link.origin !== window.location.origin) return;
   if (link.hash && stripBase(link.pathname) === stripBase(window.location.pathname)) return;
+  if (link.dataset.subdomain && subdomainLabel() === link.dataset.subdomain && SUBDOMAIN_ROUTES[link.dataset.subdomain]) { event.preventDefault(); renderRoute(SUBDOMAIN_ROUTES[link.dataset.subdomain]); return; }
   const path = stripBase(link.pathname);
   if (!path.startsWith('/')) return;
   event.preventDefault(); renderRoute(path + link.search, true);
@@ -2316,3 +2360,5 @@ bindLibrarySearch();
 prepareMotionTargets();
 const initialPath = canonicalizeBrowserPath();
 if (initialPath !== '/') renderRoute(initialPath);
+else if (subdomainRouteForHost()) renderRoute(subdomainRouteForHost());
+applySubdomainLinks();

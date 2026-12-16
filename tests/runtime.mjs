@@ -43,7 +43,7 @@ let bundle = '';
 const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 15)); };
 const stripUrlBase = (p) => (URL_BASE && p.startsWith(URL_BASE) ? p.slice(URL_BASE.length) || '/' : p);
 
-function loadPage(path) {
+function loadPage(path, origin) {
   const errors = [];
   const opened = [];
   const vc = new VirtualConsole();
@@ -52,7 +52,7 @@ function loadPage(path) {
     if (!/not implemented/i.test(m)) errors.push(`jsdom: ${m}`);
   });
   const dom = new JSDOM(shellHtml, {
-    url: `http://127.0.0.1:4173${URL_BASE}${path}`,
+    url: `${origin || 'http://127.0.0.1:4173'}${URL_BASE}${path}`,
     runScripts: 'outside-only',
     pretendToBeVisual: true,
     virtualConsole: vc,
@@ -270,6 +270,43 @@ async function widgetTests(mode) {
   }
 }
 
+
+async function subdomainTests() {
+  const src = readFileSync('main.js', 'utf8');
+  const block = src.match(/const SUBDOMAIN_ROUTES = \{([^}]*)\}/)?.[1] || '';
+  const map = {};
+  for (const m of block.matchAll(/(\w+):\s*'([^']+)'/g)) map[m[1]] = m[2];
+  const entries = Object.entries(map);
+  if (!entries.length) { fail('subdomains', 'SUBDOMAIN_ROUTES not found in main.js'); return; }
+  for (const [sub, route] of entries) {
+    const expected = loadPage(route);
+    await settle();
+    const expH1 = expected.window.document.querySelector('#main-content h1')?.textContent?.trim();
+    expected.dom.window.close();
+    const ctx = loadPage('/', `https://${sub}.azan.co.za`);
+    await settle();
+    const problems = await checkPage(`${sub}.azan.co.za/`, ctx.errors, ctx.window);
+    problems.forEach((pr) => fail(`subdomain ${sub}.azan.co.za`, pr));
+    const h1 = ctx.window.document.querySelector('#main-content h1')?.textContent?.trim();
+    if (h1 !== expH1) fail(`subdomain ${sub}.azan.co.za`, `root renders "${h1}" but ${route} renders "${expH1}"`);
+    ctx.dom.window.close();
+  }
+  // Probe flip: on the apex host with a reachable subdomain, nav links go pretty.
+  const apex = loadPage('/account', 'https://www.azan.co.za');
+  await settle(); await settle();
+  const flipped = apex.window.document.querySelector('[data-subdomain="account"]');
+  if (!flipped) fail('subdomain flip', 'no [data-subdomain="account"] link rendered');
+  else if (flipped.getAttribute('href') !== 'https://account.azan.co.za/') fail('subdomain flip', `account link href=${flipped.getAttribute('href')} (expected https://account.azan.co.za/ after live probe)`);
+  apex.dom.window.close();
+  // Negative: non-AZAN hosts always keep working path links.
+  const local = loadPage('/account');
+  await settle();
+  const localLink = local.window.document.querySelector('[data-subdomain="account"]');
+  if (localLink && localLink.getAttribute('href') !== '/account') fail('subdomain flip', `non-AZAN host link unexpectedly flipped: ${localLink.getAttribute('href')}`);
+  local.dom.window.close();
+  note(`subdomain pass: ${entries.length} entry points render their sections at the root; probe flip verified`);
+}
+
 async function runPass(mode) {
   URL_BASE = mode === 'base' ? '/azan' : '';
   shellHtml = readFileSync('dist/index.html', 'utf8');
@@ -315,6 +352,7 @@ async function runPass(mode) {
   note(`${mode} pass: visited ${routes.length} routes directly, click-tested ${clicked} non-canonical runtime links`);
 
   await widgetTests(mode);
+  if (mode === 'offline') await subdomainTests();
 }
 
 function build(live, base = false) {

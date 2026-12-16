@@ -88,6 +88,10 @@ assert.ok(existsSync('dist/services/index.html'), 'legacy /services redirect stu
 assert.match(js, /['"]\/services['"]:\s*['"]\/guidance['"]/, 'router alias /services -> /guidance should be wired');
 assert.match(js, /if \(path === '\/'\) return homeMarkup;/, 'routeContent must render the home page for / — Home navigation must never show the 404 section');
 assert.match(js, /const homeMarkup = main\?\.innerHTML/, 'home shell snapshot should be captured before the first render');
+assert.match(js, /const SUBDOMAIN_ROUTES = \{/, 'subdomain entry points should be defined in main.js');
+assert.match(js, /probeSubdomain/, 'subdomain links should flip only after a live probe');
+assert.match(js, /data-subdomain/, 'subdomain nav attributes should be wired');
+assert.match(readFileSync('index.html', 'utf8'), /data-subdomain="booking"/, 'header booking link should carry data-subdomain');
 assert.match(home, /platform-band/, 'home should present the six platform divisions');
 assert.match(home, /href="\/culture"/, 'home should link to the Culture Library');
 assert.match(home, /href="\/learn"/, 'home should link to the learning hub');
