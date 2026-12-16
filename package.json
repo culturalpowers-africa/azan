@@ -23,7 +23,7 @@
     "test:runtime": "node tests/runtime.mjs --all"
   },
   "devDependencies": {
-    "jsdom": "^31.3.0",
+    "jsdom": "^26.1.0",
     "vite": "^6.4.6"
   }
 }
