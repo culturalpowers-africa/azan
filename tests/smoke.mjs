@@ -86,6 +86,8 @@ assert.match(home, /data-mobile-tabbar/, 'mobile tab bar mount should exist in t
 assert.doesNotMatch(home, /href="#top"/, 'Home links must point to / — #top re-renders the current page');
 assert.ok(existsSync('dist/services/index.html'), 'legacy /services redirect stub should be built');
 assert.match(js, /['"]\/services['"]:\s*['"]\/guidance['"]/, 'router alias /services -> /guidance should be wired');
+assert.match(js, /if \(path === '\/'\) return homeMarkup;/, 'routeContent must render the home page for / — Home navigation must never show the 404 section');
+assert.match(js, /const homeMarkup = main\?\.innerHTML/, 'home shell snapshot should be captured before the first render');
 assert.match(home, /platform-band/, 'home should present the six platform divisions');
 assert.match(home, /href="\/culture"/, 'home should link to the Culture Library');
 assert.match(home, /href="\/learn"/, 'home should link to the learning hub');

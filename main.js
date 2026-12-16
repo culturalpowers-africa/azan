@@ -664,6 +664,7 @@ const genericPage = (page) => {
 };
 
 const routeContent = (path) => {
+  if (path === '/') return homeMarkup;
   if (path === '/guidance') return guidancePage();
   if (path === '/dreams') return dreamsPage();
   if (path === '/approach') return approachPage();

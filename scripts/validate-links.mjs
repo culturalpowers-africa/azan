@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { ADDITIONAL_SERVICES } from '../data/services-additional.mjs';
 
 const routes = new Set(JSON.parse(readFileSync('public/manus-routes.json', 'utf8')).routes.map((r) => r.path));
 const mainJs = readFileSync('main.js', 'utf8');
@@ -11,18 +12,43 @@ const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
   return e.isDirectory() ? walk(full) : [full];
 });
 
-// --- What the SPA router can render ---
-const handled = new Set(['/']);
-for (const m of mainJs.matchAll(/path === '(\/[^']*)'/g)) handled.add(m[1]);
+// --- What the SPA router can render — derived strictly from routeContent's own source ---
+const routeContentBody = mainJs.match(/const routeContent = \(path\) => \{([\s\S]*?)\n\};/)?.[1] || '';
+if (!routeContentBody) errors.push('could not locate routeContent in main.js — validator cannot prove routes render');
+const handled = new Set();
+for (const m of routeContentBody.matchAll(/path === '(\/[^']*)'/g)) handled.add(m[1]);
+if (!handled.has('/')) errors.push("routeContent does not handle '/' — client-side Home navigation (logo, Home tab, back button) renders the 404 page");
+if (handled.has('/') && !/return homeMarkup/.test(routeContentBody)) errors.push("routeContent '/' branch must return homeMarkup (the captured home shell)");
+
 const servicesBlock = mainJs.match(/const services = \{([\s\S]*?)\n\};/)?.[1] || '';
 const serviceKeys = [...servicesBlock.matchAll(/^  (\w+): \{/gm)].map((m) => m[1]);
 serviceKeys.forEach((k) => handled.add(`/services/${k}`));
-const contentFiles = walk('content').filter((f) => f.endsWith('.json'));
+
+// Content pages: mirror the runtime glob exactly (content/pages/**/*.json)
+const contentFiles = walk('content/pages').filter((f) => f.endsWith('.json'));
 for (const file of contentFiles) {
   const data = JSON.parse(readFileSync(file, 'utf8'));
   if (data && typeof data.path === 'string') handled.add(data.path);
+  else errors.push(`content page without a path field: ${file}`);
 }
-routes.forEach((r) => { if (r.startsWith('/services/catalogue/')) handled.add(r); });
+
+// Defined catalogue services: 14 signature (serviceCatalog in main.js) + 66 additional (data file)
+const catalogBlock = mainJs.match(/const serviceCatalog = \[([\s\S]*?)\n\];/)?.[1] || '';
+const signatureIds = [...catalogBlock.matchAll(/id: '([^']+)'/g)].map((m) => m[1]);
+if (signatureIds.length !== 14) errors.push(`expected 14 signature services in serviceCatalog, found ${signatureIds.length}`);
+const definedIds = new Set([...signatureIds, ...ADDITIONAL_SERVICES.map((s) => s.id)]);
+definedIds.forEach((id) => handled.add(`/services/catalogue/${id}`));
+const routeCatalogueIds = new Set([...routes].filter((r) => r.startsWith('/services/catalogue/')).map((r) => r.split('/').pop()));
+for (const id of definedIds) if (!routeCatalogueIds.has(id)) errors.push(`defined service ${id} renders in the app but has no prerendered route`);
+for (const id of routeCatalogueIds) if (!definedIds.has(id)) errors.push(`catalogue route ${id} is not a defined service (would 404 in the router)`);
+
+// catalogueByKey targets in detailPage must be real signature services
+const byKey = mainJs.match(/const catalogueByKey = \{([^}]*)\}/)?.[1] || '';
+for (const m of byKey.matchAll(/'([^']+)'/g)) if (!signatureIds.includes(m[1])) errors.push(`catalogueByKey target ${m[1]} is not in serviceCatalog`);
+
+// Database-driven slugs (481 generated pathways) must never become hrefs — they are not defined services
+if (mainJs.includes('/services/catalogue/${entry')) errors.push('expanded pathway slug used as a catalogue href — database slugs are not defined services and 404');
+if (mainJs.includes('/services/catalogue/${slug')) errors.push('raw slug used as a catalogue href — database slugs are not defined services and 404');
 
 // --- Aliases registered in the router ---
 const aliasBlock = mainJs.match(/const ROUTE_ALIASES = \{([^}]*)\}/)?.[1] || '';
@@ -39,15 +65,7 @@ for (const r of routes) if (!handled.has(r)) errors.push(`route rendered as 404 
 // --- 2. Every /services/<key> the router serves must be a real route
 for (const k of serviceKeys) if (!routes.has(`/services/${k}`)) errors.push(`/services/${k} handled by router but has no route`);
 
-// --- 3. Every catalogue route id must exist in the service data
-const dataText = `${mainJs}\n${readFileSync('data/services-additional.mjs', 'utf8')}`;
-for (const r of routes) {
-  if (!r.startsWith('/services/catalogue/')) continue;
-  const id = r.split('/').pop();
-  if (!dataText.includes(`'${id}'`) && !dataText.includes(`"${id}"`)) errors.push(`catalogue route without service data: ${id}`);
-}
-
-// --- 4. Every literal internal href must resolve
+// --- 3. Every literal internal href must resolve
 const staticFiles = new Set(['/favicon.ico', '/favicon.svg', '/favicon-32.png', '/apple-touch-icon.png', '/icon-192.png', '/icon-512.png', '/site.webmanifest', '/robots.txt', '/sitemap.xml', '/og-image.jpg']);
 for (const f of staticFiles) if (!existsSync(`public${f}`)) errors.push(`static file missing: public${f}`);
 
@@ -63,6 +81,7 @@ for (const file of contentFiles) {
     if (Array.isArray(o)) o.forEach(visit);
     else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) {
       if ((k === 'path' || k === 'href') && typeof v === 'string' && v.startsWith('/')) hrefs.add(v);
+      if (k === 'items' && Array.isArray(v)) v.forEach((item) => { if (item && typeof item === 'object' && typeof item.path === 'string' && item.path.startsWith('/')) hrefs.add(item.path); });
       visit(v);
     }
   };
@@ -79,14 +98,14 @@ for (const h of hrefs) {
   if (!routes.has(n) && !handled.has(n) && !staticFiles.has(n)) errors.push(`unresolved href: ${h}`);
 }
 
-// --- 5. Template patterns must have backing routes
+// --- 4. Template patterns must have backing routes
 if (![...routes].some((r) => r.startsWith('/services/catalogue/'))) errors.push('template /services/catalogue/${id} has no backing routes');
 
-// --- 6. Home links must go to /, never #top (which re-renders the current page)
+// --- 5. Home links must go to /, never #top (which re-renders the current page)
 if (indexHtml.includes('href="#top"') || mainJs.includes('href="#top"')) errors.push('href="#top" found — Home links must point to /');
 
 if (errors.length) {
   console.error(`Link validation failed (${errors.length}):\n${errors.map((e) => ` - ${e}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`Links valid: ${checked} literal internal hrefs resolve; ${routes.size} routes all render (no in-app 404s); ${Object.keys(aliases).length} legacy aliases registered.`);
+console.log(`Links valid: ${checked} literal internal hrefs resolve; ${routes.size} routes all render (incl. / via homeMarkup); ${definedIds.size} defined services match their routes; ${Object.keys(aliases).length} legacy aliases registered.`);

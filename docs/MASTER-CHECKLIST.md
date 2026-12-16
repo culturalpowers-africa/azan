@@ -113,7 +113,7 @@ credential, provider or professional the website cannot invent.
 - [x] Staging environment (Vercel preview deployments per PR)
 - [x] End-to-end testing (build + smoke over all 128 routes in CI)
 - [x] Mobile testing (responsive system; verified layouts at phone widths)
-- [x] Link integrity (CI link validator — every internal href resolves to a live route; router aliases + redirect stubs for legacy paths such as /services)
+- [x] Link integrity (CI link validator — every internal href resolves to a live route; router aliases + redirect stubs for legacy paths such as /services; Home navigation restores the home page — never the 404 section)
 - [x] Mobile app-style navigation (bottom tab bar — Home, Services, Book, Culture, Account — with 3D orb icons and safe-area support; icon menu sheet for all other pages)
 - [x] Launch checklist (this document + PR gates)
 - [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
