@@ -33,6 +33,8 @@ jobs:
         run: npm run check:culture
       - name: Validate the 499-pathway expanded catalogue
         run: npm run check:expanded
+      - name: Validate every internal link resolves to a real route
+        run: npm run check:links
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
       - name: Build + smoke test all routes, meta, assets, features
@@ -45,6 +47,16 @@ jobs:
           echo "JS bytes: $js"
           test "$css" -lt 150000
           test "$js" -lt 320000
+      - name: Runtime browser test — every route renders, every link clicks, widgets work
+        run: npm run test:runtime
+      - name: Verify GitHub Pages base-path build (/azan/)
+        run: |
+          VITE_BASE_PATH=/azan/ npm run build
+          test -f dist/services/index.html
+          test -f dist/404.html
+          grep -q '/azan/assets/' dist/index.html
+          node tests/runtime.mjs --base
+          npm run build
 
   deploy-production:
     # Runs ONLY after tests pass on a push to main (i.e. after a green PR merges).

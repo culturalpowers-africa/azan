@@ -118,8 +118,58 @@ const ICONS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/>',
   waves: '<path d="M2.5 9c2.2 0 2.2 1.8 4.5 1.8S9.2 9 11.5 9s2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/><path d="M2.5 14.5c2.2 0 2.2 1.8 4.5 1.8s2.2-1.8 4.5-1.8 2.2 1.8 4.5 1.8 2.2-1.8 4.5-1.8"/>',
   diamond: '<path d="M12 3l7 9-7 9-7-9z"/><path d="M12 8.5l3.2 3.5L12 15.5l-3.2-3.5z"/>',
-  arrow: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h7M13 8.5 16.5 12 13 15.5"/>'
+  arrow: '<circle cx="12" cy="12" r="8.5"/><path d="M8 12h7M13 8.5 16.5 12 13 15.5"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
+  calendar: '<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M7.5 14.5h2M12 14.5h2M16.5 14.5h.01"/>',
+  book: '<path d="M12 7.2C10.4 5.6 7.9 4.9 4 4.9v13.7c3.9 0 6.4.7 8 2.3 1.6-1.6 4.1-2.3 8-2.3V4.9c-3.9 0-6.4.7-8 2.3z"/><path d="M12 7.2v13.7"/>',
+  user: '<circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c1.1-3.1 3.9-4.7 7.2-4.7s6.1 1.6 7.2 4.7"/>',
+  chat: '<path d="M12 3.5a8.5 8.5 0 0 1 8.5 8.5c0 4.7-3.8 8.5-8.5 8.5-1.1 0-2.2-.2-3.2-.6L4 21l1.1-3.4A8.5 8.5 0 1 1 12 3.5z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/>',
+  bookmark: '<path d="M7 3.5h10V21l-5-4.2L7 21z"/>'
 };
+
+const MOBILE_TABS = [
+  { href: '/', label: 'Home', icon: 'home', match: (path) => path === '/' || path === '' },
+  { href: '/guidance', label: 'Services', icon: 'grid', sub: 'services', match: (path) => path.startsWith('/guidance') || path.startsWith('/services/') },
+  { href: '/booking', label: 'Book', icon: 'calendar', center: true, sub: 'booking', match: (path) => path.startsWith('/booking') },
+  { href: '/culture', label: 'Culture', icon: 'book', sub: 'culture', match: (path) => path.startsWith('/culture') },
+  { href: '/account', label: 'Account', icon: 'user', sub: 'account', match: (path) => path.startsWith('/account') }
+];
+
+const renderMobileTabBar = () => {
+  const bar = document.querySelector('[data-mobile-tabbar]');
+  if (!bar || bar.children.length) return;
+  bar.innerHTML = MOBILE_TABS.map((tab) => `<a class="tab-item${tab.center ? ' tab-center' : ''}" href="${tab.href}"${tab.sub ? ' data-subdomain="' + tab.sub + '"' : ''} data-tab="${tab.label}" aria-label="${tab.label}"><span class="tab-orb" aria-hidden="true">${svgIcon(ICONS[tab.icon])}</span><span class="tab-label">${tab.label}</span></a>`).join('');
+};
+
+const syncMobileTabBar = (path) => {
+  const current = path || location.pathname;
+  document.querySelectorAll('.mobile-tabbar .tab-item').forEach((link) => {
+    const tab = MOBILE_TABS.find((item) => item.label === link.dataset.tab);
+    const active = tab ? tab.match(current) : false;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+  });
+};
+
+const NAV_ICONS = { '/': 'home', '/guidance': 'grid', '/culture': 'book', '/learn': 'spark', '/dreams': 'moon', '/journal': 'bookmark', '/approach': 'compass', '/contact': 'chat' };
+
+const decorateNavIcons = () => {
+  document.querySelectorAll('.site-nav a').forEach((link) => {
+    if (link.querySelector('.nav-ic')) return;
+    const raw = link.getAttribute('href') || '';
+    let key = NAV_ICONS[raw];
+    if (!key) { try { key = NAV_ICONS[stripBase(new URL(link.href).pathname)]; } catch { key = null; } }
+    if (!key || !ICONS[key]) return;
+    const span = document.createElement('span');
+    span.className = 'nav-ic';
+    span.setAttribute('aria-hidden', 'true');
+    span.innerHTML = svgIcon(ICONS[key]);
+    link.prepend(span);
+  });
+};
+
+renderMobileTabBar();
+decorateNavIcons();
 
 const serviceCatalog = [
   { id: 'dreams', category: 'Reflection', division: 'Reflection', icon: svgIcon(ICONS['moon']), image: 'dreams', title: 'Dream interpretation', summary: 'Explore recurring images, feelings, symbols, and memories without a one-size-fits-all dictionary.', planDivision: 'Spiritual Reflection & Personal Guidance', audience: 'For you if a dream keeps returning, or a person, place or symbol stays with you after waking.', includes: ['A guided exploration of the dream scene, feelings and memories it brings up', 'Reflection on personal symbolism rather than a one-size-fits-all dream dictionary', 'Notes and a practical prompt to carry into ordinary life'], duration: '45–60 minutes', price: 'Confirmed before booking', practitioner: 'Assigned and verified before confirmation', delivery: 'Confirmed on enquiry', booking: 'Agreed in writing before any payment', faqQ: 'What if I only remember part of the dream?', faqA: 'Bring what you remember — an image, a feeling, or the moment before waking. Partial dreams are enough to begin.', },
@@ -276,7 +326,7 @@ const openPathwayModal = (entry) => {
   modalTrigger = document.activeElement;
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul>${entry.receives && entry.receives.length && entry.receives.join('|') !== entry.includes.join('|') ? `<h3>What you receive</h3><ul>${entry.receives.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}${entry.preparation ? `<h3>Preparation</h3><p>${entry.preparation}</p>` : ''}${entry.limitations && entry.limitations.length ? `<h3>Limitations</h3><ul>${entry.limitations.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}<div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello AZAN, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
   updateFavouritesButtons();
-  if (!modal.open) modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -287,7 +337,7 @@ const openGuideModal = (guide) => {
   const steps = Array.isArray(guide.steps) ? guide.steps : [];
   const prompts = Array.isArray(guide.prompts) ? guide.prompts : [];
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></div><div class="modal-copy"><p class="eyebrow">${guide.kind === 'practice' ? 'CULTURAL PRACTICE' : 'FAMILY PROBLEM GUIDE'} · ${escapeHtml(guide.division)}</p><h2 id="service-modal-title">${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p>${steps.length ? `<h3>Steps</h3><ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}${prompts.length ? `<h3>Reflect on</h3><ul>${prompts.map((prompt) => `<li>${escapeHtml(prompt)}</li>`).join('')}</ul>` : ''}${guide.cultural_context ? `<p>${escapeHtml(guide.cultural_context)}</p>` : ''}<p class="form-notice">${guide.sensitivity === 'context-required' ? 'Adapt this guide with your family elders and your own traditions.' : 'A reflective guide — adapt with your family elders and your own traditions.'}</p><div class="service-actions"><a class="gold-button inline-button" href="/booking" data-close-modal-link>Book a related conversation <span aria-hidden="true">↗</span></a><a class="outline-button" href="/culture" data-close-modal-link>Back to Culture Library <span aria-hidden="true">→</span></a></div></div>`;
-  if (!modal.open) modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -614,6 +664,7 @@ const genericPage = (page) => {
 };
 
 const routeContent = (path) => {
+  if (path === '/') return homeMarkup;
   if (path === '/guidance') return guidancePage();
   if (path === '/dreams') return dreamsPage();
   if (path === '/approach') return approachPage();
@@ -641,6 +692,7 @@ const setActiveNav = (path) => {
     const isGuidanceDetail = target === '/guidance' && path.startsWith('/services/');
     link.classList.toggle('is-active', target === path || isGuidanceDetail || (path === '/' && target === '/'));
   });
+  syncMobileTabBar(path);
 };
 
 const normalizeInternalLinks = () => {
@@ -2130,7 +2182,7 @@ const openModal = (key) => {
   if (!modal || !modalContent || !service) return;
   modalTrigger = document.activeElement;
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${service.image}')"></div><div class="modal-copy"><p class="eyebrow">${service.eyebrow}</p><h2 id="service-modal-title">${service.title}</h2><p>${service.short}</p><a class="gold-button inline-button" href="/contact?topic=${key}">Ask about this service <span>↗</span></a></div>`;
-  modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -2138,19 +2190,72 @@ const openModal = (key) => {
 const closeModal = () => {
   if (!modal) return;
   modal.classList.remove('is-entering');
-  modal.close();
+  if (modal.open) { try { modal.close(); } catch { modal.open = false; } }
   modalTrigger?.focus?.();
   modalTrigger = null;
 };
 
+const ROUTE_ALIASES = { '/services': '/guidance', '/services/catalogue': '/guidance', '/catalogue': '/guidance', '/home': '/' };
+
+const SUBDOMAIN_ROUTES = { account: '/account', booking: '/booking', services: '/guidance', culture: '/culture', learn: '/learn', admin: '/admin' };
+
+const subdomainLabel = (host = window.location.hostname) => {
+  const parts = host.split('.');
+  return parts.length > 2 ? parts[0] : '';
+};
+const subdomainRouteForHost = () => SUBDOMAIN_ROUTES[subdomainLabel()] || '';
+
+const SUBDOMAIN_PROBE_KEY = 'azan-subdomain-live';
+const probeSubdomain = async (sub, apex) => {
+  let cache = {};
+  try { cache = JSON.parse(sessionStorage.getItem(SUBDOMAIN_PROBE_KEY) || '{}'); } catch { cache = {}; }
+  if (sub in cache) return cache[sub];
+  let live = false;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 2500);
+    await fetch(`https://${sub}.${apex}/`, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+    clearTimeout(timer);
+    live = true;
+  } catch { live = false; }
+  cache[sub] = live;
+  try { sessionStorage.setItem(SUBDOMAIN_PROBE_KEY, JSON.stringify(cache)); } catch { /* private mode */ }
+  return live;
+};
+
+// Nav links carry data-subdomain="<label>". They stay as fast in-app paths until
+// that subdomain verifiably answers, then flip to the pretty subdomain URL —
+// so the site can never link anyone to a subdomain that does not exist yet.
+const applySubdomainLinks = () => {
+  const host = window.location.hostname;
+  if (!host.endsWith('azan.co.za')) return;
+  const apex = host.replace(/^www\./, '');
+  const bySub = {};
+  document.querySelectorAll('[data-subdomain]').forEach((link) => { (bySub[link.dataset.subdomain] ||= []).push(link); });
+  Object.keys(bySub).forEach(async (sub) => {
+    if (await probeSubdomain(sub, apex)) bySub[sub].forEach((link) => link.setAttribute('href', `https://${sub}.${apex}/`));
+  });
+};
+
+const normalizePath = (path) => path.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase() || '/';
+
 const renderRoute = (path, push = false) => {
-  const cleanPath = path.split('?')[0].replace(/\/$/, '') || '/';
-  if (push) window.history.pushState({}, '', routeHref(path));
+  const [rawPath, rawQuery] = path.split('?');
+  let cleanPath = normalizePath(rawPath || '/');
+  const aliasTarget = ROUTE_ALIASES[cleanPath];
+  if (aliasTarget) {
+    cleanPath = aliasTarget;
+    window.history.replaceState({}, '', `${routeHref(cleanPath)}${rawQuery ? `?${rawQuery}` : ''}`);
+  } else if (push) {
+    window.history.pushState({}, '', `${routeHref(cleanPath)}${rawQuery ? `?${rawQuery}` : ''}`);
+  }
   if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); }
   const metadata = routeMeta[cleanPath] || { title: 'AZAN — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
-  document.querySelector('link[rel="canonical"]')?.setAttribute('href', window.location.href.split('?')[0]);
+  const canonicalParts = window.location.hostname.split('.');
+  const canonicalHost = canonicalParts.length > 2 && window.location.hostname.endsWith('azan.co.za') ? `www.${canonicalParts.slice(1).join('.')}` : window.location.hostname;
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${window.location.protocol}//${canonicalHost}${window.location.pathname}`);
   normalizeInternalLinks();
   setActiveNav(cleanPath);
   bindInquiryForms();
@@ -2174,6 +2279,7 @@ const renderRoute = (path, push = false) => {
   const heading = main?.querySelector('h1');
   if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
   if (announcer) announcer.textContent = metadata.title;
+  applySubdomainLinks();
   closeMenu();
 };
 
@@ -2193,6 +2299,7 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link || link.target === '_blank' || link.origin !== window.location.origin) return;
   if (link.hash && stripBase(link.pathname) === stripBase(window.location.pathname)) return;
+  if (link.dataset.subdomain && subdomainLabel() === link.dataset.subdomain && SUBDOMAIN_ROUTES[link.dataset.subdomain]) { event.preventDefault(); renderRoute(SUBDOMAIN_ROUTES[link.dataset.subdomain]); return; }
   const path = stripBase(link.pathname);
   if (!path.startsWith('/')) return;
   event.preventDefault(); renderRoute(path + link.search, true);
@@ -2201,7 +2308,7 @@ document.addEventListener('click', (event) => {
 modalClose?.addEventListener('click', closeModal);
 modal?.addEventListener('click', (event) => { if (event.target === modal) closeModal(); });
 const canonicalizeBrowserPath = () => {
-  const cleanPath = stripBase(window.location.pathname);
+  const cleanPath = normalizePath(stripBase(window.location.pathname));
   const canonicalPath = routeHref(cleanPath);
   if (window.location.pathname !== canonicalPath) window.history.replaceState({}, '', `${canonicalPath}${window.location.search}${window.location.hash}`);
   return cleanPath;
@@ -2253,3 +2360,5 @@ bindLibrarySearch();
 prepareMotionTargets();
 const initialPath = canonicalizeBrowserPath();
 if (initialPath !== '/') renderRoute(initialPath);
+else if (subdomainRouteForHost()) renderRoute(subdomainRouteForHost());
+applySubdomainLinks();
