@@ -15,14 +15,29 @@ const note = (msg) => notes.push(msg);
 const LIVE_ROUTES = ['/', '/guidance', '/culture', '/learn', '/booking', '/account', '/practitioners', '/admin', '/resources', '/services/love', '/services/catalogue/dreams', '/faq', '/dreams', '/contact', '/trust'];
 
 // --- Fixtures for the stubbed Supabase REST API (live mode) ---
+const REAL_DIVISIONS = ['Relationships & Family', 'Spiritual Reflection & Personal Guidance', 'African Heritage & Culture', 'Purpose & Personal Development', 'Ancestral Heritage & Reflection', 'African Learning & Community'];
+const REAL_CATEGORIES = ['Relationships', 'Ancestral work', 'Reflection', 'Purpose', 'Grounding', 'Learning'];
+const REAL_IMAGE_KEYS = ['ancestors', 'business', 'communication', 'community', 'dreams', 'dreamsnight', 'future', 'gathering', 'hands', 'lineage', 'marriage', 'newlove', 'opportunity', 'protection', 'reflection', 'release'];
 const serviceRows = Array.from({ length: 405 }, (_, i) => ({
-  slug: `gen-pathway-${i}`, title: `Guided pathway ${i} — Reflection`, division: 'Reflection', category: 'Reflection',
-  problem: 'Reflection', summary: 'A reflective pathway for testing.', suitable_for: 'Anyone',
-  includes: ['A guided conversation'], duration_minutes: 45, image_key: 'ancestors',
+  slug: `gen-pathway-${i}`,
+  title: `Guided pathway ${i} — ${REAL_CATEGORIES[i % 6]}`,
+  division: REAL_DIVISIONS[i % 6],
+  category: REAL_CATEGORIES[i % 6],
+  problem: i % 7 === 0 ? null : `Problem theme ${i}`,
+  summary: 'A reflective pathway for testing.',
+  suitable_for: i % 5 === 0 ? '' : 'Anyone seeking reflective guidance',
+  includes: i % 4 === 0 ? [] : ['A guided conversation'],
+  duration_minutes: i % 9 === 0 ? 45 : null,
+  image_key: REAL_IMAGE_KEYS[i % 16],
 }));
 const FIXTURES = {
   guides: [{ slug: 'test-guide', kind: 'practice', title: 'Grounding at home', division: 'Reflection', summary: 'A simple grounding practice.', steps: ['Breathe slowly', 'Notice your surroundings'], prompts: ['What feels steady right now?'], cultural_context: '', image_key: 'gathering', sensitivity: 'standard' }],
-  learning_items: [{ kind: 'article', title: 'Understanding dreams', audience: 'Everyone', format: 'Reading', media_key: 'reflection' }],
+  learning_items: [
+    { kind: 'course', title: 'Beginning with family memory', audience: 'Adults exploring lineage', format: 'Articles and guided prompts', media_key: null },
+    { kind: 'workshop', title: 'Boundaries in love and family', audience: 'Couples and families', format: 'Workshop format in development', media_key: null },
+    { kind: 'article', title: 'Keeping a dream journal', audience: 'Anyone', format: 'Article with nightly prompts', media_key: 'dreamsnight' },
+    { kind: 'article', title: 'A grounding routine for busy weeks', audience: 'Anyone feeling scattered', format: 'Article', media_key: null },
+  ],
   services: serviceRows,
   practitioners: [], favourites: [], bookings: [], journal_entries: [], profiles: [],
   support_requests: [], consents: [], user_roles: [], reviews: [], session_notes: [], audit_logs: [],
@@ -61,7 +76,7 @@ function loadPage(path, origin) {
       window.scrollTo = () => {};
       if (window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = () => {};
       window.open = (u) => { opened.push(String(u)); return null; };
-      window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+      window.IntersectionObserver = class { constructor(cb) { this.cb = cb; } observe(el) { try { this.cb([{ isIntersecting: true, target: el }], this); } catch {} } unobserve() {} disconnect() {} takeRecords() { return []; } };
       window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       const ctx2d = new Proxy({}, { get: (t, p) => (p === 'canvas' ? null : () => undefined), set: () => true });
       window.HTMLCanvasElement.prototype.getContext = (type) => (type === '2d' ? ctx2d : null);
@@ -107,6 +122,21 @@ async function widgetTests(mode) {
   const where = `${mode} widgets`;
   const fresh = async (path) => { const ctx = loadPage(path); await settle(); return ctx; };
   const done = (ctx) => { [...new Set(ctx.errors)].forEach((e) => fail(where, e)); ctx.dom.window.close(); };
+
+  
+  { // Hero counters must settle exactly on their targets (no overshoot)
+    const ctx = await fresh('/');
+    const counters = [...ctx.window.document.querySelectorAll('[data-count]')];
+    if (!counters.length) fail(where, 'no [data-count] elements on home');
+    const deadline = Date.now() + 3000;
+    while (Date.now() < deadline && !counters.every((el) => el.textContent === el.dataset.count)) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    counters.forEach((el) => {
+      if (el.textContent !== el.dataset.count) fail(where, `counter settled at "${el.textContent}", expected ${el.dataset.count}`);
+    });
+    done(ctx);
+  }
 
   { // Menu toggle + theme toggle + hero form on home
     const ctx = await fresh('/');
@@ -266,6 +296,8 @@ async function widgetTests(mode) {
     done(ctx);
     const learn = await fresh('/learn');
     if (!learn.window.document.querySelector('.learn-card')) fail(where, 'live learning library rendered no cards (fixture missing)');
+    const mediaUrls = new Set([...learn.window.document.querySelectorAll('.learn-card [style]')].map((el) => el.getAttribute('style')));
+    if (mediaUrls.size < 2) fail(where, `live learning cards share a single image (${mediaUrls.size} distinct)`);
     done(learn);
   }
 }

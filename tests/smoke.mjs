@@ -90,6 +90,7 @@ assert.match(js, /if \(path === '\/'\) return homeMarkup;/, 'routeContent must r
 assert.match(js, /const homeMarkup = main\?\.innerHTML/, 'home shell snapshot should be captured before the first render');
 assert.match(js, /const SUBDOMAIN_ROUTES = \{/, 'subdomain entry points should be defined in main.js');
 assert.match(js, /probeSubdomain/, 'subdomain links should flip only after a live probe');
+assert.match(js, /p >= 1 \? target : Math\.min\(target/, 'hero counters must be clamped to their exact targets');
 assert.match(js, /data-subdomain/, 'subdomain nav attributes should be wired');
 assert.match(readFileSync('index.html', 'utf8'), /data-subdomain="booking"/, 'header booking link should carry data-subdomain');
 assert.match(home, /platform-band/, 'home should present the six platform divisions');
