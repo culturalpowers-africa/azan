@@ -24,7 +24,7 @@ const serviceRows = Array.from({ length: 405 }, (_, i) => ({
   division: REAL_DIVISIONS[i % 6],
   category: REAL_CATEGORIES[i % 6],
   problem: i % 7 === 0 ? null : `Problem theme ${i}`,
-  summary: 'A reflective pathway for testing.',
+  summary: `Reflective pathway for ${i % 7 === 0 ? 'Guided pathway ' + i : 'Problem theme ' + i}: a calm, culturally respectful conversation and practical next steps.`,
   suitable_for: i % 5 === 0 ? '' : 'Anyone seeking reflective guidance',
   includes: i % 4 === 0 ? [] : ['A guided conversation'],
   duration_minutes: i % 9 === 0 ? 45 : null,
@@ -135,6 +135,22 @@ async function widgetTests(mode) {
     counters.forEach((el) => {
       if (el.textContent !== el.dataset.count) fail(where, `counter settled at "${el.textContent}", expected ${el.dataset.count}`);
     });
+    done(ctx);
+  }
+
+
+  { // Service detail must never repeat the same list under two headings
+    const ctx = await fresh('/services/catalogue/dreams');
+    const groups = [...ctx.window.document.querySelectorAll('.detail-main .detail-notes')].map((el) => el.textContent.replace(/\s+/g, ' ').trim());
+    const seen = new Set();
+    groups.forEach((g) => { if (seen.has(g)) fail(where, 'service detail repeats an identical list block'); seen.add(g); });
+    done(ctx);
+  }
+  { // Expanded pathway cards must not all share one templated summary
+    const ctx = await fresh('/guidance');
+    const summaries = [...ctx.window.document.querySelectorAll('.expanded-card h3 + p')].map((el) => el.textContent.trim());
+    const distinct = new Set(summaries).size;
+    if (distinct < 5) fail(where, `expanded pathway summaries look templated (${distinct} distinct of ${summaries.length})`);
     done(ctx);
   }
 

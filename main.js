@@ -295,6 +295,21 @@ const expandedExtras = [
   { slug: 'learning-path-consultation', title: 'Learning path consultation', division: 'African Learning & Community', category: 'Reflection', image: 'community', problem: 'Choosing a learning path', format: 'Learning consultation', summary: 'Choose a learning path — family memory, dreams, boundaries, grounding at home, or purpose and work.', audience: 'For learners, families, schools and community groups planning reflective learning.', includes: ['A conversation about your learning goal and audience', 'A recommended path from the learning hub', 'Next steps for articles, workshops or group sessions'], duration: 'Confirmed on enquiry' }
 ];
 
+const EXPANDED_CATEGORY_CLOSERS = {
+  'Relationships': 'You leave with words for the conversation you have been avoiding, and a calmer way to hold your boundary.',
+  'Ancestral work': 'You leave with a clearer sense of where you stand with those who came before you, and one respectful next step.',
+  'Reflection': 'You leave with your thoughts in order, a short written note of what surfaced, and a small practice for the week ahead.',
+  'Purpose': 'You leave with the decision clearer, the costs named honestly, and a dated next step you chose yourself.',
+  'Grounding': 'You leave with the space feeling calmer, a simple home practice, and a date to check in on how it is holding.',
+  'Learning': 'You leave with a reading path, prompts to work through at home, and a way to share what you learn with family.'
+};
+const pathwaySummary = (problemTitle, formatLabel, category) => {
+  const format = String(formatLabel || 'Guidance conversation');
+  const article = /^[aeiou]/i.test(format) ? 'An' : 'A';
+  return `${article} ${format.toLowerCase()} for ${String(problemTitle || 'your situation').toLowerCase()}. ${EXPANDED_CATEGORY_CLOSERS[category] || 'A calm, culturally respectful conversation and practical next steps.'}`;
+};
+const isTemplatedSummary = (text) => /^Reflective pathway for /i.test(text || '');
+
 let expandedServices = EXPANDED_PROBLEMS.flatMap((problem) => EXPANDED_FORMATS.map((format) => ({
   slug: `${problem.slug}-${format.slug}`,
   title: `${problem.title} — ${format.label}`,
@@ -303,7 +318,7 @@ let expandedServices = EXPANDED_PROBLEMS.flatMap((problem) => EXPANDED_FORMATS.m
   image: problem.image,
   problem: problem.title,
   format: format.label,
-  summary: `Reflective pathway for ${problem.title.toLowerCase()}: a calm, culturally respectful conversation and practical next steps.`,
+  summary: pathwaySummary(problem.title, format.label, problem.category),
   audience: `For people facing ${problem.title.toLowerCase()} who want ${format.label.toLowerCase()} with care and clear boundaries.`,
   includes: [`A respectful session focused on ${problem.title.toLowerCase()}`, 'Culturally grounded reflection prompts and a home practice you choose', 'A grounded next step agreed with you — no outcome is guaranteed'],
   duration: 'Confirmed on enquiry'
@@ -433,7 +448,7 @@ const catalogueDetailPage = (service) => {
     <div class="detail-layout"><div class="detail-main">
       <p class="eyebrow">WHO THIS IS FOR</p><h2>${service.audience}</h2>
       ${listBlock('WHAT THE PRACTITIONER DOES', 'What happens during the consultation.', service.includes)}
-      ${listBlock('WHAT YOU RECEIVE', 'What you take away from the session.', service.receives)}
+      ${listBlock('WHAT YOU RECEIVE', 'What you take away from the session.', (service.receives || []).join('|') !== (service.includes || []).join('|') ? service.receives : [])}
       <p class="eyebrow">HOW IT WORKS</p><h2>Method, preparation and pace.</h2>
       <p>${service.method}</p>
       <div class="detail-notes"><div class="detail-note"><span>01</span><p><strong>Preparation:</strong> ${service.preparation}</p></div><div class="detail-note"><span>02</span><p><strong>Consent:</strong> ${service.consent}</p></div><div class="detail-note"><span>03</span><p><strong>Follow-up:</strong> ${service.followup}</p></div></div>
@@ -1263,7 +1278,7 @@ const bindExpandedLibrary = () => {
       .then((rows) => {
         if (!Array.isArray(rows) || rows.length < 400) return;
         const coreIds = new Set(serviceCatalog.map((item) => item.id));
-        const mapped = rows.filter((row) => !coreIds.has(row.slug)).map((row) => ({ slug: row.slug, title: row.title || row.slug || 'Guidance pathway', division: row.division || 'Guidance', category: row.category || '', image: row.image_key || 'ancestors', problem: row.problem || row.title || row.slug || '', format: (row.title || '').includes(' — ') ? row.title.split(' — ').slice(-1)[0] : 'Guidance pathway', summary: row.summary || '', audience: row.suitable_for || '', includes: Array.isArray(row.includes) ? row.includes : [], duration: row.duration_minutes ? `${row.duration_minutes} minutes` : 'Confirmed on enquiry' }));
+        const mapped = rows.filter((row) => !coreIds.has(row.slug)).map((row) => ({ slug: row.slug, title: row.title || row.slug || 'Guidance pathway', division: row.division || 'Guidance', category: row.category || '', image: row.image_key || 'ancestors', problem: row.problem || row.title || row.slug || '', format: (row.title || '').includes(' — ') ? row.title.split(' — ').slice(-1)[0] : 'Guidance pathway', summary: isTemplatedSummary(row.summary) ? pathwaySummary(row.problem || row.title, (row.title || '').includes(' — ') ? row.title.split(' — ').slice(-1)[0] : 'Guidance pathway', row.category) : (row.summary || ''), audience: row.suitable_for || '', includes: Array.isArray(row.includes) ? row.includes : [], duration: row.duration_minutes ? `${row.duration_minutes} minutes` : 'Confirmed on enquiry' }));
         if (mapped.length >= 400) { expandedServices = mapped; render(); }
       })
       .catch(() => {});
