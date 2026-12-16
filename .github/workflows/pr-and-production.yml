@@ -47,6 +47,15 @@ jobs:
           echo "JS bytes: $js"
           test "$css" -lt 150000
           test "$js" -lt 320000
+      - name: Runtime browser test — every route renders, every link clicks, widgets work
+        run: npm run test:runtime
+      - name: Verify GitHub Pages base-path build (/azan/)
+        run: |
+          VITE_BASE_PATH=/azan/ npm run build
+          test -f dist/services/index.html
+          test -f dist/404.html
+          grep -q '/azan/assets/' dist/index.html
+          npm run build
 
   deploy-production:
     # Runs ONLY after tests pass on a push to main (i.e. after a green PR merges).

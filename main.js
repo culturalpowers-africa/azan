@@ -326,7 +326,7 @@ const openPathwayModal = (entry) => {
   modalTrigger = document.activeElement;
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul>${entry.receives && entry.receives.length && entry.receives.join('|') !== entry.includes.join('|') ? `<h3>What you receive</h3><ul>${entry.receives.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}${entry.preparation ? `<h3>Preparation</h3><p>${entry.preparation}</p>` : ''}${entry.limitations && entry.limitations.length ? `<h3>Limitations</h3><ul>${entry.limitations.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}<div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello AZAN, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
   updateFavouritesButtons();
-  if (!modal.open) modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -337,7 +337,7 @@ const openGuideModal = (guide) => {
   const steps = Array.isArray(guide.steps) ? guide.steps : [];
   const prompts = Array.isArray(guide.prompts) ? guide.prompts : [];
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></div><div class="modal-copy"><p class="eyebrow">${guide.kind === 'practice' ? 'CULTURAL PRACTICE' : 'FAMILY PROBLEM GUIDE'} · ${escapeHtml(guide.division)}</p><h2 id="service-modal-title">${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p>${steps.length ? `<h3>Steps</h3><ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}${prompts.length ? `<h3>Reflect on</h3><ul>${prompts.map((prompt) => `<li>${escapeHtml(prompt)}</li>`).join('')}</ul>` : ''}${guide.cultural_context ? `<p>${escapeHtml(guide.cultural_context)}</p>` : ''}<p class="form-notice">${guide.sensitivity === 'context-required' ? 'Adapt this guide with your family elders and your own traditions.' : 'A reflective guide — adapt with your family elders and your own traditions.'}</p><div class="service-actions"><a class="gold-button inline-button" href="/booking" data-close-modal-link>Book a related conversation <span aria-hidden="true">↗</span></a><a class="outline-button" href="/culture" data-close-modal-link>Back to Culture Library <span aria-hidden="true">→</span></a></div></div>`;
-  if (!modal.open) modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -2182,7 +2182,7 @@ const openModal = (key) => {
   if (!modal || !modalContent || !service) return;
   modalTrigger = document.activeElement;
   modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${service.image}')"></div><div class="modal-copy"><p class="eyebrow">${service.eyebrow}</p><h2 id="service-modal-title">${service.title}</h2><p>${service.short}</p><a class="gold-button inline-button" href="/contact?topic=${key}">Ask about this service <span>↗</span></a></div>`;
-  modal.showModal();
+  if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
@@ -2190,7 +2190,7 @@ const openModal = (key) => {
 const closeModal = () => {
   if (!modal) return;
   modal.classList.remove('is-entering');
-  modal.close();
+  if (modal.open) { try { modal.close(); } catch { modal.open = false; } }
   modalTrigger?.focus?.();
   modalTrigger = null;
 };

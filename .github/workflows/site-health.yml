@@ -1,0 +1,42 @@
+name: Site health — live production link checks
+
+on:
+  schedule:
+    # Twice a week (Monday + Thursday, 06:00 UTC), plus manual runs
+    - cron: '0 6 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-production:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Use Node 20
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Check every live route, alias and the SPA fallback
+        run: |
+          BASE="https://www.azan.co.za"
+          fails=0
+          check() {
+            code=$(curl -s -o /dev/null -w '%{http_code}' -L --max-redirs 3 --max-time 30 "$1")
+            if [ "$code" != "200" ]; then echo "FAIL $1 -> HTTP $code"; fails=$((fails+1)); else echo "ok $1"; fi
+          }
+          for path in $(node -e "const r=require('./public/manus-routes.json'); console.log(r.routes.map((x) => x.path).join(' '))"); do
+            check "$BASE$path"
+          done
+          for path in /services /services/catalogue /catalogue /home /favicon.ico /favicon.svg /apple-touch-icon.png /site.webmanifest /robots.txt /sitemap.xml; do
+            check "$BASE$path"
+          done
+          # Unknown paths must fall back to the app (200), never a platform 404
+          check "$BASE/this-path-does-not-exist-azan-health-check"
+          # Homepage must be the real AZAN shell
+          curl -sL --max-time 30 "$BASE/" | grep -qi 'AZAN' || { echo "FAIL homepage missing AZAN branding"; fails=$((fails+1)); }
+          if [ "$fails" -ne 0 ]; then echo "$fails live check(s) failed"; exit 1; fi
+          echo "All live production checks passed"
