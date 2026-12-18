@@ -763,6 +763,12 @@ const prepareMotionTargets = () => {
     });
   }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
   targets.forEach((target) => observer.observe(target));
+  window.setTimeout(() => {
+    document.querySelectorAll('main .reveal-target:not(.is-visible)').forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 1.15 && rect.bottom > -80) el.classList.add('is-visible');
+    });
+  }, 1200);
 };
 
 const applyTheme = (theme) => {
@@ -2024,7 +2030,8 @@ const bindHeroThree = () => {
   const hero = canvas?.closest('.hero-card');
   if (!canvas || !hero || canvas.dataset.bound || !window.THREE || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   canvas.dataset.bound = 'true';
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true }); } catch { canvas.style.display = 'none'; return; }
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
@@ -2220,12 +2227,14 @@ const ROUTE_ALIASES = { '/services': '/guidance', '/services/catalogue': '/guida
 const SUBDOMAIN_ROUTES = { account: '/account', booking: '/booking', services: '/guidance', culture: '/culture', learn: '/learn', admin: '/admin' };
 
 const subdomainLabel = (host = window.location.hostname) => {
+  if (!host.endsWith('azan.co.za')) return '';
   const parts = host.split('.');
   return parts.length > 2 ? parts[0] : '';
 };
 const subdomainRouteForHost = () => SUBDOMAIN_ROUTES[subdomainLabel()] || '';
 
 const SUBDOMAIN_PROBE_KEY = 'azan-subdomain-live';
+const SUBDOMAIN_PROBE_TOKEN = 'AZAN-SUBDOMAIN-OK';
 const probeSubdomain = async (sub, apex) => {
   let cache = {};
   try { cache = JSON.parse(sessionStorage.getItem(SUBDOMAIN_PROBE_KEY) || '{}'); } catch { cache = {}; }
@@ -2234,9 +2243,9 @@ const probeSubdomain = async (sub, apex) => {
   try {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 2500);
-    await fetch(`https://${sub}.${apex}/`, { mode: 'no-cors', cache: 'no-store', signal: controller.signal });
+    const res = await fetch(`https://${sub}.${apex}/azan-probe.txt`, { mode: 'cors', cache: 'no-store', signal: controller.signal });
     clearTimeout(timer);
-    live = true;
+    live = Boolean(res && res.ok && (await res.text()).includes(SUBDOMAIN_PROBE_TOKEN));
   } catch { live = false; }
   cache[sub] = live;
   try { sessionStorage.setItem(SUBDOMAIN_PROBE_KEY, JSON.stringify(cache)); } catch { /* private mode */ }
@@ -2259,6 +2268,8 @@ const applySubdomainLinks = () => {
 
 const normalizePath = (path) => path.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase() || '/';
 
+const safeBind = (fn) => { try { fn(); } catch { /* a broken widget must never blank a page */ } };
+
 const renderRoute = (path, push = false) => {
   const [rawPath, rawQuery] = path.split('?');
   let cleanPath = normalizePath(rawPath || '/');
@@ -2278,32 +2289,17 @@ const renderRoute = (path, push = false) => {
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${window.location.protocol}//${canonicalHost}${window.location.pathname}`);
   normalizeInternalLinks();
   setActiveNav(cleanPath);
-  bindInquiryForms();
-  bindHeroForm();
-  bindLibrarySearch();
-  bindCatalogFilter();
-  bindPathFinder();
-  bindDreamJournal();
-  bindBookingForm();
-  bindCultureSearch();
-  bindAccountTools();
-  bindExpandedLibrary();
-  bindSupabaseAccount(); bindAccountDashboard(); bindAdminDashboard(); bindSupportForm(); bindPractitionerDirectory(); bindBookingPractitioners(); bindLearningLibrary();
-  bindSupabaseGuides();
-  bindPractitionerLive();
-  bindFavourites();
-  bindTilt();
-  bindHeroParallax();
-  prepareMotionTargets();
+  [bindInquiryForms, bindHeroForm, bindLibrarySearch, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, prepareMotionTargets].forEach(safeBind);
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const heading = main?.querySelector('h1');
-  if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
+  if (heading) { heading.setAttribute('tabindex', '-1'); try { heading.focus({ preventScroll: true }); } catch { /* heading not focusable here */ } }
   if (announcer) announcer.textContent = metadata.title;
   applySubdomainLinks();
   closeMenu();
 };
 
 document.addEventListener('click', (event) => {
+  if (!event.target || typeof event.target.closest !== 'function') return;
   const closeLink = event.target.closest('[data-close-modal-link]');
   if (closeLink) closeModal();
   const favouriteTrigger = event.target.closest('[data-favourite]');
@@ -2319,10 +2315,10 @@ document.addEventListener('click', (event) => {
   const link = event.target.closest('a');
   if (!link || link.target === '_blank' || link.origin !== window.location.origin) return;
   if (link.hash && stripBase(link.pathname) === stripBase(window.location.pathname)) return;
-  if (link.dataset.subdomain && subdomainLabel() === link.dataset.subdomain && SUBDOMAIN_ROUTES[link.dataset.subdomain]) { event.preventDefault(); renderRoute(SUBDOMAIN_ROUTES[link.dataset.subdomain]); return; }
+  if (link.dataset.subdomain && subdomainLabel() === link.dataset.subdomain && SUBDOMAIN_ROUTES[link.dataset.subdomain]) { try { event.preventDefault(); renderRoute(SUBDOMAIN_ROUTES[link.dataset.subdomain]); } catch { window.location.href = SUBDOMAIN_ROUTES[link.dataset.subdomain]; } return; }
   const path = stripBase(link.pathname);
   if (!path.startsWith('/')) return;
-  event.preventDefault(); renderRoute(path + link.search, true);
+  try { event.preventDefault(); renderRoute(path + link.search, true); } catch { window.location.href = path + link.search; }
 });
 
 modalClose?.addEventListener('click', closeModal);
@@ -2360,24 +2356,7 @@ menuToggle?.addEventListener('click', () => {
 });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
 
-bindInquiryForms();
-bindHeroForm();
-bindCatalogFilter();
-bindPathFinder();
-bindDreamJournal();
-bindBookingForm();
-bindCultureSearch();
-bindAccountTools();
-  bindExpandedLibrary();
-  bindSupabaseAccount(); bindAccountDashboard(); bindAdminDashboard(); bindSupportForm(); bindPractitionerDirectory(); bindBookingPractitioners(); bindLearningLibrary();
-  bindSupabaseGuides();
-  bindPractitionerLive();
-  bindFavourites();
-bindTilt();
-bindHeroParallax();
-normalizeInternalLinks();
-bindLibrarySearch();
-prepareMotionTargets();
+[bindInquiryForms, bindHeroForm, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, normalizeInternalLinks, bindLibrarySearch, prepareMotionTargets].forEach(safeBind);
 const initialPath = canonicalizeBrowserPath();
 if (initialPath !== '/') renderRoute(initialPath);
 else if (subdomainRouteForHost()) renderRoute(subdomainRouteForHost());

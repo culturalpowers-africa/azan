@@ -42,8 +42,9 @@ const FIXTURES = {
   practitioners: [], favourites: [], bookings: [], journal_entries: [], profiles: [],
   support_requests: [], consents: [], user_roles: [], reviews: [], session_notes: [], audit_logs: [],
 };
-const makeFetch = () => async (url) => {
+const makeFetch = (probeText = 'AZAN-SUBDOMAIN-OK') => async (url) => {
   const u = String(url);
+  if (u.includes('/azan-probe.txt')) return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({}), text: async () => probeText };
   let body = [];
   const table = u.match(/\/rest\/v1\/([a-z_]+)/)?.[1];
   if (table && table in FIXTURES) body = FIXTURES[table];
@@ -58,7 +59,7 @@ let bundle = '';
 const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 15)); };
 const stripUrlBase = (p) => (URL_BASE && p.startsWith(URL_BASE) ? p.slice(URL_BASE.length) || '/' : p);
 
-function loadPage(path, origin) {
+function loadPage(path, origin, probeText) {
   const errors = [];
   const opened = [];
   const vc = new VirtualConsole();
@@ -80,7 +81,7 @@ function loadPage(path, origin) {
       window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       const ctx2d = new Proxy({}, { get: (t, p) => (p === 'canvas' ? null : () => undefined), set: () => true });
       window.HTMLCanvasElement.prototype.getContext = (type) => (type === '2d' ? ctx2d : null);
-      window.fetch = makeFetch();
+      window.fetch = makeFetch(probeText);
       window.addEventListener('error', (e) => errors.push(e.message || 'window error'));
       window.addEventListener('unhandledrejection', (e) => errors.push(`unhandledrejection: ${e.reason?.message || e.reason}`));
     },
@@ -154,6 +155,27 @@ async function widgetTests(mode) {
     done(ctx);
   }
 
+  { // Bottom tab bar taps must navigate via the SPA click path (direct loads alone do not prove this)
+    const ctx = await fresh('/');
+    const doc = ctx.window.document;
+    const tabs = [
+      ['Services', '/guidance', 'Choose the question'],
+      ['Book', '/booking', 'Choose a service'],
+      ['Culture', '/culture', 'Knowledge with'],
+      ['Account', '/account', 'Your space'],
+      ['Home', '/', 'inner wisdom'],
+    ];
+    for (const [tab, href, needle] of tabs) {
+      const link = doc.querySelector(`.mobile-tabbar a[data-tab="${tab}"]`);
+      if (!link) { fail(where, `mobile tab bar is missing the ${tab} tab`); continue; }
+      link.click();
+      await settle();
+      const h1 = doc.querySelector('main h1')?.textContent || '';
+      if (ctx.window.location.pathname !== href) fail(where, `tapping ${tab} left URL at ${ctx.window.location.pathname}, expected ${href}`);
+      if (!h1.includes(needle)) fail(where, `tapping ${tab} did not render its page (h1="${h1.replace(/\s+/g, ' ').trim().slice(0, 50)}")`);
+    }
+    done(ctx);
+  }
   { // Menu toggle + theme toggle + hero form on home
     const ctx = await fresh('/');
     const doc = ctx.window.document;
@@ -352,6 +374,12 @@ async function subdomainTests() {
   const localLink = local.window.document.querySelector('[data-subdomain="account"]');
   if (localLink && localLink.getAttribute('href') !== '/account') fail('subdomain flip', `non-AZAN host link unexpectedly flipped: ${localLink.getAttribute('href')}`);
   local.dom.window.close();
+  // Negative: a parked answering host (no probe token) must never flip links.
+  const parked = loadPage('/account', 'https://www.azan.co.za', 'PARKED - this domain is for sale');
+  await settle(); await settle();
+  const parkedLink = parked.window.document.querySelector('[data-subdomain="account"]');
+  if (parkedLink && parkedLink.getAttribute('href') !== '/account') fail('subdomain flip', `parked host flipped link to ${parkedLink.getAttribute('href')} without probe token`);
+  parked.dom.window.close();
   note(`subdomain pass: ${entries.length} entry points render their sections at the root; probe flip verified`);
 }
 
