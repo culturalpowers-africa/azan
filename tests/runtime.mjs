@@ -171,7 +171,7 @@ async function widgetTests(mode) {
       link.click();
       await settle();
       const h1 = doc.querySelector('main h1')?.textContent || '';
-      if (ctx.window.location.pathname !== href) fail(where, `tapping ${tab} left URL at ${ctx.window.location.pathname}, expected ${href}`);
+      if (stripUrlBase(ctx.window.location.pathname) !== href) fail(where, `tapping ${tab} left URL at ${ctx.window.location.pathname}, expected ${href}`);
       if (!h1.includes(needle)) fail(where, `tapping ${tab} did not render its page (h1="${h1.replace(/\s+/g, ' ').trim().slice(0, 50)}")`);
     }
     done(ctx);
