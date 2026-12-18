@@ -159,9 +159,9 @@ async function widgetTests(mode) {
     const ctx = await fresh('/');
     const doc = ctx.window.document;
     const tabs = [
+      ['Explore', '/divisions', 'Six divisions'],
       ['Services', '/guidance', 'Choose the question'],
-      ['Book', '/booking', 'Choose a service'],
-      ['Culture', '/culture', 'Knowledge with'],
+      ['Bookings', '/booking', 'Choose a service'],
       ['Account', '/account', 'Your space'],
       ['Home', '/', 'inner wisdom'],
     ];
@@ -174,6 +174,14 @@ async function widgetTests(mode) {
       if (stripUrlBase(ctx.window.location.pathname) !== href) fail(where, `tapping ${tab} left URL at ${ctx.window.location.pathname}, expected ${href}`);
       if (!h1.includes(needle)) fail(where, `tapping ${tab} did not render its page (h1="${h1.replace(/\s+/g, ' ').trim().slice(0, 50)}")`);
     }
+    done(ctx);
+  }
+  { // Breadcrumbs: every non-home page carries a Home trail with aria-current
+    const ctx = await fresh('/culture');
+    await settle();
+    const crumbs = ctx.window.document.querySelectorAll('.breadcrumbs ol li');
+    if (crumbs.length < 2) fail(where, 'culture page has no breadcrumb trail');
+    if (!ctx.window.document.querySelector('.breadcrumbs [aria-current="page"]')) fail(where, 'breadcrumb is missing aria-current="page"');
     done(ctx);
   }
   { // Menu toggle + theme toggle + hero form on home

@@ -129,9 +129,9 @@ const ICONS = {
 
 const MOBILE_TABS = [
   { href: '/', label: 'Home', icon: 'home', match: (path) => path === '/' || path === '' },
+  { href: '/divisions', label: 'Explore', icon: 'compass', match: (path) => path.startsWith('/divisions') },
   { href: '/guidance', label: 'Services', icon: 'grid', sub: 'services', match: (path) => path.startsWith('/guidance') || path.startsWith('/services/') },
-  { href: '/booking', label: 'Book', icon: 'calendar', center: true, sub: 'booking', match: (path) => path.startsWith('/booking') },
-  { href: '/culture', label: 'Culture', icon: 'book', sub: 'culture', match: (path) => path.startsWith('/culture') },
+  { href: '/booking', label: 'Bookings', icon: 'calendar', sub: 'booking', match: (path) => path.startsWith('/booking') },
   { href: '/account', label: 'Account', icon: 'user', sub: 'account', match: (path) => path.startsWith('/account') }
 ];
 
@@ -455,6 +455,7 @@ const catalogueDetailPage = (service) => {
       ${listBlock('LIMITATIONS & SAFETY BOUNDARIES', 'What this service does not do.', service.limitations)}
       <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><h2>Clear answers before you begin.</h2>
       <div class="faq-list">${faqs.map((faq) => `<details><summary>${faq.q}<span>＋</span></summary><p>${faq.a}</p></details>`).join('')}</div>
+      ${(() => { const related = definedServices.filter((item) => item.group === service.group && item.id !== service.id).slice(0, 3); return related.length ? `<p class="eyebrow">RELATED SERVICES</p><h2>Continue exploring.</h2><div class="related-grid">${related.map((item) => `<a class="related-card" href="/services/catalogue/${item.id}"><span class="related-media" style="background-image:url('${assets[item.image] || assets.ancestors}')"></span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.summary)}</small></span></a>`).join('')}</div>` : ''; })()}
       <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. You may pause or stop at any time. Reflective guidance does not replace professional care, and no outcome is ever guaranteed. ${service.feedback}</p></div>
     </div><aside class="detail-aside"><span class="aside-label">Session facts</span>${facts.map(([label, value]) => `<span class="aside-label">${label}</span><strong>${value}</strong><span class="aside-rule"></span>`).join('')}<span class="aside-label">Held with care</span><p>Private, respectful, and bound by the AZAN practitioner code of conduct: no fear-based selling, no promised outcomes, no pressure to return.</p><a class="gold-button inline-button" href="/booking?service=${service.id}">${open ? 'Begin booking enquiry' : 'Register interest'} <span aria-hidden="true">→</span></a></aside></div>
   </section>`;
@@ -1252,6 +1253,7 @@ const bindExpandedLibrary = () => {
   if (!grid || grid.dataset.bound) return;
   grid.dataset.bound = 'true';
   const search = document.querySelector('[data-expanded-search]');
+  try { const q = new URLSearchParams(window.location.search).get('q'); if (q && search) search.value = q; } catch { /* search deep link unsupported */ }
   const divisionSelect = document.querySelector('[data-expanded-division]');
   const count = document.querySelector('[data-expanded-count]');
   const empty = document.querySelector('[data-expanded-empty]');
@@ -2268,6 +2270,24 @@ const applySubdomainLinks = () => {
 
 const normalizePath = (path) => path.replace(/\/{2,}/g, '/').replace(/\/+$/, '').toLowerCase() || '/';
 
+const CRUMB_LABELS = { services: 'Services', catalogue: 'Catalogue', journal: 'Journal', dreams: 'Dreams', love: 'Love', prosperity: 'Prosperity', protection: 'Protection', ancestors: 'Ancestors', about: 'About AZAN', method: 'Method', practitioner: 'Practitioner', values: 'Values', community: 'Community', events: 'Events', stories: 'Stories', contact: 'Contact', divisions: 'Explore AZAN', guidance: 'Spiritual Guidance', culture: 'African Culture', learn: 'Learn & Discover', booking: 'Bookings', account: 'Account', admin: 'Admin', trust: 'Trust', resources: 'Resources', approach: 'Our Approach', accessibility: 'Accessibility', privacy: 'Privacy', terms: 'Terms', pricing: 'Pricing', faq: 'FAQ' };
+const crumbLabel = (segment) => CRUMB_LABELS[segment] || segment.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
+const breadcrumbTrail = (path) => {
+  if (!path || path === '/') return '';
+  const segments = path.split('/').filter(Boolean);
+  if (!segments.length) return '';
+  const metaTitle = (((routeMeta[path] || {}).title) || '').replace(/^AZAN — /, '');
+  const items = ['<li><a href="/">Home</a></li>'];
+  let acc = '';
+  segments.forEach((segment, index) => {
+    acc += `/${segment}`;
+    const isLast = index === segments.length - 1;
+    const label = isLast && metaTitle ? metaTitle : crumbLabel(segment);
+    items.push(isLast ? `<li><span aria-current="page">${escapeHtml(label)}</span></li>` : `<li><a href="${acc}">${escapeHtml(label)}</a></li>`);
+  });
+  return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items.join('')}</ol></nav>`;
+};
+
 const safeBind = (fn) => { try { fn(); } catch { /* a broken widget must never blank a page */ } };
 
 const renderRoute = (path, push = false) => {
@@ -2280,7 +2300,7 @@ const renderRoute = (path, push = false) => {
   } else if (push) {
     window.history.pushState({}, '', `${routeHref(cleanPath)}${rawQuery ? `?${rawQuery}` : ''}`);
   }
-  if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); }
+  if (main) { main.innerHTML = routeContent(cleanPath); main.classList.remove('route-enter'); void main.offsetWidth; main.classList.add('route-enter'); const crumbs = breadcrumbTrail(cleanPath); if (crumbs) main.insertAdjacentHTML('afterbegin', crumbs); }
   const metadata = routeMeta[cleanPath] || { title: 'AZAN — Page not found', description: 'The page you requested could not be found.' };
   document.title = metadata.title;
   document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
