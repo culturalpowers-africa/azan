@@ -121,13 +121,14 @@ credential, provider or professional the website cannot invent.
 - [x] Humanised pathway descriptions (format-aware summaries with per-category outcomes, applied to static catalogue and templated cloud rows at render; service detail no longer repeats identical lists)
 - [x] Navigation hardening (failure-isolated route binds, WebGL-safe boot, reveal rescue timer, click fallback to native navigation, token-verified subdomain probe + CSP allowance, compact mobile WhatsApp button)
 - [x] AZAN African Heritage Noir design system (docs/DESIGN-SYSTEM.md): canonical tokens, new desktop IA + services dropdown, compact tab bar, breadcrumbs on every page, related services, search deep-links, animated menu sheet, mid-width label abbreviation
-- [x] Meaning-audited imagery: all 17 topic images visually verified against their meanings; real Pexels photos adopted for marriage/business/prosperity; culture-card image mapping corrected (no couple-sofa on culture entries); watermarked stock previews rejected
+- [x] Meaning-audited imagery: all 17 topic images visually verified against their meanings; real Pexels photos adopted for marriage/business/prosperity; culture-card image mapping corrected (no couple-sofa on culture entries); watermarked stock previews rejected.
+- [x] Expanded Bantu culture coverage: sourced Tier-1 overviews for Pedi (Sepedi), Shona (chiShona) and Lozi (Silozi/Kuomboka) added to Culture Library — Southern Africa 8→11 peoples, 31→34 research areas (static + Supabase, governance validator updated)
 - [x] Mobile app-style navigation (bottom tab bar — Home, Services, Book, Culture, Account — with 3D orb icons and safe-area support; icon menu sheet for all other pages)
 - [x] Launch checklist (this document + PR gates)
 - [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
 - [x] Continuous service improvement (PR → tests → owner merge → deploy)
 
-**Score:** 82 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
+**Score:** 83 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
 decision, provider credential or professional review — none can be faked by
 the website). Deliberately NOT built yet, per the plan: massive historical
 archive, genealogy database, AI spiritual adviser, social network, crypto,
