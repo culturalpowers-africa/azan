@@ -184,6 +184,29 @@ async function widgetTests(mode) {
     if (!ctx.window.document.querySelector('.breadcrumbs [aria-current="page"]')) fail(where, 'breadcrumb is missing aria-current="page"');
     done(ctx);
   }
+  { // Picture zoom viewer + organised footer (v1.17.3)
+    const ctx = await fresh('/');
+    await settle();
+    const doc = ctx.window.document;
+    const chips = doc.querySelectorAll('.zoom-chip');
+    if (chips.length < 8) fail(where, `home pictures have too few zoom buttons (${chips.length})`);
+    chips[0]?.click();
+    await settle();
+    const lb = doc.querySelector('.image-lightbox');
+    if (!lb) fail(where, 'picture zoom viewer was not created');
+    else {
+      if (lb.hidden) fail(where, 'clicking a zoom button did not open the picture viewer');
+      const img = lb.querySelector('.lb-img');
+      if (!img?.getAttribute('src')) fail(where, 'picture viewer opened without an image');
+      lb.querySelector('.lb-close')?.click();
+      if (!lb.hidden) fail(where, 'picture viewer did not close');
+    }
+    const cols = doc.querySelectorAll('.footer-links > div');
+    if (cols.length !== 4) fail(where, `footer must be organised into 4 link groups, found ${cols.length}`);
+    if (!doc.querySelector('.footer-contact a[href^="https://wa.me/"]')) fail(where, 'footer is missing its WhatsApp contact block');
+    [...cols].forEach((col, i) => { if (!col.querySelector('strong') || !col.querySelector('a')) fail(where, `footer group ${i + 1} is missing a heading or links`); });
+    done(ctx);
+  }
   { // Menu toggle + theme toggle + hero form on home
     const ctx = await fresh('/');
     const doc = ctx.window.document;

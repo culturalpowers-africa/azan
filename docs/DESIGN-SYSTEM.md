@@ -183,5 +183,9 @@ resolve to visible content.
 - [ ] Keyboard and screen-reader pass (labels, aria-current, focus order)
 - [ ] Feels like part of the same platform as every other page
 
+## Picture zoom viewer & footer organisation (v1.17.3)
+- Every picture block carries `data-zoom` (+ `data-zoom-src`, `data-zoom-label` where the URL is template-built). A circular ⤢ chip (`.zoom-chip`, bottom layer of `styles.css`) appears on hover/focus-within, always visible on touch. Clicking the chip — capture-phase, before SPA navigation — or clicking a non-link picture opens the full-screen `.image-lightbox` dialog: `object-fit: contain`, wheel/pinch/button/double-click zoom (100–400%), drag pan, live % readout, caption, Esc/backdrop/✕ close, focus returned to the opener. Never a <link> navigation substitute; never opens from inside links, buttons or form fields.
+- Footer: brand + mission + WhatsApp CTA + contact block (left), then four balanced link groups — Guidance · Explore · Company · Legal & trust — over a three-part bottom bar (© line · tagline · care disclaimer). Grid collapses 4→2→1 columns; link targets ≥ 40px on touch.
+
 *Enforcement: if a change violates this document, correct the change — not the
 document — unless the document is updated in the same commit with rationale.*

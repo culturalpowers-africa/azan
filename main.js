@@ -340,7 +340,7 @@ const coreToPathway = (service) => ({
 const openPathwayModal = (entry) => {
   if (!modal || !modalContent || !entry) return;
   modalTrigger = document.activeElement;
-  modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul>${entry.receives && entry.receives.length && entry.receives.join('|') !== entry.includes.join('|') ? `<h3>What you receive</h3><ul>${entry.receives.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}${entry.preparation ? `<h3>Preparation</h3><p>${entry.preparation}</p>` : ''}${entry.limitations && entry.limitations.length ? `<h3>Limitations</h3><ul>${entry.limitations.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}<div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello AZAN, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
+  modalContent.innerHTML = `<div class="modal-image zoom-host" data-zoom data-zoom-src="${assets[entry.image] || assets.ancestors}" data-zoom-label="${escapeHtml(entry.title)}" style="background-image:url('${assets[entry.image] || assets.ancestors}')"></div><div class="modal-copy"><p class="eyebrow">${entry.division.toUpperCase()}</p><h2 id="service-modal-title">${entry.title}</h2><div class="modal-tags"><span>${entry.problem}</span><span>${entry.format}</span></div><p>${entry.summary}</p><h3>Who this is for</h3><p>${entry.audience}</p><h3>What the session includes</h3><ul>${entry.includes.map((item) => `<li>${item}</li>`).join('')}</ul>${entry.receives && entry.receives.length && entry.receives.join('|') !== entry.includes.join('|') ? `<h3>What you receive</h3><ul>${entry.receives.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}${entry.preparation ? `<h3>Preparation</h3><p>${entry.preparation}</p>` : ''}${entry.limitations && entry.limitations.length ? `<h3>Limitations</h3><ul>${entry.limitations.map((item) => `<li>${item}</li>`).join('')}</ul>` : ''}<div class="pathway-facts"><div><span>Duration</span><strong>${entry.duration}</strong></div><div><span>Price</span><strong>Confirmed before booking — no payment on this website yet</strong></div><div><span>Practitioner</span><strong>Assigned & verified before confirmation</strong></div><div><span>Delivery</span><strong>Online or in-person, confirmed on enquiry</strong></div></div><p class="form-notice">Reflective guidance only: no fixed predictions, no guaranteed outcomes, and never a replacement for medical, mental-health or legal care. Cancellation terms are agreed with you in writing before any payment.</p><div class="service-actions"><button class="outline-button fav-button" type="button" data-favourite="${entry.slug}" aria-pressed="false">Save pathway</button><a class="gold-button inline-button" href="/booking?service=${entry.slug}" data-close-modal-link>Book this pathway <span aria-hidden="true">↗</span></a><a class="outline-button" href="${whatsappEnquiry(`Hello AZAN, I would like to enquire about ${entry.title}. Please let me know how to begin.`)}" target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a></div></div>`;
   updateFavouritesButtons();
   if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
@@ -352,15 +352,15 @@ const openGuideModal = (guide) => {
   modalTrigger = document.activeElement;
   const steps = Array.isArray(guide.steps) ? guide.steps : [];
   const prompts = Array.isArray(guide.prompts) ? guide.prompts : [];
-  modalContent.innerHTML = `<div class="modal-image" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></div><div class="modal-copy"><p class="eyebrow">${guide.kind === 'practice' ? 'CULTURAL PRACTICE' : 'FAMILY PROBLEM GUIDE'} · ${escapeHtml(guide.division)}</p><h2 id="service-modal-title">${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p>${steps.length ? `<h3>Steps</h3><ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}${prompts.length ? `<h3>Reflect on</h3><ul>${prompts.map((prompt) => `<li>${escapeHtml(prompt)}</li>`).join('')}</ul>` : ''}${guide.cultural_context ? `<p>${escapeHtml(guide.cultural_context)}</p>` : ''}<p class="form-notice">${guide.sensitivity === 'context-required' ? 'Adapt this guide with your family elders and your own traditions.' : 'A reflective guide — adapt with your family elders and your own traditions.'}</p><div class="service-actions"><a class="gold-button inline-button" href="/booking" data-close-modal-link>Book a related conversation <span aria-hidden="true">↗</span></a><a class="outline-button" href="/culture" data-close-modal-link>Back to Culture Library <span aria-hidden="true">→</span></a></div></div>`;
+  modalContent.innerHTML = `<div class="modal-image zoom-host" data-zoom data-zoom-src="${assets[guide.image_key] || assets.gathering}" data-zoom-label="${escapeHtml(guide.title)}" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></div><div class="modal-copy"><p class="eyebrow">${guide.kind === 'practice' ? 'CULTURAL PRACTICE' : 'FAMILY PROBLEM GUIDE'} · ${escapeHtml(guide.division)}</p><h2 id="service-modal-title">${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p>${steps.length ? `<h3>Steps</h3><ol>${steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>` : ''}${prompts.length ? `<h3>Reflect on</h3><ul>${prompts.map((prompt) => `<li>${escapeHtml(prompt)}</li>`).join('')}</ul>` : ''}${guide.cultural_context ? `<p>${escapeHtml(guide.cultural_context)}</p>` : ''}<p class="form-notice">${guide.sensitivity === 'context-required' ? 'Adapt this guide with your family elders and your own traditions.' : 'A reflective guide — adapt with your family elders and your own traditions.'}</p><div class="service-actions"><a class="gold-button inline-button" href="/booking" data-close-modal-link>Book a related conversation <span aria-hidden="true">↗</span></a><a class="outline-button" href="/culture" data-close-modal-link>Back to Culture Library <span aria-hidden="true">→</span></a></div></div>`;
   if (!modal.open) { try { modal.showModal(); } catch { modal.open = true; } }
   window.requestAnimationFrame(() => modal.classList.add('is-entering'));
   modal.querySelector('.modal-close')?.focus();
 };
 
-const definedDirectoryMarkup = () => `<section class="defined-directory" aria-labelledby="defined-services-title"><div class="route-intro"><p class="eyebrow">THE 80 DEFINED SERVICES</p><h2 id="defined-services-title">80 services,<br /><em>properly defined.</em></h2><p>Every AZAN service below has its own definition: purpose, audience, what happens, preparation, what you receive, limitations and FAQs. "Enquiry open" means a verified practitioner is assigned before anything is confirmed. Pathways further down help you discover by problem — they are discovery routes into these services, not separate promises.</p></div>${SERVICE_GROUPS.map((group, gi) => `<div class="defined-group"><h3><span>${String(gi + 1).padStart(2, '0')}</span> ${group} <small>· ${definedServices.filter((service) => service.group === group).length} services</small></h3><div class="defined-grid">${definedServices.filter((service) => service.group === group).map((service) => `<article class="defined-card"><span class="defined-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}')"></span><div><p class="eyebrow">${group.toUpperCase()}</p><h4>${service.title}</h4><p>${service.summary}</p><p class="status-chip status-${service.availabilityStatus}">${definedServiceStatusLabel(service.availabilityStatus)}</p><div class="defined-actions"><a class="text-button" href="/services/catalogue/${service.id}">Full service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Pop-out <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button></div></div></article>`).join('')}</div></div>`).join('')}</section>`;
+const definedDirectoryMarkup = () => `<section class="defined-directory" aria-labelledby="defined-services-title"><div class="route-intro"><p class="eyebrow">THE 80 DEFINED SERVICES</p><h2 id="defined-services-title">80 services,<br /><em>properly defined.</em></h2><p>Every AZAN service below has its own definition: purpose, audience, what happens, preparation, what you receive, limitations and FAQs. "Enquiry open" means a verified practitioner is assigned before anything is confirmed. Pathways further down help you discover by problem — they are discovery routes into these services, not separate promises.</p></div>${SERVICE_GROUPS.map((group, gi) => `<div class="defined-group"><h3><span>${String(gi + 1).padStart(2, '0')}</span> ${group} <small>· ${definedServices.filter((service) => service.group === group).length} services</small></h3><div class="defined-grid">${definedServices.filter((service) => service.group === group).map((service) => `<article class="defined-card zoom-host" data-zoom data-zoom-src="${assets[service.image] || assets.ancestors}" data-zoom-label="${escapeHtml(service.title)}"><span class="defined-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}')"></span><div><p class="eyebrow">${group.toUpperCase()}</p><h4>${service.title}</h4><p>${service.summary}</p><p class="status-chip status-${service.availabilityStatus}">${definedServiceStatusLabel(service.availabilityStatus)}</p><div class="defined-actions"><a class="text-button" href="/services/catalogue/${service.id}">Full service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Pop-out <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button></div></div></article>`).join('')}</div></div>`).join('')}</section>`;
 
-const serviceCatalogCard = (service) => `<article class="catalog-card" data-catalog-card data-category="${service.category}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Quick view <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello AZAN, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
+const serviceCatalogCard = (service) => `<article class="catalog-card zoom-host" data-catalog-card data-category="${service.category}" data-zoom data-zoom-src="${assets[service.image] || assets.ancestors}" data-zoom-label="${escapeHtml(service.title)}"><span class="catalog-media" aria-hidden="true" style="background-image:url('${assets[service.image] || assets.ancestors}');background-position:${service.pos || '50% 50%'}"></span><div class="catalog-icon" aria-hidden="true">${service.icon}</div><div><p class="eyebrow">${(service.division || service.category).toUpperCase()}</p><h3>${service.title}</h3><p>${service.summary}</p><a class="text-button" href="/services/catalogue/${service.id}">View service page <span aria-hidden="true">→</span></a><button class="text-button" type="button" data-catalog-popout="${service.id}">Quick view <span aria-hidden="true">＋</span></button><button class="text-button fav-button" type="button" data-favourite="${service.id}" aria-pressed="false">Save</button><a class="text-button" href="https://wa.me/27732552543?text=${encodeURIComponent('Hello AZAN, I would like to enquire about ' + service.title + '.')}" target="_blank" rel="noreferrer">Enquire ↗</a></div></article>`;
 
 const carePromises = [
   { title: 'Respect before interpretation', body: 'We listen to your language, family context, beliefs, and boundaries before offering reflection.' },
@@ -397,7 +397,7 @@ serviceCatalog.forEach((service) => { routeMeta[`/services/catalogue/${service.i
 
 const serviceCard = (key, service) => `
   <article class="route-service-card">
-    <div class="route-service-image" style="background-image:url('${service.image}')"></div>
+    <div class="route-service-image zoom-host" data-zoom data-zoom-src="${service.image}" data-zoom-label="${escapeHtml(service.title)}" style="background-image:url('${service.image}')"></div>
     <div class="route-service-body"><p class="eyebrow">${service.eyebrow}</p><h3>${service.title}</h3><p>${service.short}</p><div class="service-actions"><a class="text-button" href="/services/${key}">Full service page <span aria-hidden="true">↗</span></a><button class="text-button" type="button" data-service-popout="${key}">Quick view <span aria-hidden="true">＋</span></button></div></div>
   </article>`;
 
@@ -406,7 +406,7 @@ const detailPage = (key) => {
   const catalogueByKey = { dreams: 'dreams', love: 'love-clarity', protection: 'protection-grounding', prosperity: 'business-growth', ancestors: 'ancestral-connection' };
   const cat = serviceCatalog.find((item) => item.id === catalogueByKey[key]);
   return `<section class="route-page service-detail-page">
-    <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${service.image}')">
+    <div class="detail-hero zoom-host" data-zoom data-zoom-src="${service.image}" data-zoom-label="${escapeHtml(service.title)}" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${service.image}')">
       <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${service.eyebrow}</p><h1>${service.title}</h1><p>${service.short}</p><a class="gold-button inline-button" href="/contact?topic=${key}">Ask about this service <span>↗</span></a></div>
     </div>
     <div class="detail-layout"><div class="detail-main"><p class="eyebrow">WHAT TO EXPECT</p><h2>A considered conversation, shaped around your question.</h2><div class="detail-notes">${service.details.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div></div><aside class="detail-aside"><span class="aside-label">Typical session</span><strong>${service.duration}</strong><span class="aside-rule"></span><span class="aside-label">Held with care</span><p>Private, respectful, and grounded in your lived experience. You decide what you are ready to share.</p><a class="outline-button" href="/contact?topic=${key}">Start a conversation <span>→</span></a><button class="text-button" type="button" data-service-popout="${key}">Quick view <span aria-hidden="true">＋</span></button></aside></div>
@@ -442,7 +442,7 @@ const catalogueDetailPage = (service) => {
   ];
   const listBlock = (eyebrow, title, items) => items && items.length ? `<p class="eyebrow">${eyebrow}</p><h2>${title}</h2><div class="detail-notes">${items.map((item, index) => `<div class="detail-note"><span>0${index + 1}</span><p>${item}</p></div>`).join('')}</div>` : '';
   return `<section class="route-page service-detail-page">
-    <div class="detail-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${image}')">
+    <div class="detail-hero zoom-host" data-zoom data-zoom-src="${image}" data-zoom-label="${escapeHtml(service.title)}" style="background-image:linear-gradient(90deg, rgba(8,9,9,.95), rgba(8,9,9,.52) 55%, rgba(8,9,9,.1)), url('${image}')">
       <div class="detail-hero-copy"><a class="back-link" href="/guidance">← All guidance</a><p class="eyebrow">${(service.group || '').toUpperCase()} · ${(service.planDivision || service.division || '').toUpperCase()}</p><h1>${service.title}</h1><p>${service.summary}</p><p class="status-chip status-${service.availabilityStatus}">${definedServiceStatusLabel(service.availabilityStatus)}</p><a class="gold-button inline-button" href="/booking?service=${service.id}">${open ? 'Book this service' : 'Register interest'} <span aria-hidden="true">↗</span></a><button class="outline-button" type="button" data-catalog-popout="${service.id}">Quick pop-out <span aria-hidden="true">＋</span></button></div>
     </div>
     <div class="detail-layout"><div class="detail-main">
@@ -455,7 +455,7 @@ const catalogueDetailPage = (service) => {
       ${listBlock('LIMITATIONS & SAFETY BOUNDARIES', 'What this service does not do.', service.limitations)}
       <p class="eyebrow">FREQUENTLY ASKED QUESTIONS</p><h2>Clear answers before you begin.</h2>
       <div class="faq-list">${faqs.map((faq) => `<details><summary>${faq.q}<span>＋</span></summary><p>${faq.a}</p></details>`).join('')}</div>
-      ${(() => { const related = definedServices.filter((item) => item.group === service.group && item.id !== service.id).slice(0, 3); return related.length ? `<p class="eyebrow">RELATED SERVICES</p><h2>Continue exploring.</h2><div class="related-grid">${related.map((item) => `<a class="related-card" href="/services/catalogue/${item.id}"><span class="related-media" style="background-image:url('${assets[item.image] || assets.ancestors}')"></span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.summary)}</small></span></a>`).join('')}</div>` : ''; })()}
+      ${(() => { const related = definedServices.filter((item) => item.group === service.group && item.id !== service.id).slice(0, 3); return related.length ? `<p class="eyebrow">RELATED SERVICES</p><h2>Continue exploring.</h2><div class="related-grid">${related.map((item) => `<a class="related-card zoom-host" href="/services/catalogue/${item.id}" data-zoom data-zoom-src="${assets[item.image] || assets.ancestors}" data-zoom-label="${escapeHtml(item.title)}"><span class="related-media" style="background-image:url('${assets[item.image] || assets.ancestors}')"></span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.summary)}</small></span></a>`).join('')}</div>` : ''; })()}
       <div class="trust-note"><p class="eyebrow">CONSENT & BOUNDARIES</p><h2>You stay in charge of your story.</h2><p>Share only what feels comfortable. You may pause or stop at any time. Reflective guidance does not replace professional care, and no outcome is ever guaranteed. ${service.feedback}</p></div>
     </div><aside class="detail-aside"><span class="aside-label">Session facts</span>${facts.map(([label, value]) => `<span class="aside-label">${label}</span><strong>${value}</strong><span class="aside-rule"></span>`).join('')}<span class="aside-label">Held with care</span><p>Private, respectful, and bound by the AZAN practitioner code of conduct: no fear-based selling, no promised outcomes, no pressure to return.</p><a class="gold-button inline-button" href="/booking?service=${service.id}">${open ? 'Begin booking enquiry' : 'Register interest'} <span aria-hidden="true">→</span></a></aside></div>
   </section>`;
@@ -472,7 +472,7 @@ const platformDivisions = [
 
 const divisionsPage = () => `<section class="route-page editorial-route">
   <div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE AZAN PLATFORM</p><h1>Six divisions.<br /><em>One trusted home.</em></h1><p>Azan is growing from a guidance website into an African cultural, ancestral, heritage and personal-guidance platform. These are the six divisions that organise everything — services, culture, learning and community. They are proposed divisions, not claims that every service is already offered.</p></div>
-  <div class="division-grid">${platformDivisions.map((item, index) => { const count = serviceCatalog.filter((service) => service.planDivision === item.name).length; return `<a class="division-card" href="${item.href}"><span class="division-media" aria-hidden="true" style="background-image:url('${assets[item.imageKey] || assets.ancestors}')"></span><span class="division-body"><small>DIVISION 0${index + 1} · ${item.status.toUpperCase()}</small><strong>${item.name}</strong><p>${item.blurb}</p><small>${count ? `${count} catalogue ${count === 1 ? 'pathway' : 'pathways'} · ` : ''}Explore <span aria-hidden="true">→</span></small></span></a>`; }).join('')}</div>
+  <div class="division-grid">${platformDivisions.map((item, index) => { const count = serviceCatalog.filter((service) => service.planDivision === item.name).length; return `<a class="division-card zoom-host" href="${item.href}" data-zoom data-zoom-src="${assets[item.imageKey] || assets.ancestors}" data-zoom-label="${escapeHtml(item.name)}"><span class="division-media" aria-hidden="true" style="background-image:url('${assets[item.imageKey] || assets.ancestors}')"></span><span class="division-body"><small>DIVISION 0${index + 1} · ${item.status.toUpperCase()}</small><strong>${item.name}</strong><p>${item.blurb}</p><small>${count ? `${count} catalogue ${count === 1 ? 'pathway' : 'pathways'} · ` : ''}Explore <span aria-hidden="true">→</span></small></span></a>`; }).join('')}</div>
   <div class="route-callout"><p class="eyebrow">HOW AZAN GROWS</p><h2>Accuracy first, then expansion.</h2><p>Azan launches with Southern African cultures first, then East Africa, then expands across the continent through verified research and community participation — never by claiming all traditions are the same.</p><a class="outline-button" href="/culture">See the Culture Library plan <span>→</span></a></div>
 </section>`;
 
@@ -508,7 +508,7 @@ const culturePage = () => `<section class="route-page editorial-route">
   <div class="culture-grid">${cultureAreas.map((area) => `<article class="culture-card" data-culture-card data-search="${`${area.region} ${area.phase} ${area.peoples.join(' ')} storytelling family heritage language home daily life reflection practices community knowledge`.toLowerCase()}"><p class="eyebrow">${area.phase.toUpperCase()}</p><h2>${area.region}</h2><p>${cultureEntries.some((entry) => entry.region === area.region) ? `Published overviews for this region appear below (${cultureEntries.filter((entry) => entry.region === area.region).length}). Research continues for the remaining peoples.` : 'Research area — no entries published yet. Entries publish only with sources and community review.'}</p><div class="people-chips">${area.peoples.map((people) => `<span>${people}</span>`).join('')}</div><small>Research subjects: storytelling · family heritage · language · home & daily life · reflection practices · community knowledge. Entry languages are recorded from the community language name, per entry.</small><small>Every entry shows: community · country & region · original language & alternative names · history · sources · contributor / reviewer · date reviewed · corrections history.</small></article>`).join('')}</div>
   <div class="culture-empty" data-culture-empty hidden>No research areas match that search. Try a region or people name.</div>
   <div class="route-intro" style="margin-top:2.5rem"><p class="eyebrow">PUBLISHED OVERVIEWS</p><h2>Learn before you ask.<br /><em>Sources on every entry.</em></h2><p>Short, sourced introductions to Southern African peoples — history, language and society. Each entry names its references, its contributor, and its review status. Corrections from community knowledge holders are welcomed on WhatsApp.</p></div>
-  <div class="culture-grid">${cultureEntries.map((entry) => `<article class="culture-card" data-culture-card data-entry-card data-search="${`${entry.people.join(' ')} ${entry.country} ${entry.region} ${entry.languages.join(' ')} ${entry.alternateNames.join(' ')} ${entry.subject} overview history society language`.toLowerCase()}"><span class="entry-media" style="background-image:url('${cultureEntryImage(entry)}')" aria-hidden="true"></span><p class="eyebrow">${entry.region.toUpperCase()} · ${entry.subject.toUpperCase()}</p><h2>${entry.people.join(' · ')}</h2><p>${entry.history}</p><small><strong>Country:</strong> ${entry.country}<br /><strong>Language:</strong> ${entry.languages.join(' · ')}<br /><strong>Also known as:</strong> ${entry.alternateNames.join(' · ')}</small><small><strong>Sources:</strong> ${entry.sources.map(([label, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`).join(' · ')}</small><small>Contributor: ${entry.contributor} · Cultural reviewer: ${entry.culturalReviewer} · Sources checked ${entry.reviewedAt} · Sensitivity: ${entry.sensitivity}</small></article>`).join('')}</div>
+  <div class="culture-grid">${cultureEntries.map((entry) => `<article class="culture-card zoom-host" data-culture-card data-entry-card data-zoom data-zoom-src="${cultureEntryImage(entry)}" data-zoom-label="${escapeHtml(entry.people.join(' · '))} — ${escapeHtml(entry.country)}" data-search="${`${entry.people.join(' ')} ${entry.country} ${entry.region} ${entry.languages.join(' ')} ${entry.alternateNames.join(' ')} ${entry.subject} overview history society language`.toLowerCase()}"><span class="entry-media" style="background-image:url('${cultureEntryImage(entry)}')" aria-hidden="true"></span><p class="eyebrow">${entry.region.toUpperCase()} · ${entry.subject.toUpperCase()}</p><h2>${entry.people.join(' · ')}</h2><p>${entry.history}</p><small><strong>Country:</strong> ${entry.country}<br /><strong>Language:</strong> ${entry.languages.join(' · ')}<br /><strong>Also known as:</strong> ${entry.alternateNames.join(' · ')}</small><small><strong>Sources:</strong> ${entry.sources.map(([label, url]) => `<a href="${url}" target="_blank" rel="noreferrer">${label} ↗</a>`).join(' · ')}</small><small>Contributor: ${entry.contributor} · Cultural reviewer: ${entry.culturalReviewer} · Sources checked ${entry.reviewedAt} · Sensitivity: ${entry.sensitivity}</small></article>`).join('')}</div>
   <div class="route-intro" style="margin-top:2.5rem"><p class="eyebrow">PRACTICE & PROBLEM GUIDES</p><h2>Guides for real<br /><em>family questions.</em></h2><p>24 cultural practices and 24 everyday problems — reflective guides to adapt with your family elders and your own traditions, loaded live from the Azan Supabase library.</p></div>
   <div class="culture-grid" data-guides-grid><article class="culture-card"><h2>Loading guides…</h2><p>The practice and problem library is read from Supabase. The research areas above show the launch plan meanwhile.</p></article></div>
   <div class="route-callout warm-callout"><p class="eyebrow">COMMUNITY KNOWLEDGE</p><h2>Permission comes before publishing.</h2><p>Community-owned material publishes only with permission. If you are a cultural contributor or reviewer for Southern or East African communities, start a conversation with us on WhatsApp.</p><a class="gold-button inline-button" href="${whatsappEnquiry('Hello AZAN, I would like to talk about contributing to or reviewing content for the African Cultural Knowledge Library.')}" target="_blank" rel="noreferrer">Talk about contributing ↗</a></div>
@@ -524,7 +524,7 @@ const learningPaths = [
 
 const learnPage = () => `<section class="route-page editorial-route">
   <div class="route-intro"><a class="back-link" href="/divisions">← Six divisions</a><p class="eyebrow">AFRICAN LEARNING & COMMUNITY</p><h1>Learn at the<br /><em>pace of reflection.</em></h1><p>Learning paths built from the same reflective work as our services — articles and guided prompts today, with cultural courses, workshops and recorded interviews added only after review and permission.</p></div>
-  <div class="learn-grid">${learningPaths.map((path, index) => `<article class="learn-card"><span class="learn-media" aria-hidden="true" style="background-image:url('${assets[path.imageKey] || assets.ancestors}')"></span><div><p class="eyebrow">PATH 0${index + 1} · ${path.meta.toUpperCase()}</p><h2>${path.title}</h2><p>${path.audience}</p><a class="text-button" href="${path.href}">Begin this path <span aria-hidden="true">→</span></a></div></article>`).join('')}</div>
+  <div class="learn-grid">${learningPaths.map((path, index) => `<article class="learn-card zoom-host" data-zoom data-zoom-src="${assets[path.imageKey] || assets.ancestors}" data-zoom-label="${escapeHtml(path.title)}"><span class="learn-media" aria-hidden="true" style="background-image:url('${assets[path.imageKey] || assets.ancestors}')"></span><div><p class="eyebrow">PATH 0${index + 1} · ${path.meta.toUpperCase()}</p><h2>${path.title}</h2><p>${path.audience}</p><a class="text-button" href="${path.href}">Begin this path <span aria-hidden="true">→</span></a></div></article>`).join('')}</div>
   <div class="route-intro" style="margin-top:2.5rem"><p class="eyebrow">FROM THE LIBRARY</p><h2>Articles you can<br /><em>use today.</em></h2><p>Published learning articles from the AZAN library — reflective, practical, and free to read. Courses and workshops join only after review.</p></div>
   <div class="learn-grid" data-learning-grid><article class="learn-card"><div><h2>Loading articles…</h2><p>The learning library is read from Supabase.</p></div></article></div>
   <div class="three-column-notes">
@@ -670,7 +670,7 @@ ${definedDirectoryMarkup()}<section class="expanded-library" aria-labelledby="ex
 <button class="outline-button expanded-favs" type="button" data-expanded-favs aria-pressed="false">★ Favourites only</button> <button class="outline-button expanded-more" type="button" data-expanded-more>Show more pathways <span aria-hidden="true">↓</span></button></section>
 ${carePromisesMarkup()}<div class="route-callout"><p class="eyebrow">A NOTE ON CARE</p><h2>You stay in charge of your story.</h2><p>We will never tell you that you are doomed, demand urgent payment, or replace medical, legal, or mental-health care with spiritual language.</p><a class="outline-button" href="/contact">Ask a question <span>→</span></a></div></section>`;
 
-const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved on this device first. It is copied to your private cloud account only if you tick the optional box below and are signed in — and you can delete the cloud copy at any time from your account.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><label class="consent-check"><input type="checkbox" name="cloud-consent" data-dream-cloud-consent /> Optional: also save a private copy to my AZAN cloud account (only if signed in). Off by default.</label><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
+const dreamsPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">THE LANGUAGE OF NIGHT</p><h1>Dreams leave clues<br /><em>in the morning.</em></h1><p>Start with the dream you remember most clearly. A dream reading gives you a grounded way to explore symbols, emotion, memory, and the choices waiting underneath.</p></div><div class="dream-feature zoom-host" data-zoom data-zoom-src="${assets.dreams}" data-zoom-label="Dream interpretation session" style="background-image:linear-gradient(90deg, rgba(8,9,9,.92), rgba(8,9,9,.3)), url('${assets.dreams}')"><div><p class="eyebrow">DREAM INTERPRETATION SESSION</p><h2>Bring the image<br />that stayed with you.</h2><a class="gold-button inline-button" href="/contact?topic=dreams">Book a dream conversation <span>↗</span></a></div></div><div class="three-column-notes"><div><span>01</span><h3>Remember</h3><p>Write down the scene, feeling, people, colors, and what happened immediately before waking.</p></div><div><span>02</span><h3>Explore</h3><p>We look for personal meaning rather than applying a one-size-fits-all dream dictionary.</p></div><div><span>03</span><h3>Carry forward</h3><p>Leave with a question or next step you can bring into your everyday life.</p></div></div><section class="dream-journal" aria-labelledby="dream-journal-title"><div><p class="eyebrow">YOUR PRIVATE DREAM JOURNAL</p><h2 id="dream-journal-title">Keep last night<br /><em>with you.</em></h2><p>Write the dream down while it is still warm. It is saved on this device first. It is copied to your private cloud account only if you tick the optional box below and are signed in — and you can delete the cloud copy at any time from your account.</p></div><form data-dream-form class="dream-form"><label for="dream-entry">Last night's dream</label><textarea id="dream-entry" name="dream" rows="4" required placeholder="I was walking through... the feeling that stayed with me was..."></textarea><label for="dream-mood">How did it feel?</label><div class="select-wrap"><select id="dream-mood" name="mood"><option>Calm</option><option>Curious</option><option>Heavy</option><option>Joyful</option><option>Anxious</option><option>Mixed</option></select><span aria-hidden="true">⌄</span></div><label class="consent-check"><input type="checkbox" name="cloud-consent" data-dream-cloud-consent /> Optional: also save a private copy to my AZAN cloud account (only if signed in). Off by default.</label><button class="gold-button" type="submit"><span>Save dream on this device</span><span aria-hidden="true">↗</span></button><p class="form-status" data-dream-status role="status" aria-live="polite"></p><ul class="dream-list" data-dream-list></ul></form></section></section>`;
 
 const approachPage = () => `<section class="route-page editorial-route"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">OUR APPROACH</p><h1>Warm guidance.<br /><em>Clear boundaries.</em></h1><p>Spiritual work can be beautiful without being vague. Our approach is reflective, culturally respectful, and connected to practical life.</p></div><div class="principles-route"><div class="principle-route"><span>01</span><h2>Listen first.</h2><p>Your lived experience sets the direction. We ask questions before we offer interpretation.</p></div><div class="principle-route"><span>02</span><h2>Stay grounded.</h2><p>Insight should help you make a clearer decision, not make you more afraid or dependent.</p></div><div class="principle-route"><span>03</span><h2>Respect your agency.</h2><p>You can pause, question, or say no. No service is more important than your wellbeing.</p></div></div><div class="route-callout warm-callout"><p class="eyebrow">A SIMPLE PROMISE</p><h2>No fear. No fixed fate. No pressure.</h2><p>Just a private space to reflect on what you are carrying and choose what to do with it next.</p><a class="gold-button inline-button" href="/contact">Talk with us <span>↗</span></a></div></section>`;
 
@@ -683,7 +683,7 @@ const genericPage = (page) => {
   const related = (page.links || []).map((link) => `<a class="outline-button" href="${link.path}">${link.label} <span>→</span></a>`).join('');
   const faq = page.kind === 'faq' ? `<div class="faq-list">${page.sections.map((section) => `<details><summary>${section.heading}<span>＋</span></summary><p>${section.body}</p></details>`).join('')}</div>` : '';
   const directory = page.kind === 'directory' ? `<div class="library-tools"><label for="library-search">Search the library</label><input id="library-search" data-library-search type="search" placeholder="Try dreams, home, relationships..." aria-describedby="library-results" /><p id="library-results" class="library-results" data-library-count role="status" aria-live="polite"></p></div><div class="library-empty" data-library-empty hidden>No pages match that search yet. Try a broader phrase.</div><div class="library-grid">${contentPages.filter((item) => item.path !== '/resources').map((item) => `<a class="library-card" data-library-card href="${item.path}"><span>${item.eyebrow}</span><strong>${item.title}</strong><small>${item.intro}</small></a>`).join('')}</div>` : '';
-  return `<section class="route-page content-page"><div class="content-hero" style="background-image:linear-gradient(90deg, rgba(8,9,9,.96), rgba(8,9,9,.57) 58%, rgba(8,9,9,.12)), url('${imageForPage(page)}')"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">${page.eyebrow}</p><h1>${page.title}</h1><p>${page.intro}</p></div></div>${directory}${faq || `<div class="content-sections">${sections}</div>`}<div class="content-actions">${related}</div></section>`;
+  return `<section class="route-page content-page"><div class="content-hero zoom-host" data-zoom data-zoom-src="${imageForPage(page)}" data-zoom-label="${escapeHtml(page.title)}" style="background-image:linear-gradient(90deg, rgba(8,9,9,.96), rgba(8,9,9,.57) 58%, rgba(8,9,9,.12)), url('${imageForPage(page)}')"><div class="route-intro"><a class="back-link" href="/">← Home</a><p class="eyebrow">${page.eyebrow}</p><h1>${page.title}</h1><p>${page.intro}</p></div></div>${directory}${faq || `<div class="content-sections">${sections}</div>`}<div class="content-actions">${related}</div></section>`;
 };
 
 const routeContent = (path) => {
@@ -1309,7 +1309,8 @@ const bindSupabaseGuides = () => {
     .then((rows) => {
       if (!rows?.length) throw new Error('No guides returned');
       supabaseGuides = rows;
-      grid.innerHTML = rows.map((guide) => `<article class="culture-card"><span class="guide-media" aria-hidden="true" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></span><p class="eyebrow">${guide.kind === 'practice' ? 'PRACTICE' : 'PROBLEM'} · ${escapeHtml(String(guide.division || 'Guidance').toUpperCase())}</p><h2>${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p><small>${guide.sensitivity === 'context-required' ? 'Adapt with your family elders and your own traditions.' : 'Reflective guide — adapt with your family elders and your own traditions.'}</small><button class="text-button" type="button" data-guide-popout="${guide.slug}">Open guide <span aria-hidden="true">＋</span></button></article>`).join('');
+      grid.innerHTML = rows.map((guide) => `<article class="culture-card zoom-host" data-zoom data-zoom-src="${assets[guide.image_key] || assets.gathering}" data-zoom-label="${escapeHtml(guide.title)}"><span class="guide-media" aria-hidden="true" style="background-image:url('${assets[guide.image_key] || assets.gathering}')"></span><p class="eyebrow">${guide.kind === 'practice' ? 'PRACTICE' : 'PROBLEM'} · ${escapeHtml(String(guide.division || 'Guidance').toUpperCase())}</p><h2>${escapeHtml(guide.title)}</h2><p>${escapeHtml(guide.summary)}</p><small>${guide.sensitivity === 'context-required' ? 'Adapt with your family elders and your own traditions.' : 'Reflective guide — adapt with your family elders and your own traditions.'}</small><button class="text-button" type="button" data-guide-popout="${guide.slug}">Open guide <span aria-hidden="true">＋</span></button></article>`).join('');
+      try { bindPictureZoom(); } catch { /* picture zoom is progressive enhancement */ }
     })
     .catch(() => {
       grid.innerHTML = '<article class="culture-card"><h2>Guides are being connected</h2><p>48 practice and problem guides are stored in Supabase and will appear here once the cloud library loads.</p></article>';
@@ -1803,7 +1804,8 @@ const bindLearningLibrary = async () => {
   try {
     const rows = await supabaseRequest('/rest/v1/learning_items?status=eq.published&select=kind,title,audience,format,media_key&order=title.asc');
     if (Array.isArray(rows) && rows.length) {
-      grid.innerHTML = rows.map((item) => `<article class="learn-card"><span class="learn-media" aria-hidden="true" style="background-image:url('${assets[item.media_key] || assets[({ article: 'reflection', course: 'lineage', workshop: 'gathering' })[item.kind] || 'ancestors']}')"></span><div><p class="eyebrow">${escapeHtml(String(item.kind || 'article').toUpperCase())}</p><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.audience || '')}</p><small>${escapeHtml(item.format || '')}</small></div></article>`).join('');
+      grid.innerHTML = rows.map((item) => `<article class="learn-card zoom-host" data-zoom data-zoom-src="${assets[item.media_key] || assets[({ article: 'reflection', course: 'lineage', workshop: 'gathering' })[item.kind] || 'ancestors']}" data-zoom-label="${escapeHtml(item.title || 'Learning article')}"><span class="learn-media" aria-hidden="true" style="background-image:url('${assets[item.media_key] || assets[({ article: 'reflection', course: 'lineage', workshop: 'gathering' })[item.kind] || 'ancestors']}')"></span><div><p class="eyebrow">${escapeHtml(String(item.kind || 'article').toUpperCase())}</p><h2>${escapeHtml(item.title)}</h2><p>${escapeHtml(item.audience || '')}</p><small>${escapeHtml(item.format || '')}</small></div></article>`).join('');
+      try { bindPictureZoom(); } catch { /* picture zoom is progressive enhancement */ }
     } else {
       grid.innerHTML = '<article class="learn-card"><div><h2>Articles are being prepared</h2><p>New learning articles publish here after review.</p></div></article>';
     }
@@ -2291,6 +2293,186 @@ const breadcrumbTrail = (path) => {
   return `<nav class="breadcrumbs" aria-label="Breadcrumb"><ol>${items.join('')}</ol></nav>`;
 };
 
+/* Picture zoom viewer (v1.17.3): every [data-zoom] picture gets a chip button
+   and click-to-enlarge into a full-screen viewer (wheel / pinch / buttons /
+   double-click zoom, drag pan, Esc closes). Capture-phase delegation runs
+   before SPA navigation so chips inside linked cards zoom instead of
+   navigating. Fully failure-isolated — must never break routing. */
+function bindPictureZoom() {
+  try {
+    let lb = document.querySelector('.image-lightbox');
+    if (!lb) {
+      lb = document.createElement('dialog');
+      lb.className = 'image-lightbox';
+      lb.hidden = true;
+      lb.setAttribute('aria-label', 'Picture viewer');
+      lb.innerHTML = '<button type="button" class="lb-close" aria-label="Close picture viewer">✕</button>'
+        + '<div class="lb-stage"><img class="lb-img" alt="" draggable="false" /></div>'
+        + '<p class="lb-caption"></p>'
+        + '<div class="lb-tools" role="group" aria-label="Zoom controls">'
+        + '<button type="button" data-lb="out" aria-label="Zoom out">−</button>'
+        + '<span class="lb-level" aria-live="polite">100%</span>'
+        + '<button type="button" data-lb="in" aria-label="Zoom in">+</button>'
+        + '<button type="button" data-lb="reset">Reset</button></div>'
+        + '<p class="lb-hint">Scroll, pinch or double-click to zoom · drag to pan · Esc to close</p>';
+      document.body.appendChild(lb);
+    }
+    const img = lb.querySelector('.lb-img');
+    const caption = lb.querySelector('.lb-caption');
+    const level = lb.querySelector('.lb-level');
+    let scale = 1, tx = 0, ty = 0, opener = null;
+    const apply = () => {
+      img.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      if (level) level.textContent = `${Math.round(scale * 100)}%`;
+      img.classList.toggle('is-zoomed', scale > 1);
+    };
+    const clampPan = () => {
+      const mx = Math.max(80, (img.clientWidth * (scale - 1)) / 2 + 60);
+      const my = Math.max(80, (img.clientHeight * (scale - 1)) / 2 + 60);
+      tx = Math.max(-mx, Math.min(mx, tx));
+      ty = Math.max(-my, Math.min(my, ty));
+    };
+    const setScale = (next) => {
+      scale = Math.max(1, Math.min(4, next));
+      if (scale === 1) { tx = 0; ty = 0; }
+      clampPan();
+      apply();
+    };
+    const resolveUrl = (host) => {
+      if (!host) return '';
+      if (host.dataset && host.dataset.zoomSrc) return host.dataset.zoomSrc;
+      try {
+        const fromStyle = (el) => {
+          const bg = window.getComputedStyle(el).backgroundImage || '';
+          const hits = [...bg.matchAll(/url\(["']?([^"')]+)["']?\)/g)];
+          return hits.length ? hits[hits.length - 1][1] : '';
+        };
+        let url = fromStyle(host);
+        if (!url) {
+          const inner = host.querySelector('[data-zoom-src], .entry-media, .guide-media, .feature-media, .catalog-media, .defined-media, .learn-media, .division-media, .related-media, .topic-image, .modal-image');
+          if (inner) url = (inner.dataset && inner.dataset.zoomSrc) || fromStyle(inner);
+        }
+        return url;
+      } catch { return ''; }
+    };
+    const resolveLabel = (host) => {
+      if (!host) return '';
+      if (host.dataset && host.dataset.zoomLabel) return host.dataset.zoomLabel;
+      const heading = host.querySelector('h1, h2, h3, h4, strong');
+      return heading ? heading.textContent.trim() : '';
+    };
+    const openViewer = (src, label, from) => {
+      if (!src) return;
+      opener = from || null;
+      img.src = src;
+      img.alt = label || '';
+      if (caption) caption.textContent = label || '';
+      scale = 1; tx = 0; ty = 0;
+      apply();
+      lb.hidden = false;
+      if (!lb.open) { try { lb.showModal(); } catch { lb.open = true; } }
+      document.body.classList.add('lb-open');
+      const closeBtn = lb.querySelector('.lb-close');
+      try { closeBtn && closeBtn.focus(); } catch { /* noop */ }
+    };
+    const closeViewer = () => {
+      if (lb.open) { try { lb.close(); } catch { lb.open = false; } }
+      lb.hidden = true;
+      document.body.classList.remove('lb-open');
+      if (opener && typeof opener.focus === 'function') { try { opener.focus(); } catch { /* noop */ } }
+      opener = null;
+    };
+    const enhanceChips = () => {
+      document.querySelectorAll('[data-zoom]').forEach((host) => {
+        let hasChip = false;
+        host.childNodes.forEach((node) => { if (node.nodeType === 1 && node.classList && node.classList.contains('zoom-chip')) hasChip = true; });
+        if (hasChip) return;
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'zoom-chip';
+        chip.textContent = '⤢';
+        const label = resolveLabel(host);
+        chip.setAttribute('aria-label', label ? `View larger picture: ${label}` : 'View larger picture');
+        if (label) chip.dataset.zoomLabel = label;
+        if (host.dataset && host.dataset.zoomSrc) chip.dataset.zoomSrc = host.dataset.zoomSrc;
+        host.appendChild(chip);
+      });
+    };
+    if (lb.dataset.bound === '1') { enhanceChips(); return; }
+    lb.dataset.bound = '1';
+    lb.querySelector('.lb-close').addEventListener('click', closeViewer);
+    lb.addEventListener('click', (event) => {
+      if (event.target === lb || (event.target.classList && event.target.classList.contains('lb-stage'))) closeViewer();
+    });
+    lb.addEventListener('close', () => { lb.hidden = true; document.body.classList.remove('lb-open'); });
+    lb.addEventListener('cancel', () => { lb.hidden = true; document.body.classList.remove('lb-open'); });
+    lb.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') closeViewer();
+      else if (event.key === '+' || event.key === '=') setScale(scale + 0.25);
+      else if (event.key === '-' || event.key === '_') setScale(scale - 0.25);
+      else if (event.key === '0') setScale(1);
+    });
+    lb.querySelectorAll('[data-lb]').forEach((btn) => btn.addEventListener('click', () => {
+      if (btn.dataset.lb === 'in') setScale(scale + 0.25);
+      else if (btn.dataset.lb === 'out') setScale(scale - 0.25);
+      else setScale(1);
+    }));
+    const stage = lb.querySelector('.lb-stage');
+    stage.addEventListener('wheel', (event) => { event.preventDefault(); setScale(scale * Math.exp(-event.deltaY * 0.0012)); }, { passive: false });
+    img.addEventListener('dblclick', () => setScale(scale > 1.05 ? 1 : 2.25));
+    const pointers = new Map();
+    let pinchDist = 0;
+    const endPointer = (event) => {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchDist = 0;
+      if (!pointers.size) img.classList.remove('dragging');
+    };
+    img.addEventListener('pointerdown', (event) => {
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      try { img.setPointerCapture(event.pointerId); } catch { /* noop */ }
+      if (pointers.size === 1) img.classList.add('dragging');
+      if (pointers.size === 2) { const [a, b] = [...pointers.values()]; pinchDist = Math.hypot(a.x - b.x, a.y - b.y); }
+    });
+    img.addEventListener('pointermove', (event) => {
+      if (!pointers.has(event.pointerId)) return;
+      const prev = pointers.get(event.pointerId);
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 1) { tx += event.clientX - prev.x; ty += event.clientY - prev.y; clampPan(); apply(); }
+      else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (pinchDist > 0 && dist > 0) setScale(scale * (dist / pinchDist));
+        pinchDist = dist;
+      }
+    });
+    img.addEventListener('pointerup', endPointer);
+    img.addEventListener('pointercancel', endPointer);
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      const chip = target.closest('.zoom-chip');
+      if (chip) {
+        event.preventDefault();
+        event.stopPropagation();
+        const host = chip.closest('[data-zoom]');
+        openViewer(chip.dataset.zoomSrc || resolveUrl(host), chip.dataset.zoomLabel || resolveLabel(host), chip);
+        return;
+      }
+      if (lb.hidden === false) return;
+      const host = target.closest('[data-zoom]');
+      if (!host) return;
+      const mediaHit = target === host
+        || (typeof target.className === 'string' && /(media|image)/.test(target.className))
+        || host.matches('.content-hero, .detail-hero, .dream-feature, .hero-card, .wisdom-banner, .dream-panel, .culture-image');
+      if (mediaHit && !target.closest('a, button, input, select, textarea, label, summary')) {
+        event.preventDefault();
+        openViewer(resolveUrl(host), resolveLabel(host), host);
+      }
+    }, true);
+    enhanceChips();
+  } catch { /* picture zoom must never break routing */ }
+}
+
 const safeBind = (fn) => { try { fn(); } catch { /* a broken widget must never blank a page */ } };
 
 const renderRoute = (path, push = false) => {
@@ -2312,7 +2494,7 @@ const renderRoute = (path, push = false) => {
   document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${window.location.protocol}//${canonicalHost}${window.location.pathname}`);
   normalizeInternalLinks();
   setActiveNav(cleanPath);
-  [bindInquiryForms, bindHeroForm, bindLibrarySearch, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, prepareMotionTargets].forEach(safeBind);
+  [bindInquiryForms, bindHeroForm, bindLibrarySearch, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, bindPictureZoom, prepareMotionTargets].forEach(safeBind);
   window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   const heading = main?.querySelector('h1');
   if (heading) { heading.setAttribute('tabindex', '-1'); try { heading.focus({ preventScroll: true }); } catch { /* heading not focusable here */ } }
@@ -2379,7 +2561,7 @@ menuToggle?.addEventListener('click', () => {
 });
 document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closeMenu(); });
 
-[bindInquiryForms, bindHeroForm, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, normalizeInternalLinks, bindLibrarySearch, prepareMotionTargets].forEach(safeBind);
+[bindInquiryForms, bindHeroForm, bindCatalogFilter, bindPathFinder, bindDreamJournal, bindBookingForm, bindCultureSearch, bindAccountTools, bindExpandedLibrary, bindSupabaseAccount, bindAccountDashboard, bindAdminDashboard, bindSupportForm, bindPractitionerDirectory, bindBookingPractitioners, bindLearningLibrary, bindSupabaseGuides, bindPractitionerLive, bindFavourites, bindTilt, bindHeroParallax, bindPictureZoom, normalizeInternalLinks, bindLibrarySearch, prepareMotionTargets].forEach(safeBind);
 const initialPath = canonicalizeBrowserPath();
 if (initialPath !== '/') renderRoute(initialPath);
 else if (subdomainRouteForHost()) renderRoute(subdomainRouteForHost());
