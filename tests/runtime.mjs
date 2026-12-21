@@ -205,6 +205,11 @@ async function widgetTests(mode) {
     if (cols.length !== 4) fail(where, `footer must be organised into 4 link groups, found ${cols.length}`);
     if (!doc.querySelector('.footer-contact a[href^="https://wa.me/"]')) fail(where, 'footer is missing its WhatsApp contact block');
     [...cols].forEach((col, i) => { if (!col.querySelector('strong') || !col.querySelector('a')) fail(where, `footer group ${i + 1} is missing a heading or links`); });
+    if (doc.querySelectorAll('.heritage-gallery figure[data-zoom]').length < 6) fail(where, 'home heritage gallery has fewer than 6 zoomable pictures');
+    const ctx2 = await fresh('/culture');
+    await settle();
+    if (ctx2.window.document.querySelectorAll('.area-media').length < 5) fail(where, 'culture region cards are missing their pictures');
+    done(ctx2);
     done(ctx);
   }
   { // Menu toggle + theme toggle + hero form on home
