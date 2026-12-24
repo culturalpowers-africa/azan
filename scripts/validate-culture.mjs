@@ -5,7 +5,7 @@ const docs = readFileSync('docs/CULTURE-LIBRARY.md', 'utf8');
 const block = mainJs.match(/const cultureAreas = \[([\s\S]*?)\n\];/)?.[1] || '';
 const areas = [...block.matchAll(/region: '([^']+)', phase: '([^']+)', peoples: \[([^\]]*)\]/g)];
 const expected = [
-  ['Southern Africa', 8],
+  ['Southern Africa', 11],
   ['East Africa', 8],
   ['West Africa', 6],
   ['Central Africa', 5],
@@ -21,7 +21,7 @@ areas.forEach(([ , region, phase, peoplesRaw], index) => {
   if (peoples.length !== expectedCount) throw new Error(`${region}: expected ${expectedCount} peoples, found ${peoples.length}`);
   total += peoples.length;
 });
-if (total !== 31) throw new Error(`Expected 31 culture research areas, found ${total}`);
+if (total !== 34) throw new Error(`Expected 34 culture research areas, found ${total}`);
 
 // Published entries: every CULTURE_ENTRIES item must carry named sources (https),
 // an explicit review status, public sensitivity and a reviewer field. Tier-1
@@ -43,7 +43,7 @@ for (const chunk of entryChunks) {
     throw new Error(`${slug}: Tier-2 (community_reviewed) entries must name the community reviewer`);
   }
 }
-if (!mainJs.includes('Eight sourced overviews live')) throw new Error('Culture page must honestly state the Tier-1 overview status');
+if (!mainJs.includes('Eleven sourced overviews live')) throw new Error('Culture page must honestly state the Tier-1 overview status');
 if (!mainJs.includes('Community review in progress')) throw new Error('Culture page must show that community review is in progress, not complete');
 if (!mainJs.includes('data-culture-search')) throw new Error('Culture library must be searchable (data-culture-search)');
 for (const field of ['people', 'country', 'region', 'languages', 'alternateNames', 'history', 'sources', 'contributor', 'culturalReviewer', 'sensitivity', 'reviewedAt', 'corrections']) {

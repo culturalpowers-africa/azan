@@ -15,20 +15,36 @@ const note = (msg) => notes.push(msg);
 const LIVE_ROUTES = ['/', '/guidance', '/culture', '/learn', '/booking', '/account', '/practitioners', '/admin', '/resources', '/services/love', '/services/catalogue/dreams', '/faq', '/dreams', '/contact', '/trust'];
 
 // --- Fixtures for the stubbed Supabase REST API (live mode) ---
+const REAL_DIVISIONS = ['Relationships & Family', 'Spiritual Reflection & Personal Guidance', 'African Heritage & Culture', 'Purpose & Personal Development', 'Ancestral Heritage & Reflection', 'African Learning & Community'];
+const REAL_CATEGORIES = ['Relationships', 'Ancestral work', 'Reflection', 'Purpose', 'Grounding', 'Learning'];
+const REAL_IMAGE_KEYS = ['ancestors', 'business', 'communication', 'community', 'dreams', 'dreamsnight', 'future', 'gathering', 'hands', 'lineage', 'marriage', 'newlove', 'opportunity', 'protection', 'reflection', 'release'];
 const serviceRows = Array.from({ length: 405 }, (_, i) => ({
-  slug: `gen-pathway-${i}`, title: `Guided pathway ${i} — Reflection`, division: 'Reflection', category: 'Reflection',
-  problem: 'Reflection', summary: 'A reflective pathway for testing.', suitable_for: 'Anyone',
-  includes: ['A guided conversation'], duration_minutes: 45, image_key: 'ancestors',
+  slug: `gen-pathway-${i}`,
+  title: `Guided pathway ${i} — ${REAL_CATEGORIES[i % 6]}`,
+  division: REAL_DIVISIONS[i % 6],
+  category: REAL_CATEGORIES[i % 6],
+  problem: i % 7 === 0 ? null : `Problem theme ${i}`,
+  summary: `Reflective pathway for ${i % 7 === 0 ? 'Guided pathway ' + i : 'Problem theme ' + i}: a calm, culturally respectful conversation and practical next steps.`,
+  suitable_for: i % 5 === 0 ? '' : 'Anyone seeking reflective guidance',
+  includes: i % 4 === 0 ? [] : ['A guided conversation'],
+  duration_minutes: i % 9 === 0 ? 45 : null,
+  image_key: REAL_IMAGE_KEYS[i % 16],
 }));
 const FIXTURES = {
   guides: [{ slug: 'test-guide', kind: 'practice', title: 'Grounding at home', division: 'Reflection', summary: 'A simple grounding practice.', steps: ['Breathe slowly', 'Notice your surroundings'], prompts: ['What feels steady right now?'], cultural_context: '', image_key: 'gathering', sensitivity: 'standard' }],
-  learning_items: [{ kind: 'article', title: 'Understanding dreams', audience: 'Everyone', format: 'Reading', media_key: 'reflection' }],
+  learning_items: [
+    { kind: 'course', title: 'Beginning with family memory', audience: 'Adults exploring lineage', format: 'Articles and guided prompts', media_key: null },
+    { kind: 'workshop', title: 'Boundaries in love and family', audience: 'Couples and families', format: 'Workshop format in development', media_key: null },
+    { kind: 'article', title: 'Keeping a dream journal', audience: 'Anyone', format: 'Article with nightly prompts', media_key: 'dreamsnight' },
+    { kind: 'article', title: 'A grounding routine for busy weeks', audience: 'Anyone feeling scattered', format: 'Article', media_key: null },
+  ],
   services: serviceRows,
   practitioners: [], favourites: [], bookings: [], journal_entries: [], profiles: [],
   support_requests: [], consents: [], user_roles: [], reviews: [], session_notes: [], audit_logs: [],
 };
-const makeFetch = () => async (url) => {
+const makeFetch = (probeText = 'AZAN-SUBDOMAIN-OK') => async (url) => {
   const u = String(url);
+  if (u.includes('/azan-probe.txt')) return { ok: true, status: 200, headers: { get: () => null }, json: async () => ({}), text: async () => probeText };
   let body = [];
   const table = u.match(/\/rest\/v1\/([a-z_]+)/)?.[1];
   if (table && table in FIXTURES) body = FIXTURES[table];
@@ -43,7 +59,7 @@ let bundle = '';
 const settle = async () => { for (let i = 0; i < 6; i += 1) await new Promise((r) => setTimeout(r, 15)); };
 const stripUrlBase = (p) => (URL_BASE && p.startsWith(URL_BASE) ? p.slice(URL_BASE.length) || '/' : p);
 
-function loadPage(path, origin) {
+function loadPage(path, origin, probeText) {
   const errors = [];
   const opened = [];
   const vc = new VirtualConsole();
@@ -61,11 +77,11 @@ function loadPage(path, origin) {
       window.scrollTo = () => {};
       if (window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = () => {};
       window.open = (u) => { opened.push(String(u)); return null; };
-      window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} takeRecords() { return []; } };
+      window.IntersectionObserver = class { constructor(cb) { this.cb = cb; } observe(el) { try { this.cb([{ isIntersecting: true, target: el }], this); } catch {} } unobserve() {} disconnect() {} takeRecords() { return []; } };
       window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       const ctx2d = new Proxy({}, { get: (t, p) => (p === 'canvas' ? null : () => undefined), set: () => true });
       window.HTMLCanvasElement.prototype.getContext = (type) => (type === '2d' ? ctx2d : null);
-      window.fetch = makeFetch();
+      window.fetch = makeFetch(probeText);
       window.addEventListener('error', (e) => errors.push(e.message || 'window error'));
       window.addEventListener('unhandledrejection', (e) => errors.push(`unhandledrejection: ${e.reason?.message || e.reason}`));
     },
@@ -108,6 +124,94 @@ async function widgetTests(mode) {
   const fresh = async (path) => { const ctx = loadPage(path); await settle(); return ctx; };
   const done = (ctx) => { [...new Set(ctx.errors)].forEach((e) => fail(where, e)); ctx.dom.window.close(); };
 
+  
+  { // Hero counters must settle exactly on their targets (no overshoot)
+    const ctx = await fresh('/');
+    const counters = [...ctx.window.document.querySelectorAll('[data-count]')];
+    if (!counters.length) fail(where, 'no [data-count] elements on home');
+    const deadline = Date.now() + 3000;
+    while (Date.now() < deadline && !counters.every((el) => el.textContent === el.dataset.count)) {
+      await new Promise((r) => setTimeout(r, 100));
+    }
+    counters.forEach((el) => {
+      if (el.textContent !== el.dataset.count) fail(where, `counter settled at "${el.textContent}", expected ${el.dataset.count}`);
+    });
+    done(ctx);
+  }
+
+
+  { // Service detail must never repeat the same list under two headings
+    const ctx = await fresh('/services/catalogue/dreams');
+    const groups = [...ctx.window.document.querySelectorAll('.detail-main .detail-notes')].map((el) => el.textContent.replace(/\s+/g, ' ').trim());
+    const seen = new Set();
+    groups.forEach((g) => { if (seen.has(g)) fail(where, 'service detail repeats an identical list block'); seen.add(g); });
+    done(ctx);
+  }
+  { // Expanded pathway cards must not all share one templated summary
+    const ctx = await fresh('/guidance');
+    const summaries = [...ctx.window.document.querySelectorAll('.expanded-card h3 + p')].map((el) => el.textContent.trim());
+    const distinct = new Set(summaries).size;
+    if (distinct < 5) fail(where, `expanded pathway summaries look templated (${distinct} distinct of ${summaries.length})`);
+    done(ctx);
+  }
+
+  { // Bottom tab bar taps must navigate via the SPA click path (direct loads alone do not prove this)
+    const ctx = await fresh('/');
+    const doc = ctx.window.document;
+    const tabs = [
+      ['Explore', '/divisions', 'Six divisions'],
+      ['Services', '/guidance', 'Choose the question'],
+      ['Bookings', '/booking', 'Choose a service'],
+      ['Account', '/account', 'Your space'],
+      ['Home', '/', 'inner wisdom'],
+    ];
+    for (const [tab, href, needle] of tabs) {
+      const link = doc.querySelector(`.mobile-tabbar a[data-tab="${tab}"]`);
+      if (!link) { fail(where, `mobile tab bar is missing the ${tab} tab`); continue; }
+      link.click();
+      await settle();
+      const h1 = doc.querySelector('main h1')?.textContent || '';
+      if (stripUrlBase(ctx.window.location.pathname) !== href) fail(where, `tapping ${tab} left URL at ${ctx.window.location.pathname}, expected ${href}`);
+      if (!h1.includes(needle)) fail(where, `tapping ${tab} did not render its page (h1="${h1.replace(/\s+/g, ' ').trim().slice(0, 50)}")`);
+    }
+    done(ctx);
+  }
+  { // Breadcrumbs: every non-home page carries a Home trail with aria-current
+    const ctx = await fresh('/culture');
+    await settle();
+    const crumbs = ctx.window.document.querySelectorAll('.breadcrumbs ol li');
+    if (crumbs.length < 2) fail(where, 'culture page has no breadcrumb trail');
+    if (!ctx.window.document.querySelector('.breadcrumbs [aria-current="page"]')) fail(where, 'breadcrumb is missing aria-current="page"');
+    done(ctx);
+  }
+  { // Picture zoom viewer + organised footer (v1.17.3)
+    const ctx = await fresh('/');
+    await settle();
+    const doc = ctx.window.document;
+    const chips = doc.querySelectorAll('.zoom-chip');
+    if (chips.length < 8) fail(where, `home pictures have too few zoom buttons (${chips.length})`);
+    chips[0]?.click();
+    await settle();
+    const lb = doc.querySelector('.image-lightbox');
+    if (!lb) fail(where, 'picture zoom viewer was not created');
+    else {
+      if (lb.hidden) fail(where, 'clicking a zoom button did not open the picture viewer');
+      const img = lb.querySelector('.lb-img');
+      if (!img?.getAttribute('src')) fail(where, 'picture viewer opened without an image');
+      lb.querySelector('.lb-close')?.click();
+      if (!lb.hidden) fail(where, 'picture viewer did not close');
+    }
+    const cols = doc.querySelectorAll('.footer-links > div');
+    if (cols.length !== 4) fail(where, `footer must be organised into 4 link groups, found ${cols.length}`);
+    if (!doc.querySelector('.footer-contact a[href^="https://wa.me/"]')) fail(where, 'footer is missing its WhatsApp contact block');
+    [...cols].forEach((col, i) => { if (!col.querySelector('strong') || !col.querySelector('a')) fail(where, `footer group ${i + 1} is missing a heading or links`); });
+    if (doc.querySelectorAll('.heritage-gallery figure[data-zoom]').length < 6) fail(where, 'home heritage gallery has fewer than 6 zoomable pictures');
+    const ctx2 = await fresh('/culture');
+    await settle();
+    if (ctx2.window.document.querySelectorAll('.area-media').length < 5) fail(where, 'culture region cards are missing their pictures');
+    done(ctx2);
+    done(ctx);
+  }
   { // Menu toggle + theme toggle + hero form on home
     const ctx = await fresh('/');
     const doc = ctx.window.document;
@@ -266,6 +370,8 @@ async function widgetTests(mode) {
     done(ctx);
     const learn = await fresh('/learn');
     if (!learn.window.document.querySelector('.learn-card')) fail(where, 'live learning library rendered no cards (fixture missing)');
+    const mediaUrls = new Set([...learn.window.document.querySelectorAll('.learn-card [style]')].map((el) => el.getAttribute('style')));
+    if (mediaUrls.size < 2) fail(where, `live learning cards share a single image (${mediaUrls.size} distinct)`);
     done(learn);
   }
 }
@@ -304,6 +410,12 @@ async function subdomainTests() {
   const localLink = local.window.document.querySelector('[data-subdomain="account"]');
   if (localLink && localLink.getAttribute('href') !== '/account') fail('subdomain flip', `non-AZAN host link unexpectedly flipped: ${localLink.getAttribute('href')}`);
   local.dom.window.close();
+  // Negative: a parked answering host (no probe token) must never flip links.
+  const parked = loadPage('/account', 'https://www.azan.co.za', 'PARKED - this domain is for sale');
+  await settle(); await settle();
+  const parkedLink = parked.window.document.querySelector('[data-subdomain="account"]');
+  if (parkedLink && parkedLink.getAttribute('href') !== '/account') fail('subdomain flip', `parked host flipped link to ${parkedLink.getAttribute('href')} without probe token`);
+  parked.dom.window.close();
   note(`subdomain pass: ${entries.length} entry points render their sections at the root; probe flip verified`);
 }
 

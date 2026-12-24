@@ -118,6 +118,10 @@ for (const m of `${indexHtml}\n${mainJs}`.matchAll(/data-subdomain="([^"]+)"/g))
 for (const m of mainJs.matchAll(/\bsub: '([^']+)'/g)) usedSubs.add(m[1]);
 for (const s of usedSubs) if (!(s in subdomainRoutes)) errors.push(`data-subdomain="${s}" has no entry in SUBDOMAIN_ROUTES`);
 if (/href="https:\/\/[a-z]+\.azan\.co\.za\//.test(indexHtml)) errors.push('hardcoded subdomain href in index.html — use data-subdomain + live probe instead');
+// Hero counters in index.html must state the true numbers
+const heroCounts = [...indexHtml.matchAll(/data-count="(\d+)"/g)].map((m) => Number(m[1]));
+if (heroCounts.join() !== [definedIds.size, 499, routes.size].join()) errors.push(`hero data-count values [${heroCounts}] do not match truth [${definedIds.size}, 499, ${routes.size}]`);
+
 
 
 if (errors.length) {

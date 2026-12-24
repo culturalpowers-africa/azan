@@ -1,8 +1,8 @@
 # African cultural knowledge library — two-tier publishing model
 
-**Status (15 Dec 2026): Tier-1 educational overviews are live for all eight
-Southern African peoples (Zulu, Xhosa, Sotho, Tswana, Venda, Tsonga, Swati,
-Ndebele). Tier-2 community-reviewed entries: none yet — named reviewers are
+**Status (18 Dec 2026): Tier-1 educational overviews are live for eleven
+Southern African peoples (Zulu, Xhosa, Sotho, Tswana, Pedi, Venda, Tsonga,
+Swati, Ndebele, Shona, Lozi). Tier-2 community-reviewed entries: none yet — named reviewers are
 being appointed.** Listing a people/region is a *research area*, never a claim
 that communities share beliefs or practices.
 
@@ -28,8 +28,8 @@ Tier-2 without naming a real reviewer.
 
 ## Launch sequence (decision, 14 Dec 2026)
 
-1. **Southern Africa first** — Zulu, Xhosa, Sotho, Tswana, Venda, Tsonga, Swati, Ndebele
-   (Tier-1 overviews published 15 Dec 2026; Tier-2 reviewer appointments next)
+1. **Southern Africa first** — Zulu, Xhosa, Sotho, Tswana, Pedi, Venda, Tsonga, Swati, Ndebele, Shona, Lozi
+   (Tier-1 overviews published 15 Dec 2026, extended 18 Dec 2026; Tier-2 reviewer appointments next)
 2. **East Africa second** — Baganda, Banyankole, Basoga, Kikuyu, Luo, Maasai, Oromo, Somali
 3. **Then West** (Yoruba, Igbo, Akan, Ewe, Wolof, Mandinka), **Central** (Kongo, Luba,
    Mongo, Fang, Chokwe), **North** (Amazigh, Egyptian, Nubian, Tuareg) — each only
@@ -84,7 +84,7 @@ admin-editable mirror and must be kept in sync (same change, both places).
 ## Build order
 
 1. `/culture` index: regions → peoples (research areas, clearly labelled) ✅ live
-2. Tier-1 educational overviews, Southern Africa ✅ live (8 entries)
+2. Tier-1 educational overviews, Southern Africa ✅ live (11 entries)
 3. Tier-2 reviewer appointments and upgrades — in progress
 4. East Africa Tier-1 overviews, then West, Central, North — same gates
 5. Entry pages/pop-outs with full schema display once Tier-2 entries exist

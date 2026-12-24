@@ -117,12 +117,20 @@ credential, provider or professional the website cannot invent.
 - [x] Runtime browser tests (headless crawl — all 128 routes render, runtime links clicked through, widgets exercised, live-data mode, GitHub Pages /azan/ build; runs in CI on every PR; scheduled live-production health checks Mon/Thu)
 - [x] Subdomain entry points (account/booking/services/culture/learn/admin.azan.co.za open their sections at the root; nav links flip to subdomains only after a live probe, CI detectors + runtime tests watch them)
 - [x] Navigation polish (floating glass mobile tab bar with calmer 3D orbs, pill header navigation, soft menu-sheet rows, focus/selection/scrollbar polish; light-theme + reduced-motion variants)
+- [x] Production-data hardening (runtime fixtures mirror real cloud shapes incl. nulls; hero counters provably exact; pathway wording frozen at 499; culture-card imagery; learning media variety by kind)
+- [x] Humanised pathway descriptions (format-aware summaries with per-category outcomes, applied to static catalogue and templated cloud rows at render; service detail no longer repeats identical lists)
+- [x] Navigation hardening (failure-isolated route binds, WebGL-safe boot, reveal rescue timer, click fallback to native navigation, token-verified subdomain probe + CSP allowance, compact mobile WhatsApp button)
+- [x] AZAN African Heritage Noir design system (docs/DESIGN-SYSTEM.md): canonical tokens, new desktop IA + services dropdown, compact tab bar, breadcrumbs on every page, related services, search deep-links, animated menu sheet, mid-width label abbreviation
+- [x] Meaning-audited imagery: all 17 topic images visually verified against their meanings; real Pexels photos adopted for marriage/business/prosperity; culture-card image mapping corrected (no couple-sofa on culture entries); watermarked stock previews rejected.
+- [x] Expanded Bantu culture coverage: sourced Tier-1 overviews for Pedi (Sepedi), Shona (chiShona) and Lozi (Silozi/Kuomboka) added to Culture Library — Southern Africa 8→11 peoples, 31→34 research areas (static + Supabase, governance validator updated)
+- [x] Picture zoom everywhere + organised footer: full-screen zoom viewer (chip/buttons/wheel/pinch/drag-pan) on every picture block, 2× quality-upscaled portraits, footer rebuilt as brand+contact | Guidance | Explore | Company | Legal & trust with runtime assertions
+- [x] Added pictures: home heritage gallery (6 new zoomable photos — drummers, elder, children, cloth market, caravan, jumping dance) + a picture on each of the 5 Culture Library region cards; 8 new meaning-verified Pexels photos (watermarked/unlicensed previews rejected), 25 local images total
 - [x] Mobile app-style navigation (bottom tab bar — Home, Services, Book, Culture, Account — with 3D orb icons and safe-area support; icon menu sheet for all other pages)
 - [x] Launch checklist (this document + PR gates)
 - [ ] Post-launch monitoring — *Partial: weekly/monthly monitoring runbook (docs/RUNBOOKS.md); owner runs the routine*
 - [x] Continuous service improvement (PR → tests → owner merge → deploy)
 
-**Score:** 77 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
+**Score:** 85 Done · 12 Partial · 8 Blocked (all Blocked items need an owner
 decision, provider credential or professional review — none can be faked by
 the website). Deliberately NOT built yet, per the plan: massive historical
 archive, genealogy database, AI spiritual adviser, social network, crypto,
