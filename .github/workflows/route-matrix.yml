@@ -15,7 +15,7 @@ jobs:
       matrix:
         path: ['/', '/guidance', '/dreams', '/approach', '/contact', '/services/dreams', '/services/love', '/services/protection', '/services/prosperity', '/services/ancestors', '/divisions', '/culture', '/learn', '/practitioners', '/booking', '/account', '/trust', '/admin', '/services/catalogue/dreams', '/services/catalogue/love-clarity', '/services/catalogue/marriage-support', '/services/catalogue/family-peace', '/services/catalogue/ancestral-connection', '/services/catalogue/business-growth', '/services/catalogue/protection-grounding', '/services/catalogue/luck-opportunity', '/services/catalogue/release-patterns', '/services/catalogue/confidence', '/services/catalogue/new-love', '/services/catalogue/home-peace', '/services/catalogue/jealousy-conflict', '/services/catalogue/future-direction', '/about', '/about/method', '/about/practitioner', '/about/values', '/accessibility', '/community', '/community/events', '/community/stories', '/contact/booking', '/contact/contact-faq', '/contact/whatsapp', '/faq', '/journal', '/journal/ancestral-memory', '/journal/grounding-at-home', '/journal/prosperity-with-purpose', '/journal/relationship-boundaries', '/journal/understanding-dream-symbols', '/pricing', '/privacy', '/resources', '/services/ancestors/lineage', '/services/dreams/follow-up', '/services/dreams/what-to-bring', '/services/love/communication', '/services/love/family', '/services/prosperity/business', '/services/protection/grounding', '/services/protection/home', '/terms']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 20
